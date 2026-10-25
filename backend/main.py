@@ -5,12 +5,14 @@ Milestone 1: Project Skeleton & Health Verification
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from backend.models import FleetResponse
+from backend.fleet_service import fleet_service
 
 # Initialize FastAPI application with beginner-friendly documentation metadata
 app = FastAPI(
     title="Rathniti AI — Fleet Operations API",
     description="Local simulation-first fleet management and advisory platform",
-    version="0.1.0",
+    version="0.2.0",
 )
 
 # Configure Cross-Origin Resource Sharing (CORS)
@@ -38,5 +40,15 @@ def health_check() -> dict:
         "status": "healthy",
         "service": "rathniti-ai-api",
         "mode": "SIMULATED",
-        "version": "0.1.0",
+        "version": "0.2.0",
     }
+
+
+@app.get("/vehicles", response_model=FleetResponse)
+def get_vehicles() -> FleetResponse:
+    """
+    Fleet list endpoint.
+    Returns 5 simulated vehicles with explicit data_source labels.
+    """
+    return fleet_service.list_vehicles()
+

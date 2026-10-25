@@ -134,10 +134,13 @@ d:\SaathiRide\Rathniti_Antigravity_Bootstrap\
 │   ├── ROADMAP.md              # Milestone progression (Milestone 0 to 9)
 │   └── SYSTEM_DESIGN.md        # System architecture and data contracts
 ├── backend/                    # Python FastAPI application
-│   ├── main.py                 # API entry point & /health endpoint
+│   ├── main.py                 # API entry point & /health, /vehicles endpoints
+│   ├── models.py               # Pydantic schemas with coordinate & speed validation
+│   ├── fleet_service.py        # In-memory store of 5 simulated vehicles
 │   ├── requirements.txt        # Free, lightweight Python dependencies
 │   └── tests/                  # Automated pytest suite
-│       └── test_health.py      # Health endpoint test
+│       ├── test_health.py      # Health endpoint test
+│       └── test_vehicles.py    # Fleet & coordinate validation tests
 ├── frontend/                   # React + TypeScript + Vite web application
 │   ├── src/                    # UI source code (App.tsx, styles, components)
 │   ├── package.json            # Frontend dependencies and scripts
@@ -151,4 +154,6 @@ d:\SaathiRide\Rathniti_Antigravity_Bootstrap\
 ## 🎯 Current Milestone Status
 
 - [x] **Milestone 1 — Running Skeleton:** Complete (FastAPI backend + React/TS shell + automated tests + build checks).
-- [ ] **Milestone 2 — Simulated Fleet:** Next milestone (5 mock vehicles with coordinates and validation).
+- [x] **Milestone 2 — Simulated Fleet:** Complete (5 simulated vehicles + coordinate/speed validation + fleet table + tests).
+- [ ] **Milestone 3 — Map and Telemetry:** Next milestone (Leaflet map markers + `POST /telemetry` + route simulator).
+
