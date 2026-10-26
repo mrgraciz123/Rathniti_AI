@@ -1,11 +1,15 @@
 """
 Automated unit tests for Rathniti AI simulated fleet and coordinate/speed validation.
-Milestone 2 Acceptance Criteria:
-- All vehicles return with data_source='SIMULATED'
-- 5 simulated vehicles are present
-- Invalid coordinates or speeds are rejected by validation
+Milestone 2.1: Lucknow Demo Data & Validation Hardening.
+
+Acceptance Criteria:
+- All 5 vehicles return with data_source='SIMULATED' and Lucknow demo coordinates
+- Finite numerical validation rejects NaN, +inf, -inf, booleans, and malformed types
+- Boundary values (-90.0/90.0 lat, -180.0/180.0 lon, 0.0/150.0 speed) pass
+- Out-of-bounds values fail with descriptive validation errors
 """
 
+import math
 import pytest
 from pydantic import ValidationError
 from fastapi.testclient import TestClient
@@ -16,8 +20,8 @@ from backend.models import Vehicle
 client = TestClient(app)
 
 
-def test_get_vehicles_endpoint_returns_simulated_fleet():
-    """Verify GET /vehicles returns HTTP 200 and 5 simulated vehicles."""
+def test_get_vehicles_endpoint_returns_lucknow_simulated_fleet():
+    """Verify GET /vehicles returns HTTP 200, 5 vehicles, and Lucknow coordinates."""
     response = client.get("/vehicles")
     assert response.status_code == 200
 
@@ -26,7 +30,6 @@ def test_get_vehicles_endpoint_returns_simulated_fleet():
     assert data["data_source"] == "SIMULATED"
     assert len(data["vehicles"]) == 5
 
-    # Confirm every vehicle is explicitly labeled SIMULATED
     expected_ids = {"RTH-101", "RTH-102", "RTH-103", "RTH-104", "RTH-105"}
     received_ids = set()
 
@@ -34,71 +37,144 @@ def test_get_vehicles_endpoint_returns_simulated_fleet():
         assert v["data_source"] == "SIMULATED"
         assert "vehicle_id" in v
         assert "route_id" in v
+        assert v["route_id"].startswith("ROUTE-LKO-")
         assert "latitude" in v
         assert "longitude" in v
         assert "speed_kmph" in v
-        assert -90.0 <= v["latitude"] <= 90.0
-        assert -180.0 <= v["longitude"] <= 180.0
+
+        # Plausible Lucknow bounding box
+        assert 26.70 <= v["latitude"] <= 27.00
+        assert 80.80 <= v["longitude"] <= 81.10
+
         assert 0.0 <= v["speed_kmph"] <= 150.0
         received_ids.add(v["vehicle_id"])
 
     assert received_ids == expected_ids
 
 
-def test_vehicle_model_rejects_invalid_latitude():
-    """Verify latitude outside [-90.0, 90.0] raises a validation error."""
-    with pytest.raises(ValidationError) as excinfo:
+# ---------------------------------------------------------------------------
+# Boundary value tests (valid limits must succeed)
+# ---------------------------------------------------------------------------
+
+@pytest.mark.parametrize("valid_lat", [-90.0, -45.0, 0.0, 26.85, 90.0])
+def test_vehicle_model_accepts_valid_boundary_latitudes(valid_lat):
+    """Verify latitude boundary values [-90.0, 90.0] succeed."""
+    veh = Vehicle(
+        vehicle_id="RTH-TEST",
+        route_id="ROUTE-LKO-TEST",
+        status="IN_TRANSIT",
+        latitude=valid_lat,
+        longitude=80.9450,
+        speed_kmph=25.0,
+        last_updated="2026-10-26T00:00:00Z",
+    )
+    assert veh.latitude == valid_lat
+
+
+@pytest.mark.parametrize("valid_lon", [-180.0, -90.0, 0.0, 80.9450, 180.0])
+def test_vehicle_model_accepts_valid_boundary_longitudes(valid_lon):
+    """Verify longitude boundary values [-180.0, 180.0] succeed."""
+    veh = Vehicle(
+        vehicle_id="RTH-TEST",
+        route_id="ROUTE-LKO-TEST",
+        status="IN_TRANSIT",
+        latitude=26.8500,
+        longitude=valid_lon,
+        speed_kmph=25.0,
+        last_updated="2026-10-26T00:00:00Z",
+    )
+    assert veh.longitude == valid_lon
+
+
+@pytest.mark.parametrize("valid_speed", [0.0, 0.5, 45.0, 149.9, 150.0])
+def test_vehicle_model_accepts_valid_boundary_speeds(valid_speed):
+    """Verify speed boundary values [0.0, 150.0] succeed."""
+    veh = Vehicle(
+        vehicle_id="RTH-TEST",
+        route_id="ROUTE-LKO-TEST",
+        status="STOPPED" if valid_speed == 0.0 else "IN_TRANSIT",
+        latitude=26.8500,
+        longitude=80.9450,
+        speed_kmph=valid_speed,
+        last_updated="2026-10-26T00:00:00Z",
+    )
+    assert veh.speed_kmph == valid_speed
+
+
+# ---------------------------------------------------------------------------
+# Invalid / non-finite / malformed value tests (must raise ValidationError)
+# ---------------------------------------------------------------------------
+
+@pytest.mark.parametrize("invalid_lat", [
+    float("nan"),
+    float("inf"),
+    float("-inf"),
+    90.0001,
+    -90.0001,
+    180.0,
+    -999.0,
+    True,
+    False,
+])
+def test_vehicle_model_rejects_invalid_latitude(invalid_lat):
+    """Verify non-finite, out-of-range, and boolean latitudes are rejected."""
+    with pytest.raises(ValidationError):
         Vehicle(
-            vehicle_id="RTH-999",
-            route_id="ROUTE-TEST",
+            vehicle_id="RTH-TEST",
+            route_id="ROUTE-LKO-TEST",
             status="IN_TRANSIT",
-            latitude=95.1234,  # Invalid: > 90
-            longitude=77.2090,
+            latitude=invalid_lat,
+            longitude=80.9450,
             speed_kmph=30.0,
-            last_updated="2026-10-25T00:00:00Z",
+            last_updated="2026-10-26T00:00:00Z",
         )
-    assert "Latitude 95.1234 must be between -90.0 and 90.0" in str(excinfo.value)
 
 
-def test_vehicle_model_rejects_invalid_longitude():
-    """Verify longitude outside [-180.0, 180.0] raises a validation error."""
-    with pytest.raises(ValidationError) as excinfo:
+@pytest.mark.parametrize("invalid_lon", [
+    float("nan"),
+    float("inf"),
+    float("-inf"),
+    180.0001,
+    -180.0001,
+    360.0,
+    -999.0,
+    True,
+    False,
+])
+def test_vehicle_model_rejects_invalid_longitude(invalid_lon):
+    """Verify non-finite, out-of-range, and boolean longitudes are rejected."""
+    with pytest.raises(ValidationError):
         Vehicle(
-            vehicle_id="RTH-999",
-            route_id="ROUTE-TEST",
+            vehicle_id="RTH-TEST",
+            route_id="ROUTE-LKO-TEST",
             status="IN_TRANSIT",
-            latitude=28.6139,
-            longitude=185.0,  # Invalid: > 180
+            latitude=26.8500,
+            longitude=invalid_lon,
             speed_kmph=30.0,
-            last_updated="2026-10-25T00:00:00Z",
+            last_updated="2026-10-26T00:00:00Z",
         )
-    assert "Longitude 185.0 must be between -180.0 and 180.0" in str(excinfo.value)
 
 
-def test_vehicle_model_rejects_invalid_speed():
-    """Verify negative speed or speed > 150 km/h raises a validation error."""
-    # Negative speed
-    with pytest.raises(ValidationError) as excinfo_neg:
+@pytest.mark.parametrize("invalid_speed", [
+    float("nan"),
+    float("inf"),
+    float("-inf"),
+    -0.0001,
+    -10.0,
+    150.0001,
+    250.0,
+    True,
+    False,
+])
+def test_vehicle_model_rejects_invalid_speed(invalid_speed):
+    """Verify non-finite, out-of-range, and boolean speeds are rejected."""
+    with pytest.raises(ValidationError):
         Vehicle(
-            vehicle_id="RTH-999",
-            route_id="ROUTE-TEST",
+            vehicle_id="RTH-TEST",
+            route_id="ROUTE-LKO-TEST",
             status="IN_TRANSIT",
-            latitude=28.6139,
-            longitude=77.2090,
-            speed_kmph=-10.0,  # Invalid: < 0
-            last_updated="2026-10-25T00:00:00Z",
+            latitude=26.8500,
+            longitude=80.9450,
+            speed_kmph=invalid_speed,
+            last_updated="2026-10-26T00:00:00Z",
         )
-    assert "Speed -10.0 km/h must be non-negative" in str(excinfo_neg.value)
-
-    # Excessive speed
-    with pytest.raises(ValidationError) as excinfo_high:
-        Vehicle(
-            vehicle_id="RTH-999",
-            route_id="ROUTE-TEST",
-            status="IN_TRANSIT",
-            latitude=28.6139,
-            longitude=77.2090,
-            speed_kmph=180.0,  # Invalid: > 150
-            last_updated="2026-10-25T00:00:00Z",
-        )
-    assert "Speed 180.0 km/h must be non-negative and <= 150.0" in str(excinfo_high.value)

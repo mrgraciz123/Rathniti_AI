@@ -119,7 +119,7 @@ export default function App() {
           </div>
         </div>
         <div className="header-meta">
-          <span className="tag-badge">MILESTONE 2: FLEET</span>
+          <span className="tag-badge">MILESTONE 2.1: LUCKNOW DEMO</span>
           <span className="clock-display">Local Dev: localhost</span>
         </div>
       </header>
@@ -165,9 +165,9 @@ export default function App() {
         <section className="card fleet-section">
           <div className="fleet-header-row">
             <div>
-              <h2 className="card-title">Simulated Fleet Overview</h2>
+              <h2 className="card-title">Simulated Fleet Overview (Lucknow Demo)</h2>
               <p style={{ color: 'var(--text-secondary)', fontSize: '0.82rem', marginTop: '0.2rem' }}>
-                Displaying 5 simulated transit vehicles with coordinate and speed validation
+                Displaying 5 simulated transit vehicles across Lucknow corridors with hardened coordinate and speed validation
               </p>
             </div>
 
@@ -375,11 +375,11 @@ export default function App() {
                 </div>
               </li>
               <li className="roadmap-item active">
-                <span className="roadmap-step-badge">M-2</span>
+                <span className="roadmap-step-badge">M-2.1</span>
                 <div>
-                  <strong>Simulated Fleet (Active)</strong>
+                  <strong>Lucknow Fleet & Hardened Validation (Active)</strong>
                   <p style={{ color: 'var(--text-muted)', fontSize: '0.8rem', marginTop: '0.2rem' }}>
-                    Five mock vehicles with route labels, coordinates, and speed validation.
+                    Five mock vehicles along Lucknow corridors with finite-numerical and boundary validation.
                   </p>
                 </div>
               </li>

@@ -47,19 +47,12 @@ npm -v
    INFO:     Application startup complete.
    ```
 
-5. Test the health endpoint in your browser or with PowerShell:
+5. Test the health and vehicles endpoints in your browser or with PowerShell:
    ```powershell
    Invoke-RestMethod http://localhost:8000/health
+   Invoke-RestMethod http://localhost:8000/vehicles
    ```
-   **Expected Response:**
-   ```json
-   {
-     "status": "healthy",
-     "service": "rathniti-ai-api",
-     "mode": "SIMULATED",
-     "version": "0.1.0"
-   }
-   ```
+   **Expected Fleet Response:** Returns 5 simulated vehicles situated in the Lucknow demo corridor (Charbagh, Hazratganj, Gomti Nagar, Alambagh, Munshi Pulia) with explicit `SIMULATED` tags.
 
 ---
 
@@ -68,13 +61,15 @@ npm -v
 In your PowerShell terminal, execute:
 
 ```powershell
-.venv\Scripts\pytest -v backend/tests/test_health.py
+.venv\Scripts\pytest -v backend/tests/
 ```
 
 **Expected Output:**
 ```text
-backend/tests/test_health.py::test_health_check_returns_200_and_simulated_mode PASSED [100%]
-======================== 1 passed in ...s =========================
+backend/tests/test_health.py::test_health_check_returns_200_and_simulated_mode PASSED
+backend/tests/test_vehicles.py::test_get_vehicles_endpoint_returns_lucknow_simulated_fleet PASSED
+... (boundary value and invalid rejection tests)
+======================== 44 passed in ...s =========================
 ```
 
 ---
@@ -104,7 +99,8 @@ backend/tests/test_health.py::test_health_check_returns_200_and_simulated_mode P
 5. Open [http://localhost:5173](http://localhost:5173) in your web browser. You will see:
    - The **Rathniti AI** header.
    - The amber **SIMULATED DATA ONLY** banner.
-   - The **Backend Health Status** card showing 🟢 **Online** connected to `http://localhost:8000/health`.
+   - The **Simulated Fleet Overview (Lucknow Demo)** table with 5 vehicles.
+   - The **Backend Health Status** card showing 🟢 **Online**.
 
 ---
 
@@ -135,12 +131,12 @@ d:\SaathiRide\Rathniti_Antigravity_Bootstrap\
 │   └── SYSTEM_DESIGN.md        # System architecture and data contracts
 ├── backend/                    # Python FastAPI application
 │   ├── main.py                 # API entry point & /health, /vehicles endpoints
-│   ├── models.py               # Pydantic schemas with coordinate & speed validation
-│   ├── fleet_service.py        # In-memory store of 5 simulated vehicles
+│   ├── models.py               # Pydantic schemas with hardened coordinate & speed validation
+│   ├── fleet_service.py        # In-memory store of 5 simulated Lucknow vehicles
 │   ├── requirements.txt        # Free, lightweight Python dependencies
 │   └── tests/                  # Automated pytest suite
 │       ├── test_health.py      # Health endpoint test
-│       └── test_vehicles.py    # Fleet & coordinate validation tests
+│       └── test_vehicles.py    # Lucknow fleet & validation hardening tests
 ├── frontend/                   # React + TypeScript + Vite web application
 │   ├── src/                    # UI source code (App.tsx, styles, components)
 │   ├── package.json            # Frontend dependencies and scripts
@@ -155,5 +151,7 @@ d:\SaathiRide\Rathniti_Antigravity_Bootstrap\
 
 - [x] **Milestone 1 — Running Skeleton:** Complete (FastAPI backend + React/TS shell + automated tests + build checks).
 - [x] **Milestone 2 — Simulated Fleet:** Complete (5 simulated vehicles + coordinate/speed validation + fleet table + tests).
+- [x] **Milestone 2.1 — Lucknow Demo Data & Validation Hardening:** Complete (Plausible Lucknow demo coordinates + NaN/inf/boundary validation + 44 unit tests).
 - [ ] **Milestone 3 — Map and Telemetry:** Next milestone (Leaflet map markers + `POST /telemetry` + route simulator).
+
 

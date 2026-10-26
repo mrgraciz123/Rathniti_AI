@@ -13,24 +13,26 @@ def get_current_iso_time() -> str:
 
 
 # Five simulated vehicles with representative coordinates and operational statuses
+# Plausible demo locations within Lucknow, Uttar Pradesh (Charbagh, Hazratganj, Gomti Nagar, Alambagh, Munshi Pulia)
+# Clearly labeled SIMULATED: synthetic demo records only, no live transit feeds.
 INITIAL_SIMULATED_FLEET: list[dict] = [
     {
         "vehicle_id": "RTH-101",
-        "route_id": "ROUTE-101",
+        "route_id": "ROUTE-LKO-101",
         "status": "IN_TRANSIT",
-        "latitude": 28.6139,
-        "longitude": 77.2090,
-        "speed_kmph": 34.5,
+        "latitude": 26.8324,
+        "longitude": 80.9220,
+        "speed_kmph": 32.5,
         "capacity": 45,
         "data_source": "SIMULATED",
         "last_updated": get_current_iso_time(),
     },
     {
         "vehicle_id": "RTH-102",
-        "route_id": "ROUTE-101",
+        "route_id": "ROUTE-LKO-101",
         "status": "STOPPED",
-        "latitude": 28.5672,
-        "longitude": 77.2100,
+        "latitude": 26.8530,
+        "longitude": 80.9450,
         "speed_kmph": 0.0,
         "capacity": 45,
         "data_source": "SIMULATED",
@@ -38,21 +40,21 @@ INITIAL_SIMULATED_FLEET: list[dict] = [
     },
     {
         "vehicle_id": "RTH-103",
-        "route_id": "ROUTE-204",
+        "route_id": "ROUTE-LKO-204",
         "status": "IN_TRANSIT",
-        "latitude": 28.5494,
-        "longitude": 77.2001,
-        "speed_kmph": 42.0,
+        "latitude": 26.8500,
+        "longitude": 81.0000,
+        "speed_kmph": 38.0,
         "capacity": 50,
         "data_source": "SIMULATED",
         "last_updated": get_current_iso_time(),
     },
     {
         "vehicle_id": "RTH-104",
-        "route_id": "ROUTE-308",
+        "route_id": "ROUTE-LKO-308",
         "status": "IDLE",
-        "latitude": 28.5562,
-        "longitude": 77.1000,
+        "latitude": 26.8150,
+        "longitude": 80.9000,
         "speed_kmph": 0.0,
         "capacity": 45,
         "data_source": "SIMULATED",
@@ -60,16 +62,17 @@ INITIAL_SIMULATED_FLEET: list[dict] = [
     },
     {
         "vehicle_id": "RTH-105",
-        "route_id": "ROUTE-308",
+        "route_id": "ROUTE-LKO-308",
         "status": "IN_TRANSIT",
-        "latitude": 28.6315,
-        "longitude": 77.2167,
-        "speed_kmph": 28.0,
+        "latitude": 26.8850,
+        "longitude": 80.9950,
+        "speed_kmph": 27.5,
         "capacity": 40,
         "data_source": "SIMULATED",
         "last_updated": get_current_iso_time(),
     },
 ]
+
 
 
 class FleetService:
