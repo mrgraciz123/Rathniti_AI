@@ -174,6 +174,7 @@ class ChaloVehicleMappingDB(Base):
     device_imei = Column(String, nullable=True)
     depot_name = Column(String, default="Gomti Nagar Depot", nullable=False)
     status = Column(String, default="ACTIVE", nullable=False)
+    data_classification = Column(String, default="DEMONSTRATION_DATA", nullable=False)
     created_at = Column(String, default=get_current_iso_time, nullable=False)
 
 
@@ -185,6 +186,9 @@ def _migrate_tables():
     conn = sqlite3.connect(DB_PATH)
     try:
         tables_cols = {
+            "chalo_vehicle_mappings": [
+                ("data_classification", "TEXT DEFAULT 'DEMONSTRATION_DATA'"),
+            ],
             "routes": [
                 ("source_type", "TEXT DEFAULT 'SIMULATED'"),
                 ("source_name", "TEXT DEFAULT 'RATHNITI_CORRIDOR_SPEC'"),
@@ -536,7 +540,7 @@ def init_db():
             session.add_all(demand_data)
             session.commit()
 
-        # Seed Chalo vehicle mappings if empty
+        # Seed Chalo vehicle mappings if empty (Explicitly classified as DEMONSTRATION_DATA)
         if session.query(ChaloVehicleMappingDB).count() == 0:
             mappings = [
                 ChaloVehicleMappingDB(
@@ -545,6 +549,7 @@ def init_db():
                     registration_number="UP-32-LN-1001",
                     assigned_route_id="LCTSL-101",
                     depot_name="Gomti Nagar Depot",
+                    data_classification="DEMONSTRATION_DATA",
                 ),
                 ChaloVehicleMappingDB(
                     external_vehicle_id="CHALO-UP32-102",
@@ -552,6 +557,7 @@ def init_db():
                     registration_number="UP-32-LN-1002",
                     assigned_route_id="LCTSL-101",
                     depot_name="Gomti Nagar Depot",
+                    data_classification="DEMONSTRATION_DATA",
                 ),
                 ChaloVehicleMappingDB(
                     external_vehicle_id="CHALO-UP32-103",
@@ -559,6 +565,7 @@ def init_db():
                     registration_number="UP-32-LN-1003",
                     assigned_route_id="LCTSL-101",
                     depot_name="Gomti Nagar Depot",
+                    data_classification="DEMONSTRATION_DATA",
                 ),
                 ChaloVehicleMappingDB(
                     external_vehicle_id="CHALO-UP32-104",
@@ -566,6 +573,7 @@ def init_db():
                     registration_number="UP-32-LN-1004",
                     assigned_route_id="LCTSL-101",
                     depot_name="Gomti Nagar Depot",
+                    data_classification="DEMONSTRATION_DATA",
                 ),
                 ChaloVehicleMappingDB(
                     external_vehicle_id="CHALO-UP32-105",
@@ -573,6 +581,7 @@ def init_db():
                     registration_number="UP-32-LN-1005",
                     assigned_route_id="LCTSL-101",
                     depot_name="Gomti Nagar Depot",
+                    data_classification="DEMONSTRATION_DATA",
                 ),
             ]
             session.add_all(mappings)

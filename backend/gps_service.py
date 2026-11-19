@@ -101,6 +101,11 @@ class GPSService:
                 effective_vehicle_id = mapping.internal_vehicle_id
                 if not effective_route_id or effective_route_id == "DEFAULT":
                     effective_route_id = mapping.assigned_route_id
+            elif payload.source_type == "AUTHORIZED_LIVE":
+                raise PermissionError(
+                    f"Vehicle '{payload.vehicle_id}' is not in authorized fleet mapping registry. "
+                    f"Pre-partnership safety rule: Authorized fleet mapping required before accepting live telemetry."
+                )
 
             # 5. Duplicate Packet Detection
             existing_v = session.query(VehicleDB).filter(VehicleDB.vehicle_id == effective_vehicle_id).first()

@@ -278,7 +278,7 @@ export default function LiveBusTracking({
                 </div>
               </div>
 
-              {/* Provenance & Confidence Note */}
+              {/* Provenance & Prediction Mode Note */}
               <div style={{
                 background: '#0b1329',
                 border: '1px solid #1e293b',
@@ -292,7 +292,7 @@ export default function LiveBusTracking({
                 color: '#94a3b8'
               }}>
                 <span><b>Provenance:</b> {busDetails.data_source} &bull; LKO Metro</span>
-                <span><b>ETA Confidence:</b> 92% (Live Telemetry & Corridor Speeds)</span>
+                <span><b>Prediction Basis:</b> {busDetails.data_source === 'SIMULATED' ? 'Corridor Simulation Heuristic' : 'Verified AVL Telemetry'}</span>
               </div>
 
               {/* Occupancy Intelligence Bar */}

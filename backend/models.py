@@ -402,11 +402,21 @@ class AlertsResponse(BaseModel):
 # ================= CHALO INTEGRATION READINESS V2 SCHEMAS =================
 
 class ChaloCredentials(BaseModel):
+    """
+    Enterprise credentials configuration.
+    URLs default to empty/configurable placeholders. Never hardcode unverified vendor URLs as facts.
+    """
     client_id: str | None = None
     client_secret: str | None = None
     api_key: str | None = None
-    token_url: str = "https://auth.chalo.com/oauth/v2/token"
-    base_url: str = "https://partner-api.chalo.com/v1"
+    token_url: str = Field(
+        default="",
+        description="Configurable OAuth token URL. Left empty until officially provided by Chalo Mobility."
+    )
+    base_url: str = Field(
+        default="",
+        description="Configurable partner API base URL. Left empty until officially provided by Chalo Mobility."
+    )
     auth_mode: Literal["API_KEY", "OAUTH2"] = "OAUTH2"
 
 
@@ -428,6 +438,10 @@ class ChaloVehicleMapping(BaseModel):
     assigned_route_id: str
     depot_name: str
     status: str
+    data_classification: Literal["DEMONSTRATION_DATA", "AUTHORIZED_PILOT", "PRODUCTION"] = Field(
+        default="DEMONSTRATION_DATA",
+        description="Explicit classification: DEMONSTRATION_DATA until actual physical bus is provisioned"
+    )
 
 
 class ChaloHealthReport(BaseModel):

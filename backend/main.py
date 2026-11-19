@@ -4,8 +4,9 @@ Supports both Transport Operator Dashboard and Passenger Experience.
 Phase 2 to 7: Real Data Architecture, LCTSL Route 101, Real GPS Ingestion, and ETA Engine.
 """
 
+import os
 from typing import Literal
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException, Query, Header, Depends, Request
 from fastapi.middleware.cors import CORSMiddleware
 
 from backend.models import (
@@ -44,6 +45,12 @@ from backend.eta_engine import real_eta_engine
 from backend.demand_provenance import demand_provenance_service
 from backend.eta_validator import eta_validator
 from backend.database import SessionLocal, ChaloVehicleMappingDB
+from backend.security import (
+    verify_admin_key,
+    verify_webhook_signature,
+    check_rate_limit,
+    mask_secret,
+)
 
 # Initialize FastAPI application
 app = FastAPI(
@@ -52,16 +59,19 @@ app = FastAPI(
     version="1.2.0",
 )
 
-# CORS configuration for local development and web interfaces
+# CORS configuration: configurable via CORS_ORIGINS, defaulting to local frontend ports
+cors_env = os.getenv("CORS_ORIGINS")
+allowed_origins = [o.strip() for o in cors_env.split(",") if o.strip()] if cors_env else [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    "http://localhost:3000",
+]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:5173",
-        "http://127.0.0.1:5173",
-        "http://localhost:3000",
-    ],
+    allow_origins=allowed_origins,
     allow_credentials=True,
-    allow_methods=["*"],
+    allow_methods=["GET", "POST", "PUT", "OPTIONS"],
     allow_headers=["*"],
 )
 
@@ -158,8 +168,14 @@ def get_demand(is_peak: bool = Query(default=True, description="Toggle peak vs o
 def ingest_gps_telemetry(payload: GPSLocationPayload) -> GPSLocationResponse:
     """
     Ingests and validates real-time vehicle GPS telemetry.
-    Checks boundary constraints, staleness (>120s), and driver consent.
+    Checks boundary constraints, staleness (>120s), rate limits, and authorized mapping.
     """
+    if not check_rate_limit(payload.vehicle_id, max_requests=120):
+        raise HTTPException(
+            status_code=429,
+            detail=f"Rate limit exceeded for vehicle '{payload.vehicle_id}' telemetry (max 120/min).",
+        )
+
     try:
         return gps_service.ingest_telemetry(payload)
     except ValueError as e:
@@ -267,32 +283,65 @@ def get_chalo_health() -> ChaloHealthReport:
 
 @app.post("/chalo/credentials")
 @app.post("/api/chalo/credentials")
-def configure_chalo_credentials(creds: ChaloCredentials) -> dict:
-    """Configures or updates Chalo partner API credentials securely."""
+def configure_chalo_credentials(
+    creds: ChaloCredentials,
+    _authorized: bool = Depends(verify_admin_key),
+) -> dict:
+    """
+    Configures or updates Chalo partner API credentials securely.
+    Protected by X-Admin-Key administrative authorization header when ADMIN_API_KEY is configured.
+    Never exposes raw secrets or tokens in API response.
+    """
     chalo_adapter.official_connector.set_credentials(creds)
     auth_result = chalo_adapter.official_connector.authenticate()
     return {
         "status": "success",
         "configured": chalo_adapter.official_connector.is_configured(),
-        "auth_result": auth_result,
+        "auth_result": {
+            "authenticated": auth_result.get("authenticated", False),
+            "status": auth_result.get("status", "STANDBY"),
+            "token_type": auth_result.get("token_type", "Bearer"),
+            "message": auth_result.get("message", ""),
+        },
     }
 
 
 @app.post("/chalo/telemetry", response_model=GPSLocationResponse)
 @app.post("/api/chalo/telemetry", response_model=GPSLocationResponse)
-def ingest_chalo_telemetry(packet: ChaloTelemetryPacket) -> GPSLocationResponse:
-    """Ingests a normalized Chalo AVL telemetry packet, mapping vehicle and route identifiers."""
+async def ingest_chalo_telemetry(
+    packet: ChaloTelemetryPacket,
+    request: Request,
+    x_chalo_signature: str | None = Header(default=None, alias="X-Chalo-Signature"),
+) -> GPSLocationResponse:
+    """
+    Ingests a normalized Chalo AVL telemetry packet, mapping vehicle and route identifiers.
+    Validates HMAC-SHA256 signature when CHALO_WEBHOOK_SECRET is active.
+    Enforces per-vehicle rate limits to protect backend against telemetry floods.
+    """
+    # 1. HMAC-SHA256 Webhook Signature Validation (if secret configured)
+    raw_body = await request.body()
+    verify_webhook_signature(raw_body, x_chalo_signature)
+
+    # 2. Rate Limiting Check
+    if not check_rate_limit(packet.vehicle_id, max_requests=120):
+        raise HTTPException(
+            status_code=429,
+            detail=f"Rate limit exceeded for Chalo telemetry packet stream (max 120/min).",
+        )
+
     try:
         return chalo_adapter.official_connector.ingest_packet(packet.model_dump())
     except ValueError as e:
         raise HTTPException(status_code=422, detail=str(e))
+    except PermissionError as e:
+        raise HTTPException(status_code=403, detail=str(e))
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
 
 @app.get("/api/chalo/mappings")
 def list_chalo_vehicle_mappings() -> dict:
-    """Returns external Chalo to internal Rathniti fleet asset mappings."""
+    """Returns external Chalo to internal Rathniti fleet asset mappings with data classification."""
     session = SessionLocal()
     try:
         rows = session.query(ChaloVehicleMappingDB).all()
@@ -306,6 +355,7 @@ def list_chalo_vehicle_mappings() -> dict:
                     "assigned_route_id": r.assigned_route_id,
                     "depot_name": r.depot_name,
                     "status": r.status,
+                    "data_classification": getattr(r, "data_classification", "DEMONSTRATION_DATA"),
                 }
                 for r in rows
             ],

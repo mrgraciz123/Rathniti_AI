@@ -141,8 +141,8 @@ class AuthorizedChaloConnector(ChaloConnector):
         self.api_key = api_key or os.getenv("CHALO_API_KEY")
         self.client_id = client_id or os.getenv("CHALO_CLIENT_ID")
         self.client_secret = client_secret or os.getenv("CHALO_CLIENT_SECRET")
-        self.base_url = base_url or os.getenv("CHALO_BASE_URL", "https://partner-api.chalo.com/v1")
-        self.token_url = token_url or os.getenv("CHALO_TOKEN_URL", "https://auth.chalo.com/oauth/v2/token")
+        self.base_url = base_url or os.getenv("CHALO_BASE_URL", "")
+        self.token_url = token_url or os.getenv("CHALO_TOKEN_URL", "")
         self._access_token: str | None = None
         self._token_expires_at: str | None = None
         self._last_sync: str = "Never"
