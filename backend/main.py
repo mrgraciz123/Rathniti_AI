@@ -26,6 +26,11 @@ from backend.models import (
     ETAResponse,
     RouteTimetableResponse,
     DemandSurveyPayload,
+    ChaloCredentials,
+    ChaloHealthReport,
+    ChaloTelemetryPacket,
+    ETAObservationCreate,
+    ETAQualityReport,
 )
 from backend.fleet_service import fleet_service
 from backend.demand_service import demand_service
@@ -37,6 +42,8 @@ from backend.lctsl_importer import lctsl_importer, LCTSL_ROUTE_101_SPEC
 from backend.gps_service import gps_service
 from backend.eta_engine import real_eta_engine
 from backend.demand_provenance import demand_provenance_service
+from backend.eta_validator import eta_validator
+from backend.database import SessionLocal, ChaloVehicleMappingDB
 
 # Initialize FastAPI application
 app = FastAPI(
@@ -172,7 +179,7 @@ def get_vehicle_location_history(vehicle_id: str, limit: int = Query(default=30)
     }
 
 
-# ================= REAL ETA ENGINE (PHASE 5) =================
+# ================= REAL ETA ENGINE & ACCURACY VALIDATION =================
 
 @app.get("/api/eta/{route_id}/{stop_id}", response_model=ETAResponse)
 @app.get("/eta/{route_id}/{stop_id}", response_model=ETAResponse)
@@ -182,6 +189,27 @@ def get_real_eta(route_id: str, stop_id: str) -> ETAResponse:
     Falls back gracefully to scheduled departures if live data is stale or unavailable.
     """
     return real_eta_engine.predict_eta(route_id=route_id, stop_id=stop_id)
+
+
+@app.get("/api/eta/quality-report", response_model=ETAQualityReport)
+@app.get("/eta/quality-report", response_model=ETAQualityReport)
+def get_eta_quality_report() -> ETAQualityReport:
+    """Returns empirical ETA accuracy metrics (MAE, MedAE, coverage, calibration)."""
+    return eta_validator.evaluate_quality()
+
+
+@app.post("/api/eta/observations")
+@app.post("/eta/observations")
+def record_eta_observation(payload: ETAObservationCreate) -> dict:
+    """Records a ground-truth arrival checkpoint to benchmark ETA accuracy."""
+    return eta_validator.record_observation(payload)
+
+
+@app.post("/api/eta/seed-observations")
+def seed_eta_sample_observations(count: int = Query(default=35)) -> dict:
+    """Seeds empirical arrival observations for testing and quality evaluation."""
+    eta_validator.seed_sample_observations(count=count)
+    return {"status": "success", "message": f"Seeded {count} arrival observations."}
 
 
 # ================= REAL PASSENGER DEMAND PROVENANCE (PHASE 6) =================
@@ -228,6 +256,62 @@ def apply_optimization_plan(is_peak: bool = Query(default=True)) -> dict:
 def get_chalo_status() -> ChaloStatus:
     """Reports Chalo connector operational mode, auth status, and last sync."""
     return chalo_adapter.get_status()
+
+
+@app.get("/chalo/health", response_model=ChaloHealthReport)
+@app.get("/api/chalo/health", response_model=ChaloHealthReport)
+def get_chalo_health() -> ChaloHealthReport:
+    """Reports detailed connection health, failure rates, and telemetry latency."""
+    return chalo_adapter.official_connector.get_health_report()
+
+
+@app.post("/chalo/credentials")
+@app.post("/api/chalo/credentials")
+def configure_chalo_credentials(creds: ChaloCredentials) -> dict:
+    """Configures or updates Chalo partner API credentials securely."""
+    chalo_adapter.official_connector.set_credentials(creds)
+    auth_result = chalo_adapter.official_connector.authenticate()
+    return {
+        "status": "success",
+        "configured": chalo_adapter.official_connector.is_configured(),
+        "auth_result": auth_result,
+    }
+
+
+@app.post("/chalo/telemetry", response_model=GPSLocationResponse)
+@app.post("/api/chalo/telemetry", response_model=GPSLocationResponse)
+def ingest_chalo_telemetry(packet: ChaloTelemetryPacket) -> GPSLocationResponse:
+    """Ingests a normalized Chalo AVL telemetry packet, mapping vehicle and route identifiers."""
+    try:
+        return chalo_adapter.official_connector.ingest_packet(packet.model_dump())
+    except ValueError as e:
+        raise HTTPException(status_code=422, detail=str(e))
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@app.get("/api/chalo/mappings")
+def list_chalo_vehicle_mappings() -> dict:
+    """Returns external Chalo to internal Rathniti fleet asset mappings."""
+    session = SessionLocal()
+    try:
+        rows = session.query(ChaloVehicleMappingDB).all()
+        return {
+            "total": len(rows),
+            "mappings": [
+                {
+                    "external_vehicle_id": r.external_vehicle_id,
+                    "internal_vehicle_id": r.internal_vehicle_id,
+                    "registration_number": r.registration_number,
+                    "assigned_route_id": r.assigned_route_id,
+                    "depot_name": r.depot_name,
+                    "status": r.status,
+                }
+                for r in rows
+            ],
+        }
+    finally:
+        session.close()
 
 
 @app.post("/chalo/provider")

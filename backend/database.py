@@ -144,6 +144,39 @@ class DemandSurveyDB(Base):
     source_type = Column(String, default="MANUAL_VERIFIED", nullable=False)
 
 
+class ETAObservationDB(Base):
+    """Ground truth ETA validation observation record for empirical accuracy analysis."""
+    __tablename__ = "eta_observations"
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    route_id = Column(String, nullable=False, index=True)
+    stop_id = Column(String, nullable=False, index=True)
+    vehicle_id = Column(String, nullable=False, index=True)
+    predicted_eta_minutes = Column(Float, nullable=False)
+    actual_arrival_minutes = Column(Float, nullable=False)
+    absolute_error_minutes = Column(Float, nullable=False)
+    prediction_timestamp = Column(String, nullable=False)
+    observed_arrival_timestamp = Column(String, nullable=False)
+    calculation_basis = Column(String, default="LIVE_GPS_CORRIDOR_SPEED", nullable=False)
+    telemetry_age_seconds = Column(Integer, default=0, nullable=False)
+    confidence_score = Column(Float, default=0.90, nullable=False)
+    source_type = Column(String, default="AUTHORIZED_LIVE", nullable=False)
+
+
+class ChaloVehicleMappingDB(Base):
+    """External Chalo AVL identifier to internal Rathniti fleet asset mapping registry."""
+    __tablename__ = "chalo_vehicle_mappings"
+
+    external_vehicle_id = Column(String, primary_key=True)
+    internal_vehicle_id = Column(String, nullable=False, unique=True)
+    registration_number = Column(String, nullable=True)
+    assigned_route_id = Column(String, default="LCTSL-101", nullable=False)
+    device_imei = Column(String, nullable=True)
+    depot_name = Column(String, default="Gomti Nagar Depot", nullable=False)
+    status = Column(String, default="ACTIVE", nullable=False)
+    created_at = Column(String, default=get_current_iso_time, nullable=False)
+
+
 def _migrate_tables():
     """Adds missing columns dynamically to existing SQLite tables."""
     import sqlite3
@@ -501,6 +534,48 @@ def init_db():
                 ),
             ]
             session.add_all(demand_data)
+            session.commit()
+
+        # Seed Chalo vehicle mappings if empty
+        if session.query(ChaloVehicleMappingDB).count() == 0:
+            mappings = [
+                ChaloVehicleMappingDB(
+                    external_vehicle_id="CHALO-UP32-101",
+                    internal_vehicle_id="UP-32-LCT-101",
+                    registration_number="UP-32-LN-1001",
+                    assigned_route_id="LCTSL-101",
+                    depot_name="Gomti Nagar Depot",
+                ),
+                ChaloVehicleMappingDB(
+                    external_vehicle_id="CHALO-UP32-102",
+                    internal_vehicle_id="UP-32-LCT-102",
+                    registration_number="UP-32-LN-1002",
+                    assigned_route_id="LCTSL-101",
+                    depot_name="Gomti Nagar Depot",
+                ),
+                ChaloVehicleMappingDB(
+                    external_vehicle_id="CHALO-UP32-103",
+                    internal_vehicle_id="UP-32-LCT-103",
+                    registration_number="UP-32-LN-1003",
+                    assigned_route_id="LCTSL-101",
+                    depot_name="Gomti Nagar Depot",
+                ),
+                ChaloVehicleMappingDB(
+                    external_vehicle_id="CHALO-UP32-104",
+                    internal_vehicle_id="UP-32-LCT-104",
+                    registration_number="UP-32-LN-1004",
+                    assigned_route_id="LCTSL-101",
+                    depot_name="Gomti Nagar Depot",
+                ),
+                ChaloVehicleMappingDB(
+                    external_vehicle_id="CHALO-UP32-105",
+                    internal_vehicle_id="UP-32-LCT-105",
+                    registration_number="UP-32-LN-1005",
+                    assigned_route_id="LCTSL-101",
+                    depot_name="Gomti Nagar Depot",
+                ),
+            ]
+            session.add_all(mappings)
             session.commit()
 
     finally:

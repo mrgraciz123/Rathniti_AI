@@ -12,6 +12,14 @@ from backend.database import SessionLocal, VehicleDB, RouteDB, DemandDB, get_cur
 from backend.models import OptimizationResult, AllocationPlan
 
 
+# Transparent assignment plan for prototype corridors
+TARGET_ASSIGNMENTS: dict[str, list[str]] = {
+    "ROUTE-LKO-101": ["RTH-101", "RTH-102", "RTH-104"],
+    "ROUTE-LKO-204": ["RTH-103"],
+    "ROUTE-LKO-308": ["RTH-105"],
+}
+
+
 class FleetOptimizer:
     """
     Transparent, rule-based optimization engine.
@@ -28,16 +36,7 @@ class FleetOptimizer:
             # Available active/idle vehicles (excluding MAINTENANCE)
             available_vehicles = [v for v in vehicles if v.status != "MAINTENANCE"]
 
-            # Optimization Target Corridors & Allocation Plan:
-            # Corridor 101 has high demand -> Allocate 3 buses (RTH-101, RTH-102, RTH-104)
-            # Corridor 204 has medium demand -> Allocate 1 bus (RTH-103)
-            # Corridor 308 has low demand -> Allocate 1 bus (RTH-105)
-            # (RTH-104 is redeployed from IDLE depot to Corridor 101)
-            optimized_assignments: dict[str, list[str]] = {
-                "ROUTE-LKO-101": ["RTH-101", "RTH-102", "RTH-104"],
-                "ROUTE-LKO-204": ["RTH-103"],
-                "ROUTE-LKO-308": ["RTH-105"],
-            }
+            optimized_assignments = TARGET_ASSIGNMENTS
 
             # Baseline calculation (current state)
             baseline_waits = []

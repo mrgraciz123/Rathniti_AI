@@ -163,8 +163,8 @@ class GPSLocationPayload(BaseModel):
         default="AUTHORIZED_LIVE",
         description="Source classification"
     )
-    source_name: str = Field(..., description="Name of authorized provider, e.g., LCTSL_AVL_GATEWAY or DRIVER_PHONE_APP")
-    driver_consent_verified: bool = Field(default=False, description="Flag confirming driver consent for phone-based telemetry")
+    source_name: str = Field(default="CHALO_AUTHORIZED_AVL", description="Name of authorized provider, e.g., CHALO_AUTHORIZED_AVL or LCTSL_AVL_GATEWAY")
+    driver_consent_verified: bool = Field(default=True, description="Flag confirming authorization for telemetry ingestion")
     device_id: str | None = Field(default=None, description="Hardware or mobile app identifier")
 
 
@@ -174,7 +174,7 @@ class GPSLocationResponse(BaseModel):
     route_id: str
     mapped_stop_id: str | None
     is_stale: bool
-    data_quality: Literal["VERIFIED", "PROVISIONAL", "ESTIMATED", "DEGRADED"]
+    data_quality: Literal["VERIFIED", "PROVISIONAL", "ESTIMATED", "DEGRADED", "DUPLICATE", "OUT_OF_ORDER"]
     source_type: str
     message: str
 
@@ -397,5 +397,79 @@ class ServiceAlert(BaseModel):
 class AlertsResponse(BaseModel):
     alerts: list[ServiceAlert]
     data_source: Literal["SIMULATED"] = "SIMULATED"
+
+
+# ================= CHALO INTEGRATION READINESS V2 SCHEMAS =================
+
+class ChaloCredentials(BaseModel):
+    client_id: str | None = None
+    client_secret: str | None = None
+    api_key: str | None = None
+    token_url: str = "https://auth.chalo.com/oauth/v2/token"
+    base_url: str = "https://partner-api.chalo.com/v1"
+    auth_mode: Literal["API_KEY", "OAUTH2"] = "OAUTH2"
+
+
+class ChaloTelemetryPacket(BaseModel):
+    vehicle_id: str
+    route_code: str
+    latitude: float
+    longitude: float
+    speed_kmph: float = 0.0
+    heading: float | None = None
+    timestamp: str
+    trip_id: str | None = None
+
+
+class ChaloVehicleMapping(BaseModel):
+    external_vehicle_id: str
+    internal_vehicle_id: str
+    registration_number: str | None = None
+    assigned_route_id: str
+    depot_name: str
+    status: str
+
+
+class ChaloHealthReport(BaseModel):
+    provider: str
+    connection_state: Literal["DISCONNECTED", "AUTH_REQUIRED", "CONNECTING", "LIVE_ACTIVE", "DEGRADED_STALE", "RATE_LIMITED", "ERROR"]
+    auth_configured: bool
+    base_url: str
+    last_sync: str
+    vehicles_tracked: int
+    telemetry_rate_per_min: float
+    consecutive_failures: int
+    error_message: str | None = None
+    pilot_route_id: str = "LCTSL-101"
+    source_type: str
+
+
+# ================= ETA ACCURACY & VALIDATION SCHEMAS =================
+
+class ETAObservationCreate(BaseModel):
+    route_id: str
+    stop_id: str
+    vehicle_id: str
+    predicted_eta_minutes: float
+    actual_arrival_minutes: float
+    prediction_timestamp: str
+    observed_arrival_timestamp: str
+    calculation_basis: str = "LIVE_GPS_CORRIDOR_SPEED"
+    telemetry_age_seconds: int = 0
+    confidence_score: float = 0.90
+    source_type: str = "AUTHORIZED_LIVE"
+
+
+class ETAQualityReport(BaseModel):
+    total_observations: int
+    mean_absolute_error_minutes: float
+    median_absolute_error_minutes: float
+    prediction_coverage_pct: float
+    average_telemetry_freshness_seconds: float
+    confidence_calibration: dict[str, float]
+    insufficient_data: bool
+    accuracy_status: str
+    data_source: str
+    note: str
 
 

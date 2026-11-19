@@ -12,7 +12,14 @@ Engineering & Compliance Standards:
 
 from datetime import datetime, timezone, timedelta
 import math
-from backend.database import SessionLocal, VehicleDB, StopDB, VehicleLocationHistoryDB, get_current_iso_time
+from backend.database import (
+    SessionLocal,
+    VehicleDB,
+    StopDB,
+    VehicleLocationHistoryDB,
+    ChaloVehicleMappingDB,
+    get_current_iso_time,
+)
 from backend.models import GPSLocationPayload, GPSLocationResponse
 
 LUCKNOW_BOUNDS = {
@@ -81,10 +88,54 @@ class GPSService:
 
         session = SessionLocal()
         try:
-            # 4. Vehicle-to-Route Mapping: Find nearest stop along route
+            # 4. External-to-Internal Vehicle & Route Mapping Lookup
+            effective_vehicle_id = payload.vehicle_id
+            effective_route_id = payload.route_id
+
+            mapping = session.query(ChaloVehicleMappingDB).filter(
+                (ChaloVehicleMappingDB.external_vehicle_id == payload.vehicle_id) |
+                (ChaloVehicleMappingDB.internal_vehicle_id == payload.vehicle_id)
+            ).first()
+
+            if mapping:
+                effective_vehicle_id = mapping.internal_vehicle_id
+                if not effective_route_id or effective_route_id == "DEFAULT":
+                    effective_route_id = mapping.assigned_route_id
+
+            # 5. Duplicate Packet Detection
+            existing_v = session.query(VehicleDB).filter(VehicleDB.vehicle_id == effective_vehicle_id).first()
+            if existing_v and existing_v.observed_at == payload.timestamp:
+                if (
+                    abs(existing_v.latitude - payload.latitude) < 0.0001
+                    and abs(existing_v.longitude - payload.longitude) < 0.0001
+                ):
+                    return GPSLocationResponse(
+                        status="DUPLICATE_IGNORED",
+                        vehicle_id=effective_vehicle_id,
+                        route_id=effective_route_id,
+                        mapped_stop_id=None,
+                        is_stale=is_stale,
+                        data_quality="DUPLICATE",
+                        source_type=payload.source_type,
+                        message="Duplicate telemetry packet ignored.",
+                    )
+
+            # 6. Out-of-Order Timestamp Detection
+            is_out_of_order = False
+            if existing_v and existing_v.observed_at:
+                try:
+                    last_obs = datetime.fromisoformat(existing_v.observed_at.replace("Z", "+00:00"))
+                    if last_obs.tzinfo is None:
+                        last_obs = last_obs.replace(tzinfo=timezone.utc)
+                    if obs_time < last_obs:
+                        is_out_of_order = True
+                except Exception:
+                    pass
+
+            # 7. Vehicle-to-Route Mapping: Find nearest stop along route
             stops = (
                 session.query(StopDB)
-                .filter(StopDB.route_id == payload.route_id)
+                .filter(StopDB.route_id == effective_route_id)
                 .order_by(StopDB.sequence)
                 .all()
             )
@@ -97,32 +148,9 @@ class GPSService:
                 )
                 nearest_stop_id = nearest_stop.stop_id
 
-            # 5. Upsert active vehicle state
-            v = session.query(VehicleDB).filter(VehicleDB.vehicle_id == payload.vehicle_id).first()
-            if not v:
-                v = VehicleDB(
-                    vehicle_id=payload.vehicle_id,
-                    route_id=payload.route_id,
-                    capacity=45,
-                )
-                session.add(v)
-
-            v.route_id = payload.route_id
-            v.latitude = payload.latitude
-            v.longitude = payload.longitude
-            v.speed_kmph = payload.speed_kmph
-            v.status = "IN_TRANSIT" if payload.speed_kmph > 3.0 else "STOPPED"
-            v.last_updated = get_current_iso_time()
-            v.source_type = payload.source_type
-            v.source_name = payload.source_name
-            v.fetched_at = get_current_iso_time()
-            v.observed_at = payload.timestamp
-            v.data_quality = data_quality
-            v.is_simulated = (payload.source_type == "SIMULATED")
-
-            # 6. Save Historical Breadcrumb
+            # 8. Record Historical Breadcrumb (always recorded for temporal spatial audit)
             breadcrumb = VehicleLocationHistoryDB(
-                vehicle_id=payload.vehicle_id,
+                vehicle_id=effective_vehicle_id,
                 latitude=payload.latitude,
                 longitude=payload.longitude,
                 speed_kmph=payload.speed_kmph,
@@ -131,7 +159,44 @@ class GPSService:
                 source_name=payload.source_name,
             )
             session.add(breadcrumb)
+
+            # 9. Upsert active vehicle state (ONLY if NOT out-of-order)
+            if not is_out_of_order:
+                v = existing_v
+                if not v:
+                    v = VehicleDB(
+                        vehicle_id=effective_vehicle_id,
+                        route_id=effective_route_id,
+                        capacity=45,
+                    )
+                    session.add(v)
+
+                v.route_id = effective_route_id
+                v.latitude = payload.latitude
+                v.longitude = payload.longitude
+                v.speed_kmph = payload.speed_kmph
+                v.status = "IN_TRANSIT" if payload.speed_kmph > 3.0 else "STOPPED"
+                v.last_updated = get_current_iso_time()
+                v.source_type = payload.source_type
+                v.source_name = payload.source_name
+                v.fetched_at = get_current_iso_time()
+                v.observed_at = payload.timestamp
+                v.data_quality = data_quality
+                v.is_simulated = (payload.source_type == "SIMULATED")
+
             session.commit()
+
+            if is_out_of_order:
+                return GPSLocationResponse(
+                    status="OUT_OF_ORDER_RECORDED",
+                    vehicle_id=effective_vehicle_id,
+                    route_id=effective_route_id,
+                    mapped_stop_id=nearest_stop_id,
+                    is_stale=is_stale,
+                    data_quality="OUT_OF_ORDER",
+                    source_type=payload.source_type,
+                    message="Historical breadcrumb logged; current vehicle position retained from newer observation.",
+                )
 
             msg = "Telemetry ingested successfully."
             if is_stale:
@@ -139,8 +204,8 @@ class GPSService:
 
             return GPSLocationResponse(
                 status="STALE_DATA" if is_stale else "ACCEPTED",
-                vehicle_id=payload.vehicle_id,
-                route_id=payload.route_id,
+                vehicle_id=effective_vehicle_id,
+                route_id=effective_route_id,
                 mapped_stop_id=nearest_stop_id,
                 is_stale=is_stale,
                 data_quality=data_quality,
