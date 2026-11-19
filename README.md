@@ -1,18 +1,18 @@
-# Rathniti AI — Fleet Operations Prototype
+# Rathniti AI — Urban Mobility Intelligence Platform
 
-Welcome to **Rathniti AI**, a local-first, simulation-first fleet management and decision-support prototype.
+Welcome to **Rathniti AI**, a local-first, simulation-first urban public transport intelligence and fleet optimization platform focused on Lucknow metropolitan transit corridors.
 
-> **⚠️ SAFETY & DATA PRINCIPLES**  
-> - **Mode:** All vehicle telemetry, locations, and schedules are purely **`SIMULATED`**.  
-> - **Zero Budget (₹0):** Built entirely with free, local tools. No paid cloud services or paid APIs.  
-> - **Advisory Only:** There is zero automatic vehicle dispatch and zero connection to real emergency response systems.  
-> - **Privacy First:** No camera/audio feeds or passenger personal identity data.
+> **⚠️ SAFETY & ETHICAL PRINCIPLES**  
+> - **Simulated Data Mode:** All vehicle telemetry, GPS coordinates, passenger loads, and headway metrics are synthetic simulation records for Lucknow.  
+> - **Zero Budget (₹0):** Built entirely with free, local tools (SQLite, FastAPI, React, Leaflet, OpenStreetMap, Recharts). No paid cloud services or paid APIs.  
+> - **Advisory Decision Support:** Zero automatic vehicle control and zero connection to real emergency services.  
+> - **Non-Intrusive Chalo Integration Adapter:** Operates via a modular interface with synthetic GTFS-RT demo telemetry. Strictly respects platform terms without scraping or unauthorized API calls; live feeds require enterprise partner credentials.
 
 ---
 
 ## 🚀 Quick Start Guide (Windows PowerShell)
 
-Follow these exact steps in Windows PowerShell to run and test the prototype locally on your laptop.
+Follow these exact steps in Windows PowerShell to run and test the complete prototype locally on your laptop.
 
 ### 1. Prerequisites Check
 
@@ -47,12 +47,19 @@ npm -v
    INFO:     Application startup complete.
    ```
 
-5. Test the health and vehicles endpoints in your browser or with PowerShell:
-   ```powershell
-   Invoke-RestMethod http://localhost:8000/health
-   Invoke-RestMethod http://localhost:8000/vehicles
-   ```
-   **Expected Fleet Response:** Returns 5 simulated vehicles situated in the Lucknow demo corridor (Charbagh, Hazratganj, Gomti Nagar, Alambagh, Munshi Pulia) with explicit `SIMULATED` tags.
+5. Available Endpoints:
+   - `GET  /health` &mdash; System status & SQLite persistence readiness.
+   - `GET  /vehicles` &mdash; 5 simulated vehicles (RTH-101 to RTH-105).
+   - `PUT  /vehicles/{id}` &mdash; Update vehicle assignment, status, speed, or coordinates.
+   - `POST /vehicles/reset` &mdash; Reset fleet to Lucknow baseline.
+   - `GET  /routes` &mdash; Lucknow transit corridors with sequential stops.
+   - `GET  /demand` &mdash; Simulated passenger loads by corridor (peak vs off-peak).
+   - `POST /optimize` &mdash; Fleet optimization solver (before/after comparisons & explanations).
+   - `POST /optimize/apply` &mdash; Apply recommendations directly to the active fleet.
+   - `GET  /chalo/status` &mdash; Chalo adapter provider, sync status, and auth config.
+   - `POST /chalo/provider` &mdash; Toggle provider (MOCK vs OFFICIAL_API).
+   - `POST /chalo/sync` &mdash; Ingest and normalize transit telemetry.
+   - `POST /simulation/tick` &mdash; Advance simulated vehicle positions along corridors.
 
 ---
 
@@ -66,10 +73,7 @@ In your PowerShell terminal, execute:
 
 **Expected Output:**
 ```text
-backend/tests/test_health.py::test_health_check_returns_200_and_simulated_mode PASSED
-backend/tests/test_vehicles.py::test_get_vehicles_endpoint_returns_lucknow_simulated_fleet PASSED
-... (boundary value and invalid rejection tests)
-======================== 44 passed in ...s =========================
+51 passed in 1.5s
 ```
 
 ---
@@ -92,15 +96,15 @@ backend/tests/test_vehicles.py::test_get_vehicles_endpoint_returns_lucknow_simul
      VITE v8.3.5  ready in ... ms
 
      ➜  Local:   http://localhost:5173/
-     ➜  Network: use --host to expose
-     ➜  press h + enter to show help
    ```
 
 5. Open [http://localhost:5173](http://localhost:5173) in your web browser. You will see:
-   - The **Rathniti AI** header.
-   - The amber **SIMULATED DATA ONLY** banner.
-   - The **Simulated Fleet Overview (Lucknow Demo)** table with 5 vehicles.
-   - The **Backend Health Status** card showing 🟢 **Online**.
+   - The **Navy Blue & Royal Yellow** operations dashboard.
+   - The **Interactive Urban Mobility Map** with Leaflet and OpenStreetMap.
+   - Five simulated buses moving along Lucknow corridors (Charbagh, Hazratganj, Gomti Nagar, Alambagh, Munshi Pulia).
+   - **Fleet Optimization Engine** with before/after headway and waiting time comparisons.
+   - **Chalo Transit Integration Adapter** panel with provider selection and telemetry sync.
+   - **Mobility Demand & Environmental Analytics** powered by Recharts.
 
 ---
 
@@ -115,7 +119,7 @@ npm run build
 
 **Expected Output:**
 ```text
-✓ built in ...ms
+✓ built in ~500ms
 ```
 
 ---
@@ -124,34 +128,29 @@ npm run build
 
 ```text
 d:\SaathiRide\Rathniti_Antigravity_Bootstrap\
-├── .agents/                    # Antigravity agent instructions and core rules
-├── docs/                       # Project documentation
-│   ├── DECISIONS.md            # Architecture decision records (D-001 to D-006)
-│   ├── ROADMAP.md              # Milestone progression (Milestone 0 to 9)
-│   └── SYSTEM_DESIGN.md        # System architecture and data contracts
 ├── backend/                    # Python FastAPI application
-│   ├── main.py                 # API entry point & /health, /vehicles endpoints
-│   ├── models.py               # Pydantic schemas with hardened coordinate & speed validation
-│   ├── fleet_service.py        # In-memory store of 5 simulated Lucknow vehicles
+│   ├── main.py                 # API entry point & all REST endpoints
+│   ├── models.py               # Pydantic schemas (Vehicle, Route, Demand, Optimization, Chalo)
+│   ├── database.py             # SQLite database & SQLAlchemy ORM persistence
+│   ├── fleet_service.py        # Fleet CRUD & persistence service
+│   ├── demand_service.py       # Corridor routing & passenger demand modeling
+│   ├── optimizer.py            # Transparent fleet allocation & headway optimization solver
+│   ├── chalo_adapter.py        # Modular Chalo integration layer (Mock & Official API placeholder)
+│   ├── simulation_service.py   # Telemetry ticker & coordinate interpolation along corridors
 │   ├── requirements.txt        # Free, lightweight Python dependencies
-│   └── tests/                  # Automated pytest suite
-│       ├── test_health.py      # Health endpoint test
-│       └── test_vehicles.py    # Lucknow fleet & validation hardening tests
-├── frontend/                   # React + TypeScript + Vite web application
-│   ├── src/                    # UI source code (App.tsx, styles, components)
-│   ├── package.json            # Frontend dependencies and scripts
+│   └── tests/                  # Automated pytest test suites (51 passing unit tests)
+├── frontend/                   # React 19 + TypeScript + Vite web application
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── UrbanMap.tsx            # Interactive Leaflet map with OpenStreetMap & bus markers
+│   │   │   ├── OptimizationPanel.tsx   # Fleet optimization engine with before/after comparisons
+│   │   │   ├── DemandAnalytics.tsx     # Recharts demand distribution & emission analytics
+│   │   │   ├── ChaloIntegrationCard.tsx# Chalo adapter status, provider toggle & telemetry sync
+│   │   │   └── FleetManagement.tsx     # Vehicle dispatch, status updates & table
+│   │   ├── App.tsx                     # Main operations dashboard & sidebar navigation
+│   │   ├── App.css                     # Navy Blue & Royal Yellow design system
+│   │   └── types.ts                    # TypeScript data contracts
+│   ├── package.json            # Frontend dependencies (Leaflet, Recharts, React 19)
 │   └── vite.config.ts          # Vite bundler configuration
-├── .gitignore                  # Git ignore rules for venv, node_modules, and cache
-└── README.md                   # This quick-start guide
+└── README.md                   # This documentation guide
 ```
-
----
-
-## 🎯 Current Milestone Status
-
-- [x] **Milestone 1 — Running Skeleton:** Complete (FastAPI backend + React/TS shell + automated tests + build checks).
-- [x] **Milestone 2 — Simulated Fleet:** Complete (5 simulated vehicles + coordinate/speed validation + fleet table + tests).
-- [x] **Milestone 2.1 — Lucknow Demo Data & Validation Hardening:** Complete (Plausible Lucknow demo coordinates + NaN/inf/boundary validation + 44 unit tests).
-- [ ] **Milestone 3 — Map and Telemetry:** Next milestone (Leaflet map markers + `POST /telemetry` + route simulator).
-
-

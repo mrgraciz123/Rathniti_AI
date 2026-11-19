@@ -1,18 +1,12 @@
 """
-Fleet management service and in-memory simulated dataset.
-Provides five clearly labeled simulated vehicles for Milestone 2.
+Fleet management service and SQLite persistence layer.
+Provides five clearly labeled simulated vehicles for Lucknow operations.
 """
 
 from datetime import datetime, timezone
-from backend.models import Vehicle, FleetResponse
+from backend.models import Vehicle, FleetResponse, VehicleCreateUpdate
+from backend.database import init_db, SessionLocal, VehicleDB, get_current_iso_time
 
-
-def get_current_iso_time() -> str:
-    """Helper returning current UTC timestamp in ISO 8601 format."""
-    return datetime.now(timezone.utc).isoformat()
-
-
-# Five simulated vehicles with representative coordinates and operational statuses
 # Plausible demo locations within Lucknow, Uttar Pradesh (Charbagh, Hazratganj, Gomti Nagar, Alambagh, Munshi Pulia)
 # Clearly labeled SIMULATED: synthetic demo records only, no live transit feeds.
 INITIAL_SIMULATED_FLEET: list[dict] = [
@@ -74,23 +68,104 @@ INITIAL_SIMULATED_FLEET: list[dict] = [
 ]
 
 
-
 class FleetService:
-    """Manages simulated vehicle state."""
+    """Manages simulated vehicle state backed by SQLite persistence."""
 
     def __init__(self):
-        # Validate each item through the Vehicle Pydantic model
-        self._vehicles: list[Vehicle] = [
-            Vehicle(**data) for data in INITIAL_SIMULATED_FLEET
-        ]
+        init_db()
+
+    def _to_pydantic(self, row: VehicleDB) -> Vehicle:
+        return Vehicle(
+            vehicle_id=row.vehicle_id,
+            route_id=row.route_id,
+            status=row.status,
+            latitude=row.latitude,
+            longitude=row.longitude,
+            speed_kmph=row.speed_kmph,
+            capacity=row.capacity,
+            data_source="SIMULATED",
+            last_updated=row.last_updated,
+        )
 
     def list_vehicles(self) -> FleetResponse:
         """Returns all simulated vehicles with metadata envelope."""
-        return FleetResponse(
-            total=len(self._vehicles),
-            data_source="SIMULATED",
-            vehicles=self._vehicles,
-        )
+        session = SessionLocal()
+        try:
+            records = session.query(VehicleDB).order_by(VehicleDB.vehicle_id).all()
+            if not records:
+                # Re-seed if accidentally cleared
+                init_db()
+                records = session.query(VehicleDB).order_by(VehicleDB.vehicle_id).all()
+            vehicles = [self._to_pydantic(r) for r in records]
+            return FleetResponse(
+                total=len(vehicles),
+                data_source="SIMULATED",
+                vehicles=vehicles,
+            )
+        finally:
+            session.close()
+
+    def get_vehicle(self, vehicle_id: str) -> Vehicle | None:
+        """Retrieves a single vehicle by vehicle_id."""
+        session = SessionLocal()
+        try:
+            row = session.query(VehicleDB).filter(VehicleDB.vehicle_id == vehicle_id).first()
+            if row:
+                return self._to_pydantic(row)
+            return None
+        finally:
+            session.close()
+
+    def update_vehicle(self, vehicle_id: str, updates: VehicleCreateUpdate) -> Vehicle | None:
+        """Updates route, status, coordinates, speed, or capacity of a vehicle."""
+        session = SessionLocal()
+        try:
+            row = session.query(VehicleDB).filter(VehicleDB.vehicle_id == vehicle_id).first()
+            if not row:
+                return None
+            row.route_id = updates.route_id
+            row.status = updates.status
+            row.latitude = updates.latitude
+            row.longitude = updates.longitude
+            row.speed_kmph = updates.speed_kmph
+            row.capacity = updates.capacity
+            row.last_updated = get_current_iso_time()
+            session.commit()
+            session.refresh(row)
+            return self._to_pydantic(row)
+        finally:
+            session.close()
+
+    def update_telemetry(self, vehicle_id: str, lat: float, lon: float, speed: float, status: str | None = None) -> Vehicle | None:
+        """Updates simulated GPS and speed telemetry."""
+        session = SessionLocal()
+        try:
+            row = session.query(VehicleDB).filter(VehicleDB.vehicle_id == vehicle_id).first()
+            if not row:
+                return None
+            row.latitude = lat
+            row.longitude = lon
+            row.speed_kmph = speed
+            if status:
+                row.status = status
+            row.last_updated = get_current_iso_time()
+            session.commit()
+            session.refresh(row)
+            return self._to_pydantic(row)
+        finally:
+            session.close()
+
+    def reset_fleet(self) -> FleetResponse:
+        """Resets the fleet to the default 5 demo vehicles."""
+        session = SessionLocal()
+        try:
+            session.query(VehicleDB).delete()
+            for v_data in INITIAL_SIMULATED_FLEET:
+                session.add(VehicleDB(**v_data))
+            session.commit()
+        finally:
+            session.close()
+        return self.list_vehicles()
 
 
 fleet_service = FleetService()

@@ -26,6 +26,8 @@ yarn-error.log*
 !.env.example
 
 # Editor and OS
+*.db
+*.sqlite3
 .vscode/
 .idea/
 *.swp

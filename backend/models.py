@@ -82,3 +82,88 @@ class FleetResponse(BaseModel):
     total: int
     data_source: Literal["SIMULATED"] = "SIMULATED"
     vehicles: list[Vehicle]
+
+
+class VehicleCreateUpdate(BaseModel):
+    """Schema for creating or updating a vehicle."""
+    route_id: str
+    status: Literal["IN_TRANSIT", "STOPPED", "IDLE", "MAINTENANCE"] = "IN_TRANSIT"
+    latitude: float
+    longitude: float
+    speed_kmph: float
+    capacity: int = 45
+
+
+class Stop(BaseModel):
+    stop_id: str
+    route_id: str
+    name: str
+    sequence: int
+    latitude: float
+    longitude: float
+
+
+class Route(BaseModel):
+    route_id: str
+    name: str
+    origin: str
+    destination: str
+    distance_km: float
+    base_cycle_time_min: int
+    color: str
+    stops: list[Stop] = []
+
+
+class RouteListResponse(BaseModel):
+    total: int
+    data_source: Literal["SIMULATED"] = "SIMULATED"
+    routes: list[Route]
+
+
+class RouteDemand(BaseModel):
+    route_id: str
+    hourly_passenger_demand: int
+    is_peak: bool
+    underutilized: bool
+    overcrowded: bool
+    data_source: Literal["SIMULATED"] = "SIMULATED"
+    last_updated: str
+
+
+class DemandResponse(BaseModel):
+    total_hourly_demand: int
+    routes_demand: list[RouteDemand]
+    data_source: Literal["SIMULATED"] = "SIMULATED"
+
+
+class AllocationPlan(BaseModel):
+    route_id: str
+    assigned_vehicle_ids: list[str]
+    current_headway_min: float
+    optimized_headway_min: float
+    passenger_demand: int
+    unallocated_demand: int
+    expected_utilization_pct: float
+    estimated_waiting_time_min: float
+
+
+class OptimizationResult(BaseModel):
+    before_avg_waiting_time_min: float
+    after_avg_waiting_time_min: float
+    improvement_pct: float
+    total_emissions_saved_kg: float
+    allocations: list[AllocationPlan]
+    explanations: list[str]
+    data_source: Literal["SIMULATED"] = "SIMULATED"
+    timestamp: str
+
+
+class ChaloStatus(BaseModel):
+    provider: Literal["MOCK", "OFFICIAL_API"]
+    status: str
+    message: str
+    data_source: Literal["SIMULATED", "CHALO_PARTNER_FEED"]
+    auth_configured: bool
+    last_sync: str
+    vehicles_synced: int
+

@@ -1,102 +1,256 @@
 import { useState, useEffect, useCallback, useMemo } from 'react';
 import './App.css';
+import type {
+  Vehicle,
+  FleetResponse,
+  Route,
+  RouteListResponse,
+  RouteDemand,
+  DemandResponse,
+  OptimizationResult,
+  ChaloStatus,
+  HealthResponse,
+} from './types';
+import UrbanMap from './components/UrbanMap';
+import OptimizationPanel from './components/OptimizationPanel';
+import DemandAnalytics from './components/DemandAnalytics';
+import ChaloIntegrationCard from './components/ChaloIntegrationCard';
+import FleetManagement from './components/FleetManagement';
 
-interface HealthResponse {
-  status: string;
-  service: string;
-  mode: string;
-  version: string;
-}
-
-interface Vehicle {
-  vehicle_id: string;
-  route_id: string;
-  status: 'IN_TRANSIT' | 'STOPPED' | 'IDLE' | 'MAINTENANCE';
-  latitude: number;
-  longitude: number;
-  speed_kmph: number;
-  capacity: number;
-  data_source: string;
-  last_updated: string;
-}
-
-interface FleetResponse {
-  total: number;
-  data_source: string;
-  vehicles: Vehicle[];
-}
-
+type NavTab = 'overview' | 'map' | 'fleet' | 'optimization' | 'analytics' | 'chalo';
 type ConnectionState = 'checking' | 'connected' | 'disconnected';
-type StatusFilter = 'ALL' | 'IN_TRANSIT' | 'STOPPED' | 'IDLE';
 
 export default function App() {
+  const [activeTab, setActiveTab] = useState<NavTab>('overview');
   const [connectionState, setConnectionState] = useState<ConnectionState>('checking');
   const [healthData, setHealthData] = useState<HealthResponse | null>(null);
   const [lastChecked, setLastChecked] = useState<string>('Never');
+
+  // Core Data States
+  const [vehicles, setVehicles] = useState<Vehicle[]>([]);
+  const [routes, setRoutes] = useState<Route[]>([]);
+  const [demandList, setDemandList] = useState<RouteDemand[]>([]);
+  const [optimizationResult, setOptimizationResult] = useState<OptimizationResult | null>(null);
+  const [chaloStatus, setChaloStatus] = useState<ChaloStatus | null>(null);
+
+  // Loading & Async Flags
+  const [isFleetLoading, setIsFleetLoading] = useState<boolean>(false);
+  const [isOptimizing, setIsOptimizing] = useState<boolean>(false);
+  const [isApplying, setIsApplying] = useState<boolean>(false);
+  const [isSyncing, setIsSyncing] = useState<boolean>(false);
+  const [isSimulating, setIsSimulating] = useState<boolean>(false);
+  const [isPeak, setIsPeak] = useState<boolean>(true);
+
+  // Status Banners
+  const [syncMessage, setSyncMessage] = useState<string | null>(null);
+  const [applySuccessMessage, setApplySuccessMessage] = useState<string | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
-  // Fleet state
-  const [vehicles, setVehicles] = useState<Vehicle[]>([]);
-  const [isFleetLoading, setIsFleetLoading] = useState<boolean>(false);
-  const [fleetError, setFleetError] = useState<string | null>(null);
-  const [statusFilter, setStatusFilter] = useState<StatusFilter>('ALL');
-
+  // 1. Health check
   const checkHealth = useCallback(async () => {
     setConnectionState('checking');
-    setErrorMessage(null);
-
     try {
-      const response = await fetch('http://localhost:8000/health');
-      if (!response.ok) {
-        throw new Error(`Server returned HTTP ${response.status}`);
-      }
-      const data: HealthResponse = await response.json();
+      const res = await fetch('http://localhost:8000/health');
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data: HealthResponse = await res.json();
       setHealthData(data);
       setConnectionState('connected');
       setLastChecked(new Date().toLocaleTimeString());
-    } catch (err: unknown) {
+    } catch {
       setConnectionState('disconnected');
       setHealthData(null);
       setLastChecked(new Date().toLocaleTimeString());
-      if (err instanceof Error) {
-        setErrorMessage(err.message);
-      } else {
-        setErrorMessage('Failed to connect to backend server');
-      }
     }
   }, []);
 
+  // 2. Fetch fleet
   const fetchVehicles = useCallback(async () => {
     setIsFleetLoading(true);
-    setFleetError(null);
-
     try {
-      const response = await fetch('http://localhost:8000/vehicles');
-      if (!response.ok) {
-        throw new Error(`Failed to load vehicles (HTTP ${response.status})`);
-      }
-      const data: FleetResponse = await response.json();
+      const res = await fetch('http://localhost:8000/vehicles');
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data: FleetResponse = await res.json();
       setVehicles(data.vehicles);
     } catch (err: unknown) {
-      if (err instanceof Error) {
-        setFleetError(err.message);
-      } else {
-        setFleetError('Unable to load simulated fleet');
-      }
+      if (err instanceof Error) setErrorMessage(err.message);
     } finally {
       setIsFleetLoading(false);
     }
   }, []);
 
+  // 3. Fetch routes
+  const fetchRoutes = useCallback(async () => {
+    try {
+      const res = await fetch('http://localhost:8000/routes');
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data: RouteListResponse = await res.json();
+      setRoutes(data.routes);
+    } catch (err: unknown) {
+      console.error('Failed to load routes', err);
+    }
+  }, []);
+
+  // 4. Fetch demand
+  const fetchDemand = useCallback(async (peak: boolean) => {
+    try {
+      const res = await fetch(`http://localhost:8000/demand?is_peak=${peak}`);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data: DemandResponse = await res.json();
+      setDemandList(data.routes_demand);
+    } catch (err: unknown) {
+      console.error('Failed to load demand', err);
+    }
+  }, []);
+
+  // 5. Fetch Chalo status
+  const fetchChaloStatus = useCallback(async () => {
+    try {
+      const res = await fetch('http://localhost:8000/chalo/status');
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data: ChaloStatus = await res.json();
+      setChaloStatus(data);
+    } catch (err: unknown) {
+      console.error('Failed to load Chalo status', err);
+    }
+  }, []);
+
+  // 6. Run Optimization
+  const handleRunOptimization = useCallback(async (peak: boolean) => {
+    setIsOptimizing(true);
+    setApplySuccessMessage(null);
+    try {
+      const res = await fetch(`http://localhost:8000/optimize?is_peak=${peak}`, {
+        method: 'POST',
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data: OptimizationResult = await res.json();
+      setOptimizationResult(data);
+    } catch (err: unknown) {
+      console.error('Failed to run optimization', err);
+    } finally {
+      setIsOptimizing(false);
+    }
+  }, []);
+
+  // 7. Apply optimization plan
+  const handleApplyPlan = useCallback(async () => {
+    setIsApplying(true);
+    try {
+      const res = await fetch(`http://localhost:8000/optimize/apply?is_peak=${isPeak}`, {
+        method: 'POST',
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      setApplySuccessMessage('Plan successfully applied! Idle bus RTH-104 mobilized to Corridor 101.');
+      await fetchVehicles();
+    } catch (err: unknown) {
+      console.error('Failed to apply plan', err);
+    } finally {
+      setIsApplying(false);
+    }
+  }, [isPeak, fetchVehicles]);
+
+  // 8. Chalo provider switch
+  const handleSetChaloProvider = useCallback(async (provider: 'MOCK' | 'OFFICIAL_API') => {
+    try {
+      const res = await fetch(`http://localhost:8000/chalo/provider?provider=${provider}`, {
+        method: 'POST',
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data: ChaloStatus = await res.json();
+      setChaloStatus(data);
+      setSyncMessage(null);
+    } catch (err: unknown) {
+      console.error('Failed to set provider', err);
+    }
+  }, []);
+
+  // 9. Chalo sync
+  const handleSyncChalo = useCallback(async () => {
+    setIsSyncing(true);
+    setSyncMessage(null);
+    try {
+      const res = await fetch('http://localhost:8000/chalo/sync', {
+        method: 'POST',
+      });
+      if (res.status === 403) {
+        setSyncMessage('Sync blocked: Official enterprise credentials required to fetch live feed. Switched to safe fallback.');
+        await fetchChaloStatus();
+        return;
+      }
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data: FleetResponse = await res.json();
+      setVehicles(data.vehicles);
+      setSyncMessage('Successfully ingested normalized telemetry feed for 5 Lucknow transit buses.');
+      await fetchChaloStatus();
+    } catch (err: unknown) {
+      if (err instanceof Error) setSyncMessage(`Sync failed: ${err.message}`);
+    } finally {
+      setIsSyncing(false);
+    }
+  }, [fetchChaloStatus]);
+
+  // 10. Simulation tick
+  const handleStepSimulation = useCallback(async () => {
+    try {
+      const res = await fetch('http://localhost:8000/simulation/tick', {
+        method: 'POST',
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data: FleetResponse = await res.json();
+      setVehicles(data.vehicles);
+    } catch (err: unknown) {
+      console.error('Failed to step simulation', err);
+    }
+  }, []);
+
+  // 11. Reset fleet
+  const handleResetFleet = useCallback(async () => {
+    try {
+      const res = await fetch('http://localhost:8000/vehicles/reset', {
+        method: 'POST',
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data: FleetResponse = await res.json();
+      setVehicles(data.vehicles);
+      setApplySuccessMessage(null);
+    } catch (err: unknown) {
+      console.error('Failed to reset fleet', err);
+    }
+  }, []);
+
+  // 12. Update vehicle
+  const handleUpdateVehicle = useCallback(async (vehicleId: string, updates: Partial<Vehicle>) => {
+    try {
+      const res = await fetch(`http://localhost:8000/vehicles/${vehicleId}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(updates),
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      await fetchVehicles();
+    } catch (err: unknown) {
+      console.error('Failed to update vehicle', err);
+    }
+  }, [fetchVehicles]);
+
+  // Initial load
   useEffect(() => {
     checkHealth();
     fetchVehicles();
-  }, [checkHealth, fetchVehicles]);
+    fetchRoutes();
+    fetchDemand(true);
+    fetchChaloStatus();
+    handleRunOptimization(true);
+  }, [checkHealth, fetchVehicles, fetchRoutes, fetchDemand, fetchChaloStatus, handleRunOptimization]);
 
-  const filteredVehicles = useMemo(() => {
-    if (statusFilter === 'ALL') return vehicles;
-    return vehicles.filter((v) => v.status === statusFilter);
-  }, [vehicles, statusFilter]);
+  // Auto simulation ticker (every 2.5 seconds when active)
+  useEffect(() => {
+    if (!isSimulating) return;
+    const interval = setInterval(() => {
+      handleStepSimulation();
+    }, 2500);
+    return () => clearInterval(interval);
+  }, [isSimulating, handleStepSimulation]);
 
   const fleetStats = useMemo(() => {
     return {
@@ -114,13 +268,26 @@ export default function App() {
         <div className="brand-section">
           <div className="brand-icon">R</div>
           <div>
-            <h1 className="brand-title">Rathniti AI — Fleet Operations</h1>
-            <p className="brand-subtitle">Local simulation-first fleet management prototype</p>
+            <h1 className="brand-title">Rathniti AI &mdash; Urban Mobility Intelligence</h1>
+            <p className="brand-subtitle">
+              Fleet management & optimization platform &bull; Lucknow Metropolitan Transit
+            </p>
           </div>
         </div>
         <div className="header-meta">
-          <span className="tag-badge">MILESTONE 2.1: LUCKNOW DEMO</span>
-          <span className="clock-display">Local Dev: localhost</span>
+          <span className="tag-badge royal-badge">PROTOTYPE 2026</span>
+          <div
+            className={`status-pill ${
+              connectionState === 'connected'
+                ? 'status-online'
+                : connectionState === 'disconnected'
+                ? 'status-offline'
+                : 'status-checking'
+            }`}
+          >
+            <span className="status-indicator-dot" />
+            {connectionState === 'connected' ? 'SQLite Online' : connectionState === 'disconnected' ? 'Offline' : 'Connecting'}
+          </div>
         </div>
       </header>
 
@@ -128,278 +295,258 @@ export default function App() {
       <div className="simulation-banner" role="alert">
         <span className="banner-pill">SIMULATED DATA ONLY</span>
         <span className="banner-text">
-          All vehicle locations, telemetry, schedules, and occupancy metrics are synthetic mock data for development.
-          This software has zero live vehicle controls, zero emergency service integration, and zero paid APIs.
+          All coordinates, telemetry, passenger loads, and headway metrics are synthetic simulation records for Lucknow.
+          Zero live vehicle dispatch &bull; Zero emergency services &bull; Zero paid APIs.
         </span>
       </div>
 
-      {/* Main Dashboard Layout */}
-      <main className="main-content">
-        {/* Fleet KPI Summary Cards */}
-        <div className="fleet-stats-grid">
-          <div className="stat-card">
-            <span className="stat-label">Total Fleet</span>
-            <span className="stat-value">{fleetStats.total}</span>
-          </div>
-          <div className="stat-card">
-            <span className="stat-label">In Transit</span>
-            <span className="stat-value" style={{ color: '#22d3ee' }}>
-              {fleetStats.inTransit}
-            </span>
-          </div>
-          <div className="stat-card">
-            <span className="stat-label">Stopped at Stop</span>
-            <span className="stat-value" style={{ color: '#fbbf24' }}>
-              {fleetStats.stopped}
-            </span>
-          </div>
-          <div className="stat-card">
-            <span className="stat-label">Idle / Depot</span>
-            <span className="stat-value" style={{ color: '#94a3b8' }}>
-              {fleetStats.idle}
-            </span>
-          </div>
+      {errorMessage && (
+        <div className="error-banner" style={{ margin: '0.5rem 1.75rem 0' }} role="alert">
+          <span>⚠️</span>
+          <span>{errorMessage}</span>
         </div>
+      )}
 
-        {/* Section: Simulated Vehicle Fleet Overview */}
-        <section className="card fleet-section">
-          <div className="fleet-header-row">
-            <div>
-              <h2 className="card-title">Simulated Fleet Overview (Lucknow Demo)</h2>
-              <p style={{ color: 'var(--text-secondary)', fontSize: '0.82rem', marginTop: '0.2rem' }}>
-                Displaying 5 simulated transit vehicles across Lucknow corridors with hardened coordinate and speed validation
-              </p>
-            </div>
-
-            <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center' }}>
-              <div className="fleet-filters">
-                <button
-                  type="button"
-                  className={`filter-btn ${statusFilter === 'ALL' ? 'active' : ''}`}
-                  onClick={() => setStatusFilter('ALL')}
-                >
-                  All ({vehicles.length})
-                </button>
-                <button
-                  type="button"
-                  className={`filter-btn ${statusFilter === 'IN_TRANSIT' ? 'active' : ''}`}
-                  onClick={() => setStatusFilter('IN_TRANSIT')}
-                >
-                  In Transit ({fleetStats.inTransit})
-                </button>
-                <button
-                  type="button"
-                  className={`filter-btn ${statusFilter === 'STOPPED' ? 'active' : ''}`}
-                  onClick={() => setStatusFilter('STOPPED')}
-                >
-                  Stopped ({fleetStats.stopped})
-                </button>
-                <button
-                  type="button"
-                  className={`filter-btn ${statusFilter === 'IDLE' ? 'active' : ''}`}
-                  onClick={() => setStatusFilter('IDLE')}
-                >
-                  Idle ({fleetStats.idle})
-                </button>
-              </div>
-
-              <button
-                type="button"
-                className="filter-btn"
-                onClick={fetchVehicles}
-                disabled={isFleetLoading}
-                title="Refresh vehicle fleet"
-              >
-                {isFleetLoading ? 'Refreshing...' : '↻ Refresh'}
-              </button>
-            </div>
-          </div>
-
-          {fleetError && (
-            <div style={{ color: '#fb7185', fontSize: '0.85rem' }}>
-              <strong>Error loading fleet:</strong> {fleetError}
-            </div>
-          )}
-
-          <div className="table-container">
-            <table className="fleet-table">
-              <thead>
-                <tr>
-                  <th>Vehicle ID</th>
-                  <th>Route</th>
-                  <th>Status</th>
-                  <th>Speed</th>
-                  <th>Coordinates</th>
-                  <th>Capacity</th>
-                  <th>Data Source</th>
-                </tr>
-              </thead>
-              <tbody>
-                {filteredVehicles.map((v) => (
-                  <tr key={v.vehicle_id}>
-                    <td>
-                      <div className="vehicle-id-cell">
-                        <span>🚌</span>
-                        <span>{v.vehicle_id}</span>
-                      </div>
-                    </td>
-                    <td>
-                      <span className="route-badge">{v.route_id}</span>
-                    </td>
-                    <td>
-                      <span
-                        className={`veh-status ${
-                          v.status === 'IN_TRANSIT'
-                            ? 'veh-status-transit'
-                            : v.status === 'STOPPED'
-                            ? 'veh-status-stopped'
-                            : 'veh-status-idle'
-                        }`}
-                      >
-                        <span className="status-indicator-dot" />
-                        {v.status.replace('_', ' ')}
-                      </span>
-                    </td>
-                    <td>
-                      <span className="speed-meter">{v.speed_kmph.toFixed(1)} km/h</span>
-                    </td>
-                    <td>
-                      <span className="coord-display">
-                        {v.latitude.toFixed(4)}° N, {v.longitude.toFixed(4)}° E
-                      </span>
-                    </td>
-                    <td style={{ color: 'var(--text-secondary)' }}>
-                      {v.capacity} seats
-                    </td>
-                    <td>
-                      <span className="sim-source-tag">{v.data_source}</span>
-                    </td>
-                  </tr>
-                ))}
-                {filteredVehicles.length === 0 && (
-                  <tr>
-                    <td colSpan={7} style={{ textAlign: 'center', padding: '2rem', color: 'var(--text-muted)' }}>
-                      No vehicles matching the selected filter.
-                    </td>
-                  </tr>
-                )}
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        {/* System & Architecture Row */}
-        <div className="grid-two-column">
-          {/* Card: Backend Health Status */}
-          <section className="card">
-            <div className="card-header">
-              <h2 className="card-title">Backend Health Status</h2>
-              <div
-                className={`status-pill ${
-                  connectionState === 'connected'
-                    ? 'status-online'
-                    : connectionState === 'disconnected'
-                    ? 'status-offline'
-                    : 'status-checking'
-                }`}
-              >
-                <span className="status-indicator-dot" />
-                {connectionState === 'connected' && 'Online'}
-                {connectionState === 'disconnected' && 'Offline'}
-                {connectionState === 'checking' && 'Checking...'}
-              </div>
-            </div>
-
-            <div className="kv-list">
-              <div className="kv-item">
-                <span className="kv-label">Endpoint</span>
-                <span className="kv-value">http://localhost:8000/health</span>
-              </div>
-              <div className="kv-item">
-                <span className="kv-label">Service</span>
-                <span className="kv-value">{healthData?.service || 'rathniti-ai-api'}</span>
-              </div>
-              <div className="kv-item">
-                <span className="kv-label">Data Mode</span>
-                <span className="kv-value">{healthData?.mode || 'SIMULATED'}</span>
-              </div>
-              <div className="kv-item">
-                <span className="kv-label">Version</span>
-                <span className="kv-value">{healthData?.version || '0.2.0'}</span>
-              </div>
-              <div className="kv-item">
-                <span className="kv-label">Last Ping</span>
-                <span className="kv-value">{lastChecked}</span>
-              </div>
-            </div>
-
-            {errorMessage && (
-              <div style={{ color: '#fb7185', fontSize: '0.85rem', lineHeight: '1.4' }}>
-                <strong>Troubleshooting:</strong> {errorMessage}. Make sure the FastAPI backend is running via{' '}
-                <code>.venv\Scripts\uvicorn backend.main:app --reload</code> in PowerShell.
-              </div>
-            )}
+      {/* Main Layout with Sidebar Navigation */}
+      <div className="layout-body">
+        {/* Sidebar */}
+        <aside className="sidebar">
+          <div className="sidebar-section-title">PLATFORM NAVIGATION</div>
+          <nav className="sidebar-nav">
+            <button
+              type="button"
+              className={`nav-item ${activeTab === 'overview' ? 'active' : ''}`}
+              onClick={() => setActiveTab('overview')}
+            >
+              <span className="nav-icon">📊</span>
+              <span>Overview & Fleet</span>
+            </button>
 
             <button
               type="button"
-              className="btn-primary"
-              onClick={() => {
-                checkHealth();
-                fetchVehicles();
-              }}
-              disabled={connectionState === 'checking'}
+              className={`nav-item ${activeTab === 'map' ? 'active' : ''}`}
+              onClick={() => setActiveTab('map')}
             >
-              {connectionState === 'checking' ? 'Pinging API...' : 'Recheck API & Fleet'}
+              <span className="nav-icon">🗺️</span>
+              <span>Urban Mobility Map</span>
             </button>
-          </section>
 
-          {/* Card: Roadmap Status */}
-          <section className="card">
-            <div className="card-header">
-              <h2 className="card-title">Project Roadmap</h2>
-              <span className="tag-badge">ZERO BUDGET ₹0</span>
+            <button
+              type="button"
+              className={`nav-item ${activeTab === 'optimization' ? 'active' : ''}`}
+              onClick={() => setActiveTab('optimization')}
+            >
+              <span className="nav-icon">⚡</span>
+              <span>Fleet Optimization</span>
+            </button>
+
+            <button
+              type="button"
+              className={`nav-item ${activeTab === 'analytics' ? 'active' : ''}`}
+              onClick={() => setActiveTab('analytics')}
+            >
+              <span className="nav-icon">📈</span>
+              <span>Demand & Emissions</span>
+            </button>
+
+            <button
+              type="button"
+              className={`nav-item ${activeTab === 'chalo' ? 'active' : ''}`}
+              onClick={() => setActiveTab('chalo')}
+            >
+              <span className="nav-icon">🔌</span>
+              <span>Chalo Integration</span>
+            </button>
+
+            <button
+              type="button"
+              className={`nav-item ${activeTab === 'fleet' ? 'active' : ''}`}
+              onClick={() => setActiveTab('fleet')}
+            >
+              <span className="nav-icon">🚌</span>
+              <span>Vehicle Dispatch</span>
+            </button>
+          </nav>
+
+          {/* Quick System Info in Sidebar */}
+          <div className="sidebar-footer-card">
+            <div style={{ fontSize: '0.75rem', color: '#94a3b8', fontWeight: 'bold', textTransform: 'uppercase' }}>
+              System Integrity
             </div>
+            <div style={{ fontSize: '0.8rem', color: '#f8fafc', marginTop: '0.2rem' }}>
+              DB: SQLite ({healthData?.persistence || 'Persistent'})
+            </div>
+            <div style={{ fontSize: '0.8rem', color: '#f8fafc' }}>
+              Corridors: {routes.length} Monitored
+            </div>
+            <div style={{ fontSize: '0.75rem', color: '#64748b', marginTop: '0.3rem' }}>
+              Ping: {lastChecked}
+            </div>
+          </div>
+        </aside>
 
-            <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', lineHeight: '1.5' }}>
-              Progressing through milestones in small, test-driven steps.
-            </p>
+        {/* Primary Main Content Area */}
+        <main className="content-area">
+          {/* OVERVIEW TAB */}
+          {activeTab === 'overview' && (
+            <div className="tab-pane">
+              {/* Fleet KPI Summary Cards */}
+              <div className="fleet-stats-grid">
+                <div className="stat-card">
+                  <span className="stat-label">Total Fleet</span>
+                  <span className="stat-value">{fleetStats.total}</span>
+                  <span style={{ fontSize: '0.75rem', color: '#94a3b8', marginTop: '0.2rem' }}>
+                    RTH-101 to RTH-105
+                  </span>
+                </div>
+                <div className="stat-card">
+                  <span className="stat-label">In Transit</span>
+                  <span className="stat-value" style={{ color: '#10b981' }}>
+                    {fleetStats.inTransit}
+                  </span>
+                  <span style={{ fontSize: '0.75rem', color: '#94a3b8', marginTop: '0.2rem' }}>
+                    Serving Lucknow corridors
+                  </span>
+                </div>
+                <div className="stat-card">
+                  <span className="stat-label">Stopped at Stop</span>
+                  <span className="stat-value" style={{ color: '#f59e0b' }}>
+                    {fleetStats.stopped}
+                  </span>
+                  <span style={{ fontSize: '0.75rem', color: '#94a3b8', marginTop: '0.2rem' }}>
+                    Boarding passengers
+                  </span>
+                </div>
+                <div className="stat-card">
+                  <span className="stat-label">Idle / Depot</span>
+                  <span className="stat-value" style={{ color: '#94a3b8' }}>
+                    {fleetStats.idle}
+                  </span>
+                  <span style={{ fontSize: '0.75rem', color: '#94a3b8', marginTop: '0.2rem' }}>
+                    Available for reallocation
+                  </span>
+                </div>
+              </div>
 
-            <ul className="roadmap-list">
-              <li className="roadmap-item">
-                <span className="roadmap-step-badge">M-1</span>
-                <div>
-                  <strong>Skeleton & Health Check</strong>
-                  <p style={{ color: 'var(--text-muted)', fontSize: '0.8rem', marginTop: '0.2rem' }}>
-                    FastAPI server + React shell connected over local CORS.
-                  </p>
-                </div>
-              </li>
-              <li className="roadmap-item active">
-                <span className="roadmap-step-badge">M-2.1</span>
-                <div>
-                  <strong>Lucknow Fleet & Hardened Validation (Active)</strong>
-                  <p style={{ color: 'var(--text-muted)', fontSize: '0.8rem', marginTop: '0.2rem' }}>
-                    Five mock vehicles along Lucknow corridors with finite-numerical and boundary validation.
-                  </p>
-                </div>
-              </li>
-              <li className="roadmap-item">
-                <span className="roadmap-step-badge">M-3</span>
-                <div>
-                  <strong>Map & Telemetry (Next)</strong>
-                  <p style={{ color: 'var(--text-muted)', fontSize: '0.8rem', marginTop: '0.2rem' }}>
-                    Interactive Leaflet map with OpenStreetMap tiles and vehicle markers.
-                  </p>
-                </div>
-              </li>
-            </ul>
-          </section>
-        </div>
-      </main>
+              {/* Map Preview */}
+              <div style={{ marginTop: '1.5rem' }}>
+                <UrbanMap
+                  vehicles={vehicles}
+                  routes={routes}
+                  onStepSimulation={handleStepSimulation}
+                  onResetFleet={handleResetFleet}
+                  isSimulating={isSimulating}
+                  onToggleAutoSim={() => setIsSimulating(!isSimulating)}
+                />
+              </div>
+
+              {/* Optimization Preview */}
+              <div style={{ marginTop: '1.5rem' }}>
+                <OptimizationPanel
+                  optimizationResult={optimizationResult}
+                  onRunOptimization={handleRunOptimization}
+                  onApplyPlan={handleApplyPlan}
+                  isOptimizing={isOptimizing}
+                  isApplying={isApplying}
+                  isPeak={isPeak}
+                  onTogglePeak={(peak) => {
+                    setIsPeak(peak);
+                    fetchDemand(peak);
+                    handleRunOptimization(peak);
+                  }}
+                  applySuccessMessage={applySuccessMessage}
+                />
+              </div>
+
+              {/* Chalo Integration Card */}
+              <div style={{ marginTop: '1.5rem' }}>
+                <ChaloIntegrationCard
+                  status={chaloStatus}
+                  onSetProvider={handleSetChaloProvider}
+                  onSyncTelemetry={handleSyncChalo}
+                  isSyncing={isSyncing}
+                  syncMessage={syncMessage}
+                />
+              </div>
+            </div>
+          )}
+
+          {/* MAP TAB */}
+          {activeTab === 'map' && (
+            <div className="tab-pane">
+              <UrbanMap
+                vehicles={vehicles}
+                routes={routes}
+                onStepSimulation={handleStepSimulation}
+                onResetFleet={handleResetFleet}
+                isSimulating={isSimulating}
+                onToggleAutoSim={() => setIsSimulating(!isSimulating)}
+              />
+            </div>
+          )}
+
+          {/* OPTIMIZATION TAB */}
+          {activeTab === 'optimization' && (
+            <div className="tab-pane">
+              <OptimizationPanel
+                optimizationResult={optimizationResult}
+                onRunOptimization={handleRunOptimization}
+                onApplyPlan={handleApplyPlan}
+                isOptimizing={isOptimizing}
+                isApplying={isApplying}
+                isPeak={isPeak}
+                onTogglePeak={(peak) => {
+                  setIsPeak(peak);
+                  fetchDemand(peak);
+                  handleRunOptimization(peak);
+                }}
+                applySuccessMessage={applySuccessMessage}
+              />
+            </div>
+          )}
+
+          {/* ANALYTICS TAB */}
+          {activeTab === 'analytics' && (
+            <div className="tab-pane">
+              <DemandAnalytics
+                vehicles={vehicles}
+                demandList={demandList}
+                optimizationResult={optimizationResult}
+              />
+            </div>
+          )}
+
+          {/* CHALO TAB */}
+          {activeTab === 'chalo' && (
+            <div className="tab-pane">
+              <ChaloIntegrationCard
+                status={chaloStatus}
+                onSetProvider={handleSetChaloProvider}
+                onSyncTelemetry={handleSyncChalo}
+                isSyncing={isSyncing}
+                syncMessage={syncMessage}
+              />
+            </div>
+          )}
+
+          {/* FLEET MANAGEMENT TAB */}
+          {activeTab === 'fleet' && (
+            <div className="tab-pane">
+              <FleetManagement
+                vehicles={vehicles}
+                routes={routes}
+                onUpdateVehicle={handleUpdateVehicle}
+                onRefresh={fetchVehicles}
+                isLoading={isFleetLoading}
+              />
+            </div>
+          )}
+        </main>
+      </div>
 
       {/* Footer */}
       <footer className="app-footer">
-        Rathniti AI — Fleet Visibility and Decision Support Prototype &bull; Local-First &bull; Advisory Only
+        Rathniti AI &mdash; Urban Public Transport Intelligence Prototype &bull; Local-First &bull; SQLite Persistence &bull; Advisory Decision Support
       </footer>
     </div>
   );
