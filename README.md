@@ -48,18 +48,25 @@ npm -v
    ```
 
 5. Available Endpoints:
-   - `GET  /health` &mdash; System status & SQLite persistence readiness.
-   - `GET  /vehicles` &mdash; 5 simulated vehicles (RTH-101 to RTH-105).
-   - `PUT  /vehicles/{id}` &mdash; Update vehicle assignment, status, speed, or coordinates.
-   - `POST /vehicles/reset` &mdash; Reset fleet to Lucknow baseline.
-   - `GET  /routes` &mdash; Lucknow transit corridors with sequential stops.
-   - `GET  /demand` &mdash; Simulated passenger loads by corridor (peak vs off-peak).
-   - `POST /optimize` &mdash; Fleet optimization solver (before/after comparisons & explanations).
-   - `POST /optimize/apply` &mdash; Apply recommendations directly to the active fleet.
-   - `GET  /chalo/status` &mdash; Chalo adapter provider, sync status, and auth config.
-   - `POST /chalo/provider` &mdash; Toggle provider (MOCK vs OFFICIAL_API).
-   - `POST /chalo/sync` &mdash; Ingest and normalize transit telemetry.
-   - `POST /simulation/tick` &mdash; Advance simulated vehicle positions along corridors.
+   - `GET  /health` & `GET /api/health` &mdash; System status & SQLite persistence readiness.
+   - `GET  /vehicles` & `GET /api/vehicles` &mdash; 5 simulated vehicles (RTH-101 to RTH-105).
+   - `PUT  /vehicles/{id}` & `PUT /api/vehicles/{id}` &mdash; Update vehicle assignment, status, speed, or coordinates.
+   - `POST /vehicles/reset` & `POST /api/vehicles/reset` &mdash; Reset fleet to Lucknow baseline.
+   - `GET  /routes` & `GET /api/routes` &mdash; Lucknow transit corridors with sequential stops.
+   - `GET  /demand` & `GET /api/demand` &mdash; Simulated passenger loads by corridor (peak vs off-peak).
+   - `POST /optimize` & `POST /api/optimize` &mdash; Fleet optimization solver (before/after comparisons & explanations).
+   - `POST /optimize/apply` & `POST /api/optimize/apply` &mdash; Apply recommendations directly to the active fleet.
+   - `GET  /chalo/status` & `GET /api/chalo/status` &mdash; Chalo adapter provider, sync status, and auth config.
+   - `POST /chalo/provider` & `POST /api/chalo/provider` &mdash; Toggle provider (MOCK vs OFFICIAL_API).
+   - `POST /chalo/sync` & `POST /api/chalo/sync` &mdash; Ingest and normalize transit telemetry.
+   - `POST /simulation/tick` & `POST /api/simulation/tick` &mdash; Advance simulated vehicle positions along corridors.
+   - `GET  /api/passenger/routes` &mdash; Passenger-accessible transit corridors & stop sequences.
+   - `GET  /api/passenger/stops` &mdash; All monitored Lucknow transit stops with GPS coordinates.
+   - `GET  /api/passenger/nearby` &mdash; Nearby bus stops & approaching vehicles with ETA countdowns.
+   - `GET  /api/passenger/journey-plan` &mdash; Ranked multi-leg itineraries with interchange intelligence.
+   - `GET  /api/passenger/bus/{id}` &mdash; Live telemetry, occupancy breakdown, upcoming stops, & crowd alternatives.
+   - `GET  /api/passenger/occupancy` &mdash; Seating capacity, occupancy levels (Low/Moderate/High), & crowd warnings.
+   - `GET  /api/passenger/alerts` &mdash; Real-time commuter service announcements & corridor advisories.
 
 ---
 
@@ -73,7 +80,7 @@ In your PowerShell terminal, execute:
 
 **Expected Output:**
 ```text
-51 passed in 1.5s
+58 passed in 1.7s
 ```
 
 ---

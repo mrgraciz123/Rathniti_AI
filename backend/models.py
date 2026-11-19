@@ -167,3 +167,121 @@ class ChaloStatus(BaseModel):
     last_sync: str
     vehicles_synced: int
 
+
+# ================= PASSENGER SCHEMAS =================
+
+class NearbyStop(BaseModel):
+    stop_id: str
+    name: str
+    route_id: str
+    distance_m: int
+    walking_time_min: int
+    latitude: float
+    longitude: float
+
+
+class NearbyBus(BaseModel):
+    vehicle_id: str
+    route_id: str
+    route_name: str
+    status: str
+    speed_kmph: float
+    distance_m: int
+    eta_min: int
+    occupancy: Literal["LOW", "MODERATE", "HIGH"]
+
+
+class NearbyResponse(BaseModel):
+    user_lat: float
+    user_lon: float
+    nearby_stops: list[NearbyStop]
+    nearby_buses: list[NearbyBus]
+    data_source: Literal["SIMULATED"] = "SIMULATED"
+
+
+class JourneyLeg(BaseModel):
+    route_id: str
+    route_name: str
+    from_stop: str
+    to_stop: str
+    stops_count: int
+    duration_min: int
+    color: str
+
+
+class JourneyOption(BaseModel):
+    journey_id: str
+    origin: str
+    destination: str
+    total_duration_min: int
+    transfers: int
+    legs: list[JourneyLeg]
+    walking_distance_m: int
+    fare_inr: int
+    crowd_level: Literal["LOW", "MODERATE", "HIGH"]
+    badge: str | None = None
+
+
+class JourneyPlanResponse(BaseModel):
+    origin: str
+    destination: str
+    options: list[JourneyOption]
+    data_source: Literal["SIMULATED"] = "SIMULATED"
+
+
+class UpcomingStopETA(BaseModel):
+    stop_id: str
+    name: str
+    sequence: int
+    eta_min: int
+
+
+class BusDetailResponse(BaseModel):
+    vehicle_id: str
+    route_id: str
+    route_name: str
+    status: str
+    speed_kmph: float
+    latitude: float
+    longitude: float
+    capacity: int
+    current_occupancy: int
+    available_seats: int
+    crowd_level: Literal["LOW", "MODERATE", "HIGH"]
+    next_stop: str
+    next_stop_eta_min: int
+    upcoming_stops: list[UpcomingStopETA]
+    alternative_recommendation: str | None = None
+    data_source: Literal["SIMULATED"] = "SIMULATED"
+
+
+class OccupancyInfo(BaseModel):
+    vehicle_id: str
+    route_id: str
+    capacity: int
+    occupied_seats: int
+    available_seats: int
+    occupancy_pct: float
+    crowd_level: Literal["LOW", "MODERATE", "HIGH"]
+    alternative_bus_id: str | None = None
+
+
+class OccupancyResponse(BaseModel):
+    vehicles: list[OccupancyInfo]
+    data_source: Literal["SIMULATED"] = "SIMULATED"
+
+
+class ServiceAlert(BaseModel):
+    alert_id: str
+    title: str
+    description: str
+    severity: Literal["INFO", "WARNING", "SUCCESS"]
+    corridor: str
+    timestamp: str
+
+
+class AlertsResponse(BaseModel):
+    alerts: list[ServiceAlert]
+    data_source: Literal["SIMULATED"] = "SIMULATED"
+
+

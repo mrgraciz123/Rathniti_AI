@@ -97,3 +97,127 @@ export interface HealthResponse {
   version: string;
   persistence?: string;
 }
+
+// ================= PASSENGER TYPES =================
+
+export interface NearbyStop {
+  stop_id: string;
+  name: string;
+  route_id: string;
+  distance_m: number;
+  walking_time_min: number;
+  latitude: number;
+  longitude: number;
+}
+
+export interface NearbyBus {
+  vehicle_id: string;
+  route_id: string;
+  route_name: string;
+  status: string;
+  speed_kmph: number;
+  distance_m: number;
+  eta_min: number;
+  occupancy: 'LOW' | 'MODERATE' | 'HIGH';
+}
+
+export interface NearbyResponse {
+  user_lat: number;
+  user_lon: number;
+  nearby_stops: NearbyStop[];
+  nearby_buses: NearbyBus[];
+  data_source: string;
+}
+
+export interface JourneyLeg {
+  route_id: string;
+  route_name: string;
+  from_stop: string;
+  to_stop: string;
+  stops_count: number;
+  duration_min: number;
+  color: string;
+}
+
+export interface JourneyOption {
+  journey_id: string;
+  origin: string;
+  destination: string;
+  total_duration_min: number;
+  transfers: number;
+  legs: JourneyLeg[];
+  walking_distance_m: number;
+  fare_inr: number;
+  crowd_level: 'LOW' | 'MODERATE' | 'HIGH';
+  badge?: string | null;
+}
+
+export interface JourneyPlanResponse {
+  origin: string;
+  destination: string;
+  options: JourneyOption[];
+  data_source: string;
+}
+
+export interface UpcomingStopETA {
+  stop_id: string;
+  name: string;
+  sequence: number;
+  eta_min: number;
+}
+
+export interface BusDetailResponse {
+  vehicle_id: string;
+  route_id: string;
+  route_name: string;
+  status: string;
+  speed_kmph: number;
+  latitude: number;
+  longitude: number;
+  capacity: number;
+  current_occupancy: number;
+  available_seats: number;
+  crowd_level: 'LOW' | 'MODERATE' | 'HIGH';
+  next_stop: string;
+  next_stop_eta_min: number;
+  upcoming_stops: UpcomingStopETA[];
+  alternative_recommendation?: string | null;
+  data_source: string;
+}
+
+export interface OccupancyInfo {
+  vehicle_id: string;
+  route_id: string;
+  capacity: number;
+  occupied_seats: number;
+  available_seats: number;
+  occupancy_pct: number;
+  crowd_level: 'LOW' | 'MODERATE' | 'HIGH';
+  alternative_bus_id?: string | null;
+}
+
+export interface OccupancyResponse {
+  vehicles: OccupancyInfo[];
+  data_source: string;
+}
+
+export interface ServiceAlert {
+  alert_id: string;
+  title: string;
+  description: string;
+  severity: 'INFO' | 'WARNING' | 'SUCCESS';
+  corridor: string;
+  timestamp: string;
+}
+
+export interface AlertsResponse {
+  alerts: ServiceAlert[];
+  data_source: string;
+}
+
+export interface UserSavedData {
+  savedRoutes: string[];
+  recentSearches: string[];
+  preferredNotifyMin: number;
+  preferDirectOnly: boolean;
+}

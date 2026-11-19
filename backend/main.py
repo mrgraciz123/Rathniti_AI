@@ -1,6 +1,7 @@
 """
-Rathniti AI — Fleet Operations & Mobility Intelligence Backend API
-Unified endpoints for Fleet Management, Chalo Integration Adapter, Demand Intelligence, and Optimization.
+Rathniti AI — Unified Urban Mobility Platform API
+Supports both Transport Operator Dashboard and Passenger Experience.
+Backed by shared SQLite database, vehicle records, route geometry, and simulation engine.
 """
 
 from typing import Literal
@@ -15,18 +16,24 @@ from backend.models import (
     DemandResponse,
     OptimizationResult,
     ChaloStatus,
+    NearbyResponse,
+    JourneyPlanResponse,
+    BusDetailResponse,
+    OccupancyResponse,
+    AlertsResponse,
 )
 from backend.fleet_service import fleet_service
 from backend.demand_service import demand_service
 from backend.optimizer import optimizer
 from backend.chalo_adapter import chalo_adapter
 from backend.simulation_service import simulation_service
+from backend.passenger_service import passenger_service
 
 # Initialize FastAPI application
 app = FastAPI(
-    title="Rathniti AI — Urban Mobility Intelligence API",
-    description="Local simulation-first fleet management, Chalo adapter, and optimization platform for Lucknow",
-    version="1.0.0",
+    title="Rathniti AI — Unified Urban Mobility Platform API",
+    description="Two-sided mobility platform powering Passenger Experience & Fleet Operations in Lucknow",
+    version="1.1.0",
 )
 
 # CORS configuration for Vite dev server and local clients
@@ -35,6 +42,7 @@ app.add_middleware(
     allow_origins=[
         "http://localhost:5173",
         "http://127.0.0.1:5173",
+        "http://localhost:3000",
     ],
     allow_credentials=True,
     allow_methods=["*"],
@@ -42,32 +50,32 @@ app.add_middleware(
 )
 
 
+# ================= SYSTEM HEALTH =================
+
 @app.get("/health")
+@app.get("/api/health")
 def health_check() -> dict:
-    """
-    Health check endpoint.
-    Reports API readiness, database persistence, and simulated data mode.
-    """
+    """Health check endpoint reporting persistence and simulated data mode."""
     return {
         "status": "healthy",
         "service": "rathniti-ai-api",
         "mode": "SIMULATED",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "persistence": "SQLite",
     }
 
 
-# ================= FLEET MANAGEMENT =================
+# ================= SHARED FLEET MANAGEMENT =================
 
 @app.get("/vehicles", response_model=FleetResponse)
+@app.get("/api/vehicles", response_model=FleetResponse)
 def get_vehicles() -> FleetResponse:
-    """
-    Returns all 5 simulated vehicles with persistent status.
-    """
+    """Returns all 5 simulated vehicles with persistent status."""
     return fleet_service.list_vehicles()
 
 
 @app.get("/vehicles/{vehicle_id}", response_model=Vehicle)
+@app.get("/api/vehicles/{vehicle_id}", response_model=Vehicle)
 def get_vehicle(vehicle_id: str) -> Vehicle:
     """Retrieves a single vehicle by ID."""
     v = fleet_service.get_vehicle(vehicle_id)
@@ -77,6 +85,7 @@ def get_vehicle(vehicle_id: str) -> Vehicle:
 
 
 @app.put("/vehicles/{vehicle_id}", response_model=Vehicle)
+@app.put("/api/vehicles/{vehicle_id}", response_model=Vehicle)
 def update_vehicle(vehicle_id: str, updates: VehicleCreateUpdate) -> Vehicle:
     """Updates vehicle route assignment, operational status, coordinates, or capacity."""
     updated = fleet_service.update_vehicle(vehicle_id, updates)
@@ -86,6 +95,7 @@ def update_vehicle(vehicle_id: str, updates: VehicleCreateUpdate) -> Vehicle:
 
 
 @app.post("/vehicles/reset", response_model=FleetResponse)
+@app.post("/api/vehicles/reset", response_model=FleetResponse)
 def reset_vehicles() -> FleetResponse:
     """Resets fleet to initial Lucknow baseline configuration."""
     return fleet_service.reset_fleet()
@@ -94,12 +104,14 @@ def reset_vehicles() -> FleetResponse:
 # ================= ROUTES & DEMAND =================
 
 @app.get("/routes", response_model=RouteListResponse)
+@app.get("/api/routes", response_model=RouteListResponse)
 def get_routes() -> RouteListResponse:
     """Returns Lucknow transit corridors with sequential stops."""
     return demand_service.list_routes()
 
 
 @app.get("/demand", response_model=DemandResponse)
+@app.get("/api/demand", response_model=DemandResponse)
 def get_demand(is_peak: bool = Query(default=True, description="Toggle peak vs off-peak passenger volume")) -> DemandResponse:
     """Returns simulated passenger demand by corridor."""
     return demand_service.get_demand(is_peak=is_peak)
@@ -108,19 +120,16 @@ def get_demand(is_peak: bool = Query(default=True, description="Toggle peak vs o
 # ================= FLEET OPTIMIZATION =================
 
 @app.post("/optimize", response_model=OptimizationResult)
+@app.post("/api/optimize", response_model=OptimizationResult)
 def run_optimization(is_peak: bool = Query(default=True)) -> OptimizationResult:
-    """
-    Runs transparent demand-weighted fleet optimization.
-    Calculates headway improvements, unallocated demand reduction, and emissions savings.
-    """
+    """Runs transparent demand-weighted fleet optimization."""
     return optimizer.optimize(is_peak=is_peak)
 
 
 @app.post("/optimize/apply")
+@app.post("/api/optimize/apply")
 def apply_optimization_plan(is_peak: bool = Query(default=True)) -> dict:
-    """
-    Applies recommended vehicle assignments to the active fleet database.
-    """
+    """Applies recommended vehicle assignments to the active fleet database."""
     plan = optimizer.optimize(is_peak=is_peak)
     optimizer.apply_plan(plan)
     return {
@@ -133,27 +142,24 @@ def apply_optimization_plan(is_peak: bool = Query(default=True)) -> dict:
 # ================= CHALO INTEGRATION ADAPTER =================
 
 @app.get("/chalo/status", response_model=ChaloStatus)
+@app.get("/api/chalo/status", response_model=ChaloStatus)
 def get_chalo_status() -> ChaloStatus:
-    """
-    Reports Chalo connector operational mode, auth status, and last sync.
-    """
+    """Reports Chalo connector operational mode, auth status, and last sync."""
     return chalo_adapter.get_status()
 
 
 @app.post("/chalo/provider")
+@app.post("/api/chalo/provider")
 def set_chalo_provider(provider: Literal["MOCK", "OFFICIAL_API"]) -> ChaloStatus:
-    """
-    Switches active Chalo connector provider between MOCK and OFFICIAL_API placeholder.
-    """
+    """Switches active Chalo connector provider between MOCK and OFFICIAL_API placeholder."""
     chalo_adapter.set_provider(provider)
     return chalo_adapter.get_status()
 
 
 @app.post("/chalo/sync", response_model=FleetResponse)
+@app.post("/api/chalo/sync", response_model=FleetResponse)
 def sync_chalo_feed() -> FleetResponse:
-    """
-    Syncs telemetry from Chalo adapter into the active vehicle fleet.
-    """
+    """Syncs telemetry from Chalo adapter into the active vehicle fleet."""
     try:
         vehicles = chalo_adapter.sync_vehicles()
         for v in vehicles:
@@ -172,8 +178,79 @@ def sync_chalo_feed() -> FleetResponse:
 # ================= SIMULATION TICK =================
 
 @app.post("/simulation/tick", response_model=FleetResponse)
+@app.post("/api/simulation/tick", response_model=FleetResponse)
 def step_simulation() -> FleetResponse:
-    """
-    Advances simulated bus positions along route waypoints.
-    """
+    """Advances simulated bus positions along route waypoints."""
     return simulation_service.tick()
+
+
+# ================= PASSENGER EXPERIENCE ENDPOINTS =================
+
+@app.get("/api/passenger/routes", response_model=RouteListResponse)
+@app.get("/passenger/routes", response_model=RouteListResponse)
+def passenger_routes() -> RouteListResponse:
+    """Returns passenger-accessible transit corridors and stop sequences."""
+    return demand_service.list_routes()
+
+
+@app.get("/api/passenger/stops")
+@app.get("/passenger/stops")
+def passenger_stops():
+    """Returns flat list of all Lucknow transit stops with coordinates."""
+    routes_data = demand_service.list_routes()
+    all_stops = []
+    seen = set()
+    for r in routes_data.routes:
+        for s in r.stops:
+            if s.stop_id not in seen:
+                seen.add(s.stop_id)
+                all_stops.append(s)
+    return {
+        "total": len(all_stops),
+        "stops": all_stops,
+        "data_source": "SIMULATED",
+    }
+
+
+@app.get("/api/passenger/nearby", response_model=NearbyResponse)
+@app.get("/passenger/nearby", response_model=NearbyResponse)
+def passenger_nearby(
+    lat: float = Query(default=26.8467, description="User GPS Latitude"),
+    lon: float = Query(default=80.9462, description="User GPS Longitude"),
+) -> NearbyResponse:
+    """Returns stops and approaching buses closest to given GPS coordinates."""
+    return passenger_service.get_nearby(user_lat=lat, user_lon=lon)
+
+
+@app.get("/api/passenger/journey-plan", response_model=JourneyPlanResponse)
+@app.get("/passenger/journey-plan", response_model=JourneyPlanResponse)
+def passenger_journey_plan(
+    origin: str = Query(default="Charbagh Station", description="Origin stop name or landmark"),
+    destination: str = Query(default="Munshi Pulia", description="Destination stop name or landmark"),
+) -> JourneyPlanResponse:
+    """Calculates ranked transit journeys with transfers and durations."""
+    return passenger_service.plan_journey(origin=origin, destination=destination)
+
+
+@app.get("/api/passenger/bus/{vehicle_id}", response_model=BusDetailResponse)
+@app.get("/passenger/bus/{vehicle_id}", response_model=BusDetailResponse)
+def passenger_bus_detail(vehicle_id: str) -> BusDetailResponse:
+    """Returns deep live telemetry, occupancy, next stop ETAs, and crowding alternatives."""
+    detail = passenger_service.get_bus_details(vehicle_id)
+    if not detail:
+        raise HTTPException(status_code=404, detail=f"Vehicle {vehicle_id} not found in fleet.")
+    return detail
+
+
+@app.get("/api/passenger/occupancy", response_model=OccupancyResponse)
+@app.get("/passenger/occupancy", response_model=OccupancyResponse)
+def passenger_occupancy() -> OccupancyResponse:
+    """Returns crowd levels and seating availability for all simulated buses."""
+    return passenger_service.get_occupancy_overview()
+
+
+@app.get("/api/passenger/alerts", response_model=AlertsResponse)
+@app.get("/passenger/alerts", response_model=AlertsResponse)
+def passenger_alerts() -> AlertsResponse:
+    """Returns live commuter service announcements and corridor advisories."""
+    return passenger_service.get_service_alerts()
