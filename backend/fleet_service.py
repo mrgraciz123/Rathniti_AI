@@ -83,19 +83,35 @@ class FleetService:
             longitude=row.longitude,
             speed_kmph=row.speed_kmph,
             capacity=row.capacity,
-            data_source="SIMULATED",
+            data_source=getattr(row, "data_source", "SIMULATED"),
             last_updated=row.last_updated,
+            source_type=getattr(row, "source_type", "SIMULATED"),
+            source_name=getattr(row, "source_name", "SYNTHETIC_PROTOTYPE_TICKER"),
+            fetched_at=getattr(row, "fetched_at", row.last_updated),
+            observed_at=getattr(row, "observed_at", row.last_updated),
+            data_quality=getattr(row, "data_quality", "ESTIMATED"),
+            is_simulated=getattr(row, "is_simulated", True),
         )
 
     def list_vehicles(self) -> FleetResponse:
         """Returns all simulated vehicles with metadata envelope."""
         session = SessionLocal()
         try:
-            records = session.query(VehicleDB).order_by(VehicleDB.vehicle_id).all()
+            records = (
+                session.query(VehicleDB)
+                .filter(VehicleDB.vehicle_id.like("RTH-%"))
+                .order_by(VehicleDB.vehicle_id)
+                .all()
+            )
             if not records:
                 # Re-seed if accidentally cleared
                 init_db()
-                records = session.query(VehicleDB).order_by(VehicleDB.vehicle_id).all()
+                records = (
+                    session.query(VehicleDB)
+                    .filter(VehicleDB.vehicle_id.like("RTH-%"))
+                    .order_by(VehicleDB.vehicle_id)
+                    .all()
+                )
             vehicles = [self._to_pydantic(r) for r in records]
             return FleetResponse(
                 total=len(vehicles),

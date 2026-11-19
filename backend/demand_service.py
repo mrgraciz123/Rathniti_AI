@@ -26,6 +26,9 @@ class DemandService:
                     sequence=s.sequence,
                     latitude=s.latitude,
                     longitude=s.longitude,
+                    source_type=getattr(s, "source_type", "SIMULATED"),
+                    source_name=getattr(s, "source_name", "RATHNITI_STOP_SPEC"),
+                    is_simulated=getattr(s, "is_simulated", True),
                 )
                 stops_by_route.setdefault(s.route_id, []).append(stop_obj)
 
@@ -40,6 +43,12 @@ class DemandService:
                         distance_km=r.distance_km,
                         base_cycle_time_min=r.base_cycle_time_min,
                         color=r.color,
+                        depot_name=getattr(r, "depot_name", "Gomti Nagar Depot"),
+                        operating_hours=getattr(r, "operating_hours", "06:15 - 20:00"),
+                        scheduled_frequency_min=getattr(r, "scheduled_frequency_min", 9),
+                        source_type=getattr(r, "source_type", "SIMULATED"),
+                        source_name=getattr(r, "source_name", "RATHNITI_CORRIDOR_SPEC"),
+                        is_simulated=getattr(r, "is_simulated", True),
                         stops=stops_by_route.get(r.route_id, []),
                     )
                 )

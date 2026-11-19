@@ -17,7 +17,7 @@ class SimulationService:
     def tick(self) -> FleetResponse:
         session = SessionLocal()
         try:
-            vehicles = session.query(VehicleDB).all()
+            vehicles = session.query(VehicleDB).filter(VehicleDB.vehicle_id.like("RTH-%")).all()
             stops_by_route: dict[str, list[StopDB]] = {}
             for s in session.query(StopDB).order_by(StopDB.sequence).all():
                 stops_by_route.setdefault(s.route_id, []).append(s)

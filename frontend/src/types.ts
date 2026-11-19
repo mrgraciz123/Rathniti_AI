@@ -8,6 +8,12 @@ export interface Vehicle {
   capacity: number;
   data_source: string;
   last_updated: string;
+  source_type?: 'OFFICIAL_STATIC' | 'AUTHORIZED_LIVE' | 'MANUAL_VERIFIED' | 'SIMULATED';
+  source_name?: string;
+  fetched_at?: string;
+  observed_at?: string;
+  data_quality?: 'HIGH' | 'MEDIUM' | 'LOW' | 'DEGRADED';
+  is_simulated?: boolean;
 }
 
 export interface FleetResponse {
@@ -23,6 +29,9 @@ export interface Stop {
   sequence: number;
   latitude: number;
   longitude: number;
+  source_type?: string;
+  source_name?: string;
+  is_simulated?: boolean;
 }
 
 export interface Route {
@@ -34,6 +43,12 @@ export interface Route {
   base_cycle_time_min: number;
   color: string;
   stops: Stop[];
+  source_type?: string;
+  source_name?: string;
+  is_simulated?: boolean;
+  depot?: string;
+  frequency_min?: number;
+  operating_hours?: string;
 }
 
 export interface RouteListResponse {
@@ -220,4 +235,64 @@ export interface UserSavedData {
   recentSearches: string[];
   preferredNotifyMin: number;
   preferDirectOnly: boolean;
+}
+
+// ================= REAL-WORLD DATA & PROVENANCE TYPES =================
+
+export interface TimetableEntry {
+  departure_time: string;
+  trip_id: string;
+  origin: string;
+  destination: string;
+  depot: string;
+  frequency_min: number;
+  is_peak: boolean;
+}
+
+export interface RouteTimetableResponse {
+  route_id: string;
+  route_name: string;
+  origin: string;
+  destination: string;
+  depot: string;
+  frequency_min: number;
+  operating_hours: string;
+  total_daily_trips: number;
+  source_type: string;
+  source_name: string;
+  is_simulated: boolean;
+  departures: TimetableEntry[];
+}
+
+export interface ETAResponse {
+  route_id: string;
+  stop_id: string;
+  stop_name: string;
+  vehicle_id?: string | null;
+  eta_minutes?: number | null;
+  confidence_score: number;
+  calculation_basis: 'LIVE_GPS_CORRIDOR_SPEED' | 'OFFICIAL_TIMETABLE_FALLBACK' | 'NO_ACTIVE_SCHEDULE';
+  telemetry_age_seconds?: number | null;
+  is_live: boolean;
+  status_message: string;
+  source_type: string;
+  source_name: string;
+  is_simulated: boolean;
+  timestamp: string;
+}
+
+export interface ProvenanceAuditRecord {
+  entity_type: string;
+  total_records: number;
+  simulated_count: number;
+  official_static_count: number;
+  authorized_live_count: number;
+  manual_verified_count: number;
+  compliance_status: string;
+}
+
+export interface ProvenanceAuditResponse {
+  timestamp: string;
+  entities: ProvenanceAuditRecord[];
+  all_simulated_labeled: boolean;
 }

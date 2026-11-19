@@ -56,7 +56,7 @@ class PassengerService:
         session = SessionLocal()
         try:
             stops = session.query(StopDB).all()
-            vehicles = session.query(VehicleDB).all()
+            vehicles = session.query(VehicleDB).filter(VehicleDB.vehicle_id.like("RTH-%")).all()
             routes = {r.route_id: r for r in session.query(RouteDB).all()}
 
             # 1. Compute nearby stops

@@ -204,6 +204,67 @@ export default function PassengerHome({
           ))}
         </div>
       </section>
+
+      {/* Official LCTSL Route 101 Timetable Schedule */}
+      <section className="passenger-section" style={{ marginTop: '1.5rem', marginBottom: '1.5rem' }}>
+        <div className="passenger-section-header">
+          <div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+              <h3 className="section-title-clean">Official LCTSL Timetable: Route 101</h3>
+              <span style={{
+                background: '#d1fae5',
+                color: '#065f46',
+                border: '1px solid #10b981',
+                borderRadius: '4px',
+                fontSize: '0.65rem',
+                fontWeight: 800,
+                padding: '2px 6px',
+              }}>
+                OFFICIAL_STATIC &bull; UPGOV.NET
+              </span>
+            </div>
+            <p className="section-sub-clean">Charbagh Railway Station &harr; Dayal Institute / BBD University (Gomti Nagar Depot)</p>
+          </div>
+        </div>
+
+        <div style={{
+          background: '#0d1527',
+          border: '1px solid #1e293b',
+          borderRadius: '12px',
+          padding: '1rem',
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
+          gap: '1rem',
+        }}>
+          <div style={{ background: '#111c38', padding: '0.75rem', borderRadius: '8px' }}>
+            <span style={{ fontSize: '0.72rem', color: '#94a3b8', textTransform: 'uppercase', fontWeight: 700 }}>Operating Hours</span>
+            <div style={{ fontSize: '1rem', fontWeight: 800, color: '#f8fafc', marginTop: '2px' }}>06:15 &ndash; 20:00</div>
+            <span style={{ fontSize: '0.7rem', color: '#10b981' }}>Daily municipal service</span>
+          </div>
+
+          <div style={{ background: '#111c38', padding: '0.75rem', borderRadius: '8px' }}>
+            <span style={{ fontSize: '0.72rem', color: '#94a3b8', textTransform: 'uppercase', fontWeight: 700 }}>Peak Frequency</span>
+            <div style={{ fontSize: '1rem', fontWeight: 800, color: '#f8fafc', marginTop: '2px' }}>Every 9 Minutes</div>
+            <span style={{ fontSize: '0.7rem', color: '#38bdf8' }}>High-frequency corridor</span>
+          </div>
+
+          <div style={{ background: '#111c38', padding: '0.75rem', borderRadius: '8px' }}>
+            <span style={{ fontSize: '0.72rem', color: '#94a3b8', textTransform: 'uppercase', fontWeight: 700 }}>Managing Depot</span>
+            <div style={{ fontSize: '1rem', fontWeight: 800, color: '#f8fafc', marginTop: '2px' }}>Gomti Nagar Depot</div>
+            <span style={{ fontSize: '0.7rem', color: '#94a3b8' }}>LCTSL Fleet Hub</span>
+          </div>
+
+          <div style={{ background: '#111c38', padding: '0.75rem', borderRadius: '8px' }}>
+            <span style={{ fontSize: '0.72rem', color: '#94a3b8', textTransform: 'uppercase', fontWeight: 700 }}>Upcoming Departures</span>
+            <div style={{ display: 'flex', gap: '6px', marginTop: '4px', flexWrap: 'wrap' }}>
+              <span style={{ background: '#1e293b', padding: '2px 6px', borderRadius: '4px', fontSize: '0.78rem', fontWeight: 700, color: '#f8fafc' }}>08:00</span>
+              <span style={{ background: '#1e293b', padding: '2px 6px', borderRadius: '4px', fontSize: '0.78rem', fontWeight: 700, color: '#f8fafc' }}>08:09</span>
+              <span style={{ background: '#1e293b', padding: '2px 6px', borderRadius: '4px', fontSize: '0.78rem', fontWeight: 700, color: '#f8fafc' }}>08:18</span>
+              <span style={{ background: '#1e293b', padding: '2px 6px', borderRadius: '4px', fontSize: '0.78rem', fontWeight: 700, color: '#38bdf8' }}>+89 trips</span>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

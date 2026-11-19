@@ -23,11 +23,31 @@ class Vehicle(BaseModel):
     longitude: float = Field(..., description="GPS Longitude in degrees (-180.0 to 180.0)")
     speed_kmph: float = Field(..., description="Vehicle speed in km/h (0.0 to 150.0)")
     capacity: int = Field(default=45, description="Vehicle passenger capacity")
-    data_source: Literal["SIMULATED"] = Field(
+    data_source: Literal["SIMULATED", "REAL", "AUTHORIZED_LIVE", "OFFICIAL_STATIC"] = Field(
         default="SIMULATED",
         description="Explicit source label indicating this is synthetic data"
     )
     last_updated: str = Field(..., description="ISO 8601 timestamp of last simulated update")
+
+    # Source-Aware Provenance (Phase 2)
+    source_type: Literal["OFFICIAL_STATIC", "AUTHORIZED_LIVE", "MANUAL_VERIFIED", "SIMULATED"] = Field(
+        default="SIMULATED",
+        description="Source classification"
+    )
+    source_name: str = Field(
+        default="SYNTHETIC_PROTOTYPE_TICKER",
+        description="Originating feed or dataset identifier"
+    )
+    fetched_at: str | None = Field(default=None, description="Timestamp when Rathniti ingested the record")
+    observed_at: str | None = Field(default=None, description="Actual physical observation timestamp")
+    data_quality: Literal["VERIFIED", "PROVISIONAL", "ESTIMATED", "DEGRADED"] = Field(
+        default="ESTIMATED",
+        description="Quality and freshness grade"
+    )
+    is_simulated: bool = Field(
+        default=True,
+        description="Explicit flag: True if synthetic, False if empirical real data"
+    )
 
     @field_validator("latitude", mode="before")
     @classmethod
@@ -101,6 +121,9 @@ class Stop(BaseModel):
     sequence: int
     latitude: float
     longitude: float
+    source_type: Literal["OFFICIAL_STATIC", "AUTHORIZED_LIVE", "MANUAL_VERIFIED", "SIMULATED"] = "SIMULATED"
+    source_name: str = "RATHNITI_STOP_SPEC"
+    is_simulated: bool = True
 
 
 class Route(BaseModel):
@@ -111,13 +134,104 @@ class Route(BaseModel):
     distance_km: float
     base_cycle_time_min: int
     color: str
+    depot_name: str = "Gomti Nagar Depot"
+    operating_hours: str = "06:15 - 20:00"
+    scheduled_frequency_min: int = 9
+    source_type: Literal["OFFICIAL_STATIC", "AUTHORIZED_LIVE", "MANUAL_VERIFIED", "SIMULATED"] = "SIMULATED"
+    source_name: str = "RATHNITI_CORRIDOR_SPEC"
+    is_simulated: bool = True
     stops: list[Stop] = []
 
 
 class RouteListResponse(BaseModel):
     total: int
-    data_source: Literal["SIMULATED"] = "SIMULATED"
+    data_source: str = "SIMULATED"
     routes: list[Route]
+
+
+# ================= REAL GPS / AVL TELEMETRY SCHEMAS =================
+
+class GPSLocationPayload(BaseModel):
+    """Payload for real GPS/AVL vehicle telemetry ingestion (Phase 4)."""
+    vehicle_id: str = Field(..., description="Unique vehicle registration or fleet ID, e.g., UP-32-LCT-101")
+    route_id: str = Field(..., description="Mapped route ID, e.g., LCTSL-101")
+    latitude: float = Field(..., description="Latitude coordinate")
+    longitude: float = Field(..., description="Longitude coordinate")
+    speed_kmph: float = Field(..., description="Current speed in km/h")
+    timestamp: str = Field(..., description="ISO 8601 GPS observation timestamp")
+    source_type: Literal["AUTHORIZED_LIVE", "MANUAL_VERIFIED", "SIMULATED"] = Field(
+        default="AUTHORIZED_LIVE",
+        description="Source classification"
+    )
+    source_name: str = Field(..., description="Name of authorized provider, e.g., LCTSL_AVL_GATEWAY or DRIVER_PHONE_APP")
+    driver_consent_verified: bool = Field(default=False, description="Flag confirming driver consent for phone-based telemetry")
+    device_id: str | None = Field(default=None, description="Hardware or mobile app identifier")
+
+
+class GPSLocationResponse(BaseModel):
+    status: str
+    vehicle_id: str
+    route_id: str
+    mapped_stop_id: str | None
+    is_stale: bool
+    data_quality: Literal["VERIFIED", "PROVISIONAL", "ESTIMATED", "DEGRADED"]
+    source_type: str
+    message: str
+
+
+# ================= REAL ETA ENGINE SCHEMAS =================
+
+class ETAResponse(BaseModel):
+    """Real ETA prediction based on physical telemetry and timetables (Phase 5)."""
+    route_id: str
+    stop_id: str
+    stop_name: str
+    vehicle_id: str | None = None
+    eta_minutes: int | None = None
+    eta_display: str
+    confidence_score: float = Field(..., description="0.0 to 1.0 confidence rating")
+    data_freshness_seconds: int | None = None
+    source_of_information: str
+    is_live_tracking: bool
+    is_stale: bool
+    observed_at: str | None = None
+    data_source: str = "OFFICIAL_STATIC"
+
+
+# ================= TIMETABLE SCHEMAS =================
+
+class TimetableEntry(BaseModel):
+    departure_time: str
+    direction: str
+    origin: str
+    destination: str
+    frequency_min: int
+
+
+class RouteTimetableResponse(BaseModel):
+    route_id: str
+    route_name: str
+    operating_hours: str
+    frequency_min: int
+    depot: str
+    source_type: str
+    source_name: str
+    is_simulated: bool
+    entries: list[TimetableEntry]
+
+
+# ================= REAL PASSENGER DEMAND SURVEY SCHEMAS =================
+
+class DemandSurveyPayload(BaseModel):
+    """Privacy-conscious passenger count survey record without PII (Phase 6)."""
+    route_id: str
+    stop_id: str
+    time_window: str = Field(..., description="e.g. 08:00-09:00")
+    boardings_count: int
+    alightings_count: int
+    survey_method: Literal["MANUAL_TALLY", "TICKETING_RECORDS", "APC"] = "MANUAL_TALLY"
+    source_name: str = Field(default="LCTSL_CONDUCTOR_SURVEY")
+
 
 
 class RouteDemand(BaseModel):

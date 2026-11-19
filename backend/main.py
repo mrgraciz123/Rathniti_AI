@@ -1,7 +1,7 @@
 """
 Rathniti AI — Unified Urban Mobility Platform API
 Supports both Transport Operator Dashboard and Passenger Experience.
-Backed by shared SQLite database, vehicle records, route geometry, and simulation engine.
+Phase 2 to 7: Real Data Architecture, LCTSL Route 101, Real GPS Ingestion, and ETA Engine.
 """
 
 from typing import Literal
@@ -21,6 +21,11 @@ from backend.models import (
     BusDetailResponse,
     OccupancyResponse,
     AlertsResponse,
+    GPSLocationPayload,
+    GPSLocationResponse,
+    ETAResponse,
+    RouteTimetableResponse,
+    DemandSurveyPayload,
 )
 from backend.fleet_service import fleet_service
 from backend.demand_service import demand_service
@@ -28,15 +33,19 @@ from backend.optimizer import optimizer
 from backend.chalo_adapter import chalo_adapter
 from backend.simulation_service import simulation_service
 from backend.passenger_service import passenger_service
+from backend.lctsl_importer import lctsl_importer, LCTSL_ROUTE_101_SPEC
+from backend.gps_service import gps_service
+from backend.eta_engine import real_eta_engine
+from backend.demand_provenance import demand_provenance_service
 
 # Initialize FastAPI application
 app = FastAPI(
     title="Rathniti AI — Unified Urban Mobility Platform API",
-    description="Two-sided mobility platform powering Passenger Experience & Fleet Operations in Lucknow",
-    version="1.1.0",
+    description="Real-world urban mobility intelligence platform for Lucknow, India (LCTSL Integration)",
+    version="1.2.0",
 )
 
-# CORS configuration for Vite dev server and local clients
+# CORS configuration for local development and web interfaces
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
@@ -60,8 +69,9 @@ def health_check() -> dict:
         "status": "healthy",
         "service": "rathniti-ai-api",
         "mode": "SIMULATED",
-        "version": "1.1.0",
+        "version": "1.2.0",
         "persistence": "SQLite",
+        "official_routes_supported": ["LCTSL-101"],
     }
 
 
@@ -70,7 +80,7 @@ def health_check() -> dict:
 @app.get("/vehicles", response_model=FleetResponse)
 @app.get("/api/vehicles", response_model=FleetResponse)
 def get_vehicles() -> FleetResponse:
-    """Returns all 5 simulated vehicles with persistent status."""
+    """Returns all vehicles with source-aware provenance labels."""
     return fleet_service.list_vehicles()
 
 
@@ -97,11 +107,11 @@ def update_vehicle(vehicle_id: str, updates: VehicleCreateUpdate) -> Vehicle:
 @app.post("/vehicles/reset", response_model=FleetResponse)
 @app.post("/api/vehicles/reset", response_model=FleetResponse)
 def reset_vehicles() -> FleetResponse:
-    """Resets fleet to initial Lucknow baseline configuration."""
+    """Resets fleet to baseline configuration."""
     return fleet_service.reset_fleet()
 
 
-# ================= ROUTES & DEMAND =================
+# ================= ROUTES, STOPS & TIMETABLES =================
 
 @app.get("/routes", response_model=RouteListResponse)
 @app.get("/api/routes", response_model=RouteListResponse)
@@ -110,19 +120,91 @@ def get_routes() -> RouteListResponse:
     return demand_service.list_routes()
 
 
+@app.get("/api/routes/101/timetable", response_model=RouteTimetableResponse)
+@app.get("/routes/101/timetable", response_model=RouteTimetableResponse)
+def get_route_101_timetable() -> RouteTimetableResponse:
+    """Returns official LCTSL Route 101 published timetable departures (Phase 3)."""
+    return lctsl_importer.get_route_timetable("LCTSL-101")
+
+
+@app.post("/api/routes/import")
+@app.post("/routes/import")
+def import_lctsl_route(spec: dict) -> dict:
+    """Reusable pipeline to import official LCTSL route specifications."""
+    try:
+        return lctsl_importer.import_route(spec)
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+
 @app.get("/demand", response_model=DemandResponse)
 @app.get("/api/demand", response_model=DemandResponse)
 def get_demand(is_peak: bool = Query(default=True, description="Toggle peak vs off-peak passenger volume")) -> DemandResponse:
-    """Returns simulated passenger demand by corridor."""
+    """Returns passenger demand by corridor."""
     return demand_service.get_demand(is_peak=is_peak)
 
 
-# ================= FLEET OPTIMIZATION =================
+# ================= REAL GPS INGESTION (PHASE 4) =================
+
+@app.post("/api/gps/telemetry", response_model=GPSLocationResponse)
+@app.post("/gps/telemetry", response_model=GPSLocationResponse)
+def ingest_gps_telemetry(payload: GPSLocationPayload) -> GPSLocationResponse:
+    """
+    Ingests and validates real-time vehicle GPS telemetry.
+    Checks boundary constraints, staleness (>120s), and driver consent.
+    """
+    try:
+        return gps_service.ingest_telemetry(payload)
+    except ValueError as e:
+        raise HTTPException(status_code=422, detail=str(e))
+    except PermissionError as e:
+        raise HTTPException(status_code=403, detail=str(e))
+
+
+@app.get("/api/gps/vehicles/{vehicle_id}/history")
+def get_vehicle_location_history(vehicle_id: str, limit: int = Query(default=30)) -> dict:
+    """Returns historical location breadcrumbs for telemetry audit."""
+    history = gps_service.get_vehicle_history(vehicle_id, limit=limit)
+    return {
+        "vehicle_id": vehicle_id,
+        "count": len(history),
+        "history": history,
+    }
+
+
+# ================= REAL ETA ENGINE (PHASE 5) =================
+
+@app.get("/api/eta/{route_id}/{stop_id}", response_model=ETAResponse)
+@app.get("/eta/{route_id}/{stop_id}", response_model=ETAResponse)
+def get_real_eta(route_id: str, stop_id: str) -> ETAResponse:
+    """
+    Computes real ETA based on verified GPS position, route geometry, and timetable.
+    Falls back gracefully to scheduled departures if live data is stale or unavailable.
+    """
+    return real_eta_engine.predict_eta(route_id=route_id, stop_id=stop_id)
+
+
+# ================= REAL PASSENGER DEMAND PROVENANCE (PHASE 6) =================
+
+@app.post("/api/demand/survey")
+@app.post("/demand/survey")
+def record_passenger_survey(payload: DemandSurveyPayload) -> dict:
+    """Records privacy-compliant passenger boarding tallies from manual counts or ETMs."""
+    return demand_provenance_service.record_survey(payload)
+
+
+@app.get("/api/provenance/audit")
+def get_data_provenance_audit() -> dict:
+    """Audits data provenance across all routes, vehicles, and demand sources."""
+    return demand_provenance_service.get_provenance_audit()
+
+
+# ================= FLEET OPTIMIZATION (PHASE 7) =================
 
 @app.post("/optimize", response_model=OptimizationResult)
 @app.post("/api/optimize", response_model=OptimizationResult)
 def run_optimization(is_peak: bool = Query(default=True)) -> OptimizationResult:
-    """Runs transparent demand-weighted fleet optimization."""
+    """Runs transparent fleet optimization distinguishing measured baseline from projected improvements."""
     return optimizer.optimize(is_peak=is_peak)
 
 

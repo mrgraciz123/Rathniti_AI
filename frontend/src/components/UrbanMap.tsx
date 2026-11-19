@@ -81,16 +81,17 @@ export default function UrbanMap({
 
       // Stop markers
       route.stops.forEach((stop) => {
+        const isOfficialStop = stop.source_type === 'OFFICIAL_STATIC' || stop.is_simulated === false;
         const stopCircle = L.circleMarker([stop.latitude, stop.longitude], {
-          radius: 6,
-          fillColor: '#ffffff',
-          color: route.color || '#3b82f6',
+          radius: isOfficialStop ? 7 : 6,
+          fillColor: isOfficialStop ? '#10b981' : '#ffffff',
+          color: isOfficialStop ? '#047857' : (route.color || '#3b82f6'),
           weight: 3,
           fillOpacity: 1,
         });
 
         stopCircle.bindPopup(`
-          <div style="font-family: sans-serif; min-width: 160px;">
+          <div style="font-family: sans-serif; min-width: 170px;">
             <div style="font-size: 0.75rem; color: #64748b; text-transform: uppercase; font-weight: bold;">
               ${route.route_id} &bull; Stop #${stop.sequence}
             </div>
@@ -100,8 +101,8 @@ export default function UrbanMap({
             <div style="font-size: 0.75rem; color: #475569;">
               GPS: ${stop.latitude.toFixed(4)}°N, ${stop.longitude.toFixed(4)}°E
             </div>
-            <span style="display: inline-block; background: #e2e8f0; font-size: 0.65rem; padding: 2px 6px; border-radius: 4px; margin-top: 6px; font-weight: bold;">
-              SIMULATED TRANSIT STOP
+            <span style="display: inline-block; background: ${isOfficialStop ? '#d1fae5' : '#fef3c7'}; color: ${isOfficialStop ? '#065f46' : '#92400e'}; border: 1px solid ${isOfficialStop ? '#10b981' : '#f59e0b'}; font-size: 0.65rem; padding: 2px 6px; border-radius: 4px; margin-top: 6px; font-weight: bold;">
+              ${isOfficialStop ? 'OFFICIAL LCTSL STOP (UPGOV.NET)' : 'SIMULATED TRANSIT STOP'}
             </span>
           </div>
         `);
@@ -118,14 +119,23 @@ export default function UrbanMap({
 
     layer.clearLayers();
 
+    const now = Date.now();
+
     vehicles.forEach((v) => {
-      // Color based on status
-      const statusColor =
-        v.status === 'IN_TRANSIT'
-          ? '#10b981'
-          : v.status === 'STOPPED'
-          ? '#f59e0b'
-          : '#94a3b8';
+      // Provenance & Freshness evaluation
+      const isSimulated = v.is_simulated !== false && v.source_type !== 'AUTHORIZED_LIVE' && v.source_type !== 'MANUAL_VERIFIED';
+      const updatedTime = v.last_updated ? new Date(v.last_updated).getTime() : now;
+      const ageSec = Math.max(0, Math.round((now - updatedTime) / 1000));
+      const isStale = ageSec > 120 && !isSimulated;
+
+      // Color based on status and staleness
+      const statusColor = isStale
+        ? '#ef4444'
+        : v.status === 'IN_TRANSIT'
+        ? '#10b981'
+        : v.status === 'STOPPED'
+        ? '#f59e0b'
+        : '#94a3b8';
 
       const customIcon = L.divIcon({
         className: 'custom-bus-marker',
@@ -149,6 +159,14 @@ export default function UrbanMap({
             <span style="font-size: 13px;">🚌</span>
             <span>${v.vehicle_id}</span>
             <span style="
+              background: ${isSimulated ? '#f59e0b' : '#10b981'};
+              color: #0f172a;
+              font-size: 8px;
+              padding: 1px 3px;
+              border-radius: 3px;
+              font-weight: 900;
+            ">${isSimulated ? 'SIM' : 'LIVE'}</span>
+            <span style="
               background: ${statusColor};
               color: #0f172a;
               font-size: 9px;
@@ -158,34 +176,44 @@ export default function UrbanMap({
             ">${v.speed_kmph.toFixed(0)} km/h</span>
           </div>
         `,
-        iconSize: [80, 30],
-        iconAnchor: [40, 15],
+        iconSize: [95, 30],
+        iconAnchor: [47, 15],
       });
 
       const marker = L.marker([v.latitude, v.longitude], { icon: customIcon });
 
       marker.bindPopup(`
-        <div style="font-family: sans-serif; min-width: 200px; line-height: 1.4;">
+        <div style="font-family: sans-serif; min-width: 220px; line-height: 1.4;">
           <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e2e8f0; padding-bottom: 4px; margin-bottom: 6px;">
             <strong style="font-size: 1.05rem; color: #0f172a;">🚌 ${v.vehicle_id}</strong>
-            <span style="background: ${statusColor}22; color: ${statusColor}; font-size: 0.75rem; font-weight: bold; padding: 2px 6px; border-radius: 4px; border: 1px solid ${statusColor};">
-              ${v.status.replace('_', ' ')}
+            <span style="background: ${isSimulated ? '#fef3c7' : '#d1fae5'}; color: ${isSimulated ? '#92400e' : '#065f46'}; font-size: 0.72rem; font-weight: bold; padding: 2px 6px; border-radius: 4px; border: 1px solid ${isSimulated ? '#f59e0b' : '#10b981'};">
+              ${isSimulated ? '🟡 SIMULATED' : '🟢 REAL GPS'}
             </span>
           </div>
           <div style="font-size: 0.8rem; color: #334155; margin-bottom: 3px;">
             <b>Assigned Route:</b> <span style="font-family: monospace; font-weight: bold;">${v.route_id}</span>
           </div>
           <div style="font-size: 0.8rem; color: #334155; margin-bottom: 3px;">
-            <b>Simulated Speed:</b> ${v.speed_kmph.toFixed(1)} km/h
+            <b>Telemetry Speed:</b> ${v.speed_kmph.toFixed(1)} km/h
           </div>
           <div style="font-size: 0.8rem; color: #334155; margin-bottom: 3px;">
             <b>GPS Coordinates:</b> ${v.latitude.toFixed(4)}°N, ${v.longitude.toFixed(4)}°E
           </div>
+          <div style="font-size: 0.8rem; color: #334155; margin-bottom: 3px;">
+            <b>Data Freshness:</b> ${ageSec < 5 ? 'Just now' : `${ageSec}s ago`}
+          </div>
           <div style="font-size: 0.8rem; color: #334155; margin-bottom: 6px;">
             <b>Passenger Capacity:</b> ${v.capacity} seats
           </div>
-          <div style="background: #fef3c7; border: 1px solid #f59e0b; color: #92400e; font-size: 0.7rem; font-weight: bold; padding: 4px; border-radius: 4px; text-align: center;">
-            DATA SOURCE: ${v.data_source} (LUCKNOW)
+          ${
+            isStale
+              ? `<div style="background: #fee2e2; border: 1px solid #ef4444; color: #991b1b; font-size: 0.7rem; font-weight: bold; padding: 4px; border-radius: 4px; text-align: center; margin-bottom: 6px;">
+                  ⚠️ TELEMETRY STALE (>120s) — LIVE TRACKING PAUSED
+                </div>`
+              : ''
+          }
+          <div style="background: ${isSimulated ? '#fef3c7' : '#f0fdf4'}; border: 1px solid ${isSimulated ? '#f59e0b' : '#22c55e'}; color: ${isSimulated ? '#92400e' : '#15803d'}; font-size: 0.7rem; font-weight: bold; padding: 4px; border-radius: 4px; text-align: center;">
+            PROVENANCE: ${v.source_type || (isSimulated ? 'SIMULATED' : 'AUTHORIZED_LIVE')} &bull; ${v.source_name || (isSimulated ? 'RATHNITI_LOCAL_SIM' : 'LCTSL_TELEMETRY')}
           </div>
         </div>
       `);
