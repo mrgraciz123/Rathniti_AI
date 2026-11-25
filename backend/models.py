@@ -48,6 +48,7 @@ class Vehicle(BaseModel):
         default=True,
         description="Explicit flag: True if synthetic, False if empirical real data"
     )
+    provenance: dict | None = None
 
     @field_validator("latitude", mode="before")
     @classmethod
@@ -166,6 +167,9 @@ class GPSLocationPayload(BaseModel):
     source_name: str = Field(default="CHALO_AUTHORIZED_AVL", description="Name of authorized provider, e.g., CHALO_AUTHORIZED_AVL or LCTSL_AVL_GATEWAY")
     driver_consent_verified: bool = Field(default=True, description="Flag confirming authorization for telemetry ingestion")
     device_id: str | None = Field(default=None, description="Hardware or mobile app identifier")
+    source_id: str | None = Field(default=None, description="Registered provider source identifier; never inferred")
+    record_identifier: str | None = Field(default=None, description="Stable provider event identifier; never generated")
+    accuracy_meters: float | None = Field(default=None, ge=0, description="Provider-reported horizontal accuracy, when supplied")
 
 
 class GPSLocationResponse(BaseModel):
@@ -177,6 +181,7 @@ class GPSLocationResponse(BaseModel):
     data_quality: Literal["VERIFIED", "PROVISIONAL", "ESTIMATED", "DEGRADED", "DUPLICATE", "OUT_OF_ORDER"]
     source_type: str
     message: str
+    provenance: dict | None = None
 
 
 # ================= REAL ETA ENGINE SCHEMAS =================
@@ -340,7 +345,12 @@ class JourneyPlanResponse(BaseModel):
     origin: str
     destination: str
     options: list[JourneyOption]
-    data_source: Literal["SIMULATED"] = "SIMULATED"
+    data_source: str = "UNKNOWN"
+    availability: Literal["LIVE", "DELAYED", "STALE", "UNAVAILABLE", "UNKNOWN"] = "UNKNOWN"
+    freshness: Literal["LIVE", "DELAYED", "STALE", "UNAVAILABLE", "UNKNOWN"] = "UNKNOWN"
+    source_name: str | None = None
+    last_updated: str | None = None
+    message: str | None = None
 
 
 class UpcomingStopETA(BaseModel):
@@ -429,6 +439,8 @@ class ChaloTelemetryPacket(BaseModel):
     heading: float | None = None
     timestamp: str
     trip_id: str | None = None
+    source_id: str | None = None
+    record_identifier: str | None = None
 
 
 class ChaloVehicleMapping(BaseModel):

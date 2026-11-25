@@ -120,123 +120,16 @@ class PassengerService:
             session.close()
 
     def plan_journey(self, origin: str, destination: str) -> JourneyPlanResponse:
-        """Plans optimal routes between origin and destination with transfer intelligence."""
-        session = SessionLocal()
-        try:
-            routes = session.query(RouteDB).all()
-            stops = session.query(StopDB).order_by(StopDB.sequence).all()
-
-            origin_clean = origin.strip().lower()
-            dest_clean = destination.strip().lower()
-
-            # Find matching stops
-            origin_stops = [s for s in stops if origin_clean in s.name.lower() or origin_clean in s.stop_id.lower()]
-            dest_stops = [s for s in stops if dest_clean in s.name.lower() or dest_clean in s.stop_id.lower()]
-
-            orig_name = origin_stops[0].name if origin_stops else (origin.title() or "Charbagh Station")
-            dest_name = dest_stops[0].name if dest_stops else (destination.title() or "Munshi Pulia")
-
-            options: list[JourneyOption] = []
-
-            # Check direct route options
-            common_routes = set(s.route_id for s in origin_stops) & set(s.route_id for s in dest_stops)
-
-            if common_routes:
-                for r_id in common_routes:
-                    r = next((route for route in routes if route.route_id == r_id), None)
-                    if not r:
-                        continue
-                    leg = JourneyLeg(
-                        route_id=r.route_id,
-                        route_name=r.name,
-                        from_stop=orig_name,
-                        to_stop=dest_name,
-                        stops_count=5,
-                        duration_min=r.base_cycle_time_min // 2,
-                        color=r.color,
-                    )
-                    options.append(
-                        JourneyOption(
-                            journey_id=f"DIRECT-{r.route_id}",
-                            origin=orig_name,
-                            destination=dest_name,
-                            total_duration_min=leg.duration_min + 3,
-                            transfers=0,
-                            legs=[leg],
-                            walking_distance_m=180,
-                            fare_inr=15,
-                            crowd_level="MODERATE",
-                            badge="FASTEST COMMUTE",
-                        )
-                    )
-
-            # Option: Corridor 101 -> Corridor 204 interchange via Hazratganj
-            leg1 = JourneyLeg(
-                route_id="ROUTE-LKO-101",
-                route_name="Corridor 1: Charbagh to Munshi Pulia",
-                from_stop=orig_name,
-                to_stop="Hazratganj Metro",
-                stops_count=3,
-                duration_min=14,
-                color="#f59e0b",
-            )
-            leg2 = JourneyLeg(
-                route_id="ROUTE-LKO-204",
-                route_name="Corridor 2: Hazratganj to Gomti Nagar Ext",
-                from_stop="Hazratganj Metro",
-                to_stop=dest_name,
-                stops_count=4,
-                duration_min=18,
-                color="#38bdf8",
-            )
-            options.append(
-                JourneyOption(
-                    journey_id="INTERCHANGE-HZR-1",
-                    origin=orig_name,
-                    destination=dest_name,
-                    total_duration_min=36,
-                    transfers=1,
-                    legs=[leg1, leg2],
-                    walking_distance_m=240,
-                    fare_inr=25,
-                    crowd_level="LOW",
-                    badge="RECOMMENDED INTERCHANGE" if not common_routes else "LESS CROWDED",
-                )
-            )
-
-            # Option: Corridor 308 feeder option
-            leg_feeder = JourneyLeg(
-                route_id="ROUTE-LKO-308",
-                route_name="Corridor 3: Alambagh to Engg College",
-                from_stop=orig_name,
-                to_stop=dest_name,
-                stops_count=4,
-                duration_min=28,
-                color="#a855f7",
-            )
-            options.append(
-                JourneyOption(
-                    journey_id="ALT-308",
-                    origin=orig_name,
-                    destination=dest_name,
-                    total_duration_min=31,
-                    transfers=0,
-                    legs=[leg_feeder],
-                    walking_distance_m=320,
-                    fare_inr=20,
-                    crowd_level="LOW",
-                    badge="SEATS GUARANTEED",
-                )
-            )
-
-            return JourneyPlanResponse(
-                origin=orig_name,
-                destination=dest_name,
-                options=options,
-                data_source="SIMULATED",
-            )
-        finally:
-            session.close()
+        """Return unavailable until a validated, reusable schedule is loaded."""
+        return JourneyPlanResponse(
+            origin=origin,
+            destination=destination,
+            options=[],
+            data_source="UNAVAILABLE",
+            availability="UNAVAILABLE",
+            freshness="UNKNOWN",
+            message="No validated public transport schedule is currently available.",
+        )
 
     def get_bus_details(self, vehicle_id: str) -> BusDetailResponse | None:
         """Returns deep telemetry, live upcoming stops, and crowding intelligence for a specific vehicle."""

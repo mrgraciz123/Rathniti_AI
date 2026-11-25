@@ -47,19 +47,14 @@ def test_passenger_nearby():
 
 
 def test_passenger_journey_planner():
-    # Direct journey query
+    # No schedule dataset with confirmed reuse rights is installed.
     res = client.get("/api/passenger/journey-plan?origin=Charbagh&destination=Munshi Pulia")
     assert res.status_code == 200
     data = res.json()
-    assert data["data_source"] == "SIMULATED"
-    assert len(data["options"]) >= 2
-
-    # Check options have legs and durations
-    for opt in data["options"]:
-        assert opt["total_duration_min"] > 0
-        assert len(opt["legs"]) > 0
-        assert opt["fare_inr"] > 0
-        assert opt["crowd_level"] in ["LOW", "MODERATE", "HIGH"]
+    assert data["availability"] == "UNAVAILABLE"
+    assert data["freshness"] == "UNKNOWN"
+    assert data["options"] == []
+    assert data["data_source"] == "UNAVAILABLE"
 
 
 def test_passenger_bus_detail():

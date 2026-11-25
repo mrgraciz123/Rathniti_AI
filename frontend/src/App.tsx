@@ -1,5 +1,6 @@
-import { useState, useEffect, useCallback, useMemo } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import './App.css';
+import { API_BASE_URL } from './apiConfig';
 import type {
   Vehicle,
   FleetResponse,
@@ -17,69 +18,88 @@ import type {
   AlertsResponse,
   UserSavedData,
 } from './types';
-import UrbanMap from './components/UrbanMap';
+import {
+  Home,
+  Compass,
+  Route as RouteIcon,
+  Radio,
+  User,
+  Leaf,
+  LayoutDashboard,
+  Map as MapIcon,
+  Bus,
+  Zap,
+  BarChart3,
+  Database,
+  Monitor,
+} from 'lucide-react';
+import { PageContainer, PageHeader, StatusBadge } from './components/ui/LayoutPrimitives';
+import MapPanel from './components/ui/MapPanel';
+
+// Passenger Screens
+import PassengerHome from './components/passenger/PassengerHome';
+import Explore from './components/passenger/Explore';
+import JourneyPlanner from './components/passenger/JourneyPlanner';
+import LiveBusTracking from './components/passenger/LiveBusTracking';
+import MyMobility from './components/passenger/MyMobility';
+import HaritSafar from './components/passenger/HaritSafar';
+
+// Operator Screens
+import OperatorOverview from './components/operator/OperatorOverview';
+import LiveFleet from './components/operator/LiveFleet';
 import OptimizationPanel from './components/OptimizationPanel';
 import DemandAnalytics from './components/DemandAnalytics';
-import ChaloIntegrationCard from './components/ChaloIntegrationCard';
-import FleetManagement from './components/FleetManagement';
-
-// Passenger Components
-import PassengerHome from './components/passenger/PassengerHome';
-import LiveBusTracking from './components/passenger/LiveBusTracking';
-import JourneyPlanner from './components/passenger/JourneyPlanner';
-import MyMobility from './components/passenger/MyMobility';
+import Sustainability from './components/operator/Sustainability';
+import DataSources from './components/operator/DataSources';
+import type { SyncNotification } from './components/ChaloIntegrationCard';
 
 type AppRole = 'passenger' | 'operator';
-type OperatorTab = 'overview' | 'map' | 'fleet' | 'optimization' | 'analytics' | 'chalo';
-type PassengerTab = 'home' | 'track' | 'plan' | 'mobility';
+type OperatorTab =
+  | 'overview'
+  | 'map'
+  | 'fleet'
+  | 'optimization'
+  | 'analytics'
+  | 'sustainability'
+  | 'sources';
+type PassengerTab = 'home' | 'explore' | 'plan' | 'track' | 'mobility' | 'harit';
 type ConnectionState = 'checking' | 'connected' | 'disconnected';
 
 const LOCAL_STORAGE_KEY = 'rathniti_user_mobility_v1';
 
 const DEFAULT_USER_SAVED: UserSavedData = {
-  savedRoutes: ['ROUTE-LKO-101'],
-  recentSearches: ['Charbagh Station', 'Munshi Pulia'],
+  savedRoutes: [],
+  recentSearches: [],
   preferredNotifyMin: 5,
   preferDirectOnly: false,
 };
 
 export default function App() {
-  // Application Mode (Two-Sided Platform)
   const [appRole, setAppRole] = useState<AppRole>('passenger');
-
-  // Navigation Sub-Tabs
   const [operatorTab, setOperatorTab] = useState<OperatorTab>('overview');
   const [passengerTab, setPassengerTab] = useState<PassengerTab>('home');
 
-  // Health and System State
+  // System & Data Availability State (explicitly separated)
   const [connectionState, setConnectionState] = useState<ConnectionState>('checking');
   const [healthData, setHealthData] = useState<HealthResponse | null>(null);
   const [lastChecked, setLastChecked] = useState<string>('Never');
+  const [vehiclesUnavailable, setVehiclesUnavailable] = useState<boolean>(false);
 
-  // Shared Core Mobility Data
+  // Mobility Data
   const [vehicles, setVehicles] = useState<Vehicle[]>([]);
   const [routes, setRoutes] = useState<Route[]>([]);
   const [demandList, setDemandList] = useState<RouteDemand[]>([]);
   const [optimizationResult, setOptimizationResult] = useState<OptimizationResult | null>(null);
-  const [chaloStatus, setChaloStatus] = useState<ChaloStatus | null>({
-    provider: 'MOCK',
-    status: 'SIMULATED_DEMO_READY',
-    message: 'Operating in synthetic Chalo Partner Feed mode for Lucknow urban corridors.',
-    data_source: 'SIMULATED',
-    auth_configured: true,
-    last_sync: 'Local feed active',
-    vehicles_synced: 5,
-  });
+  const [chaloStatus, setChaloStatus] = useState<ChaloStatus | null>(null);
 
-  // Passenger Specific States
+  // Passenger State
   const [nearbyStops, setNearbyStops] = useState<NearbyStop[]>([]);
   const [nearbyBuses, setNearbyBuses] = useState<NearbyBus[]>([]);
   const [alerts, setAlerts] = useState<ServiceAlert[]>([]);
-  const [selectedVehicleId, setSelectedVehicleId] = useState<string | null>('RTH-101');
+  const [selectedVehicleId, setSelectedVehicleId] = useState<string | null>(null);
   const [plannerOrigin, setPlannerOrigin] = useState<string>('Charbagh Station');
   const [plannerDestination, setPlannerDestination] = useState<string>('Munshi Pulia');
 
-  // Commuter Saved Preferences (persisted in localStorage)
   const [savedData, setSavedData] = useState<UserSavedData>(() => {
     try {
       const stored = localStorage.getItem(LOCAL_STORAGE_KEY);
@@ -96,13 +116,9 @@ export default function App() {
   const [isSyncing, setIsSyncing] = useState<boolean>(false);
   const [isSimulating, setIsSimulating] = useState<boolean>(false);
   const [isPeak, setIsPeak] = useState<boolean>(true);
-
-  // Status & Notifications (Explicit type-based, never masked)
-  const [syncNotification, setSyncNotification] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
+  const [syncNotification, setSyncNotification] = useState<SyncNotification | null>(null);
   const [applySuccessMessage, setApplySuccessMessage] = useState<string | null>(null);
-  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
-  // Persist User Data to LocalStorage
   const handleUpdateSavedData = (updates: Partial<UserSavedData>) => {
     setSavedData((prev) => {
       const next = { ...prev, ...updates };
@@ -129,11 +145,10 @@ export default function App() {
     }
   };
 
-  // 1. Health check
   const checkHealth = useCallback(async () => {
     setConnectionState('checking');
     try {
-      const res = await fetch('http://localhost:8000/api/health');
+      const res = await fetch(`${API_BASE_URL}/api/health`);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data: HealthResponse = await res.json();
       setHealthData(data);
@@ -146,225 +161,218 @@ export default function App() {
     }
   }, []);
 
-  // 2. Fetch fleet
   const fetchVehicles = useCallback(async () => {
     setIsFleetLoading(true);
     try {
-      const res = await fetch('http://localhost:8000/api/vehicles');
+      const res = await fetch(`${API_BASE_URL}/api/vehicles`);
+      if (res.status === 503) {
+        setVehicles([]);
+        setVehiclesUnavailable(true);
+        return;
+      }
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data: FleetResponse = await res.json();
-      setVehicles(data.vehicles);
-    } catch (err: unknown) {
-      if (err instanceof Error) setErrorMessage(err.message);
+      setVehicles(data.vehicles || []);
+      setVehiclesUnavailable(false);
+    } catch {
+      setVehiclesUnavailable(true);
     } finally {
       setIsFleetLoading(false);
     }
   }, []);
 
-  // 3. Fetch routes
   const fetchRoutes = useCallback(async () => {
     try {
-      const res = await fetch('http://localhost:8000/api/routes');
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const res = await fetch(`${API_BASE_URL}/api/routes`);
+      if (!res.ok) {
+        setRoutes([]);
+        return;
+      }
       const data: RouteListResponse = await res.json();
-      setRoutes(data.routes);
-    } catch (err: unknown) {
-      console.error('Failed to load routes', err);
+      setRoutes(data.routes || []);
+    } catch {
+      setRoutes([]);
     }
   }, []);
 
-  // 4. Fetch demand
   const fetchDemand = useCallback(async (peak: boolean) => {
     try {
-      const res = await fetch(`http://localhost:8000/api/demand?is_peak=${peak}`);
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const res = await fetch(`${API_BASE_URL}/api/demand?is_peak=${peak}`);
+      if (!res.ok) {
+        setDemandList([]);
+        return;
+      }
       const data: DemandResponse = await res.json();
-      setDemandList(data.routes_demand);
-    } catch (err: unknown) {
-      console.error('Failed to load demand', err);
+      setDemandList(data.routes_demand || []);
+    } catch {
+      setDemandList([]);
     }
   }, []);
 
-  // 5. Fetch Chalo status
   const fetchChaloStatus = useCallback(async () => {
     try {
-      const res = await fetch('http://localhost:8000/api/chalo/status');
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const res = await fetch(`${API_BASE_URL}/api/chalo/status`);
+      if (!res.ok) return;
       const data: ChaloStatus = await res.json();
       setChaloStatus(data);
-    } catch (err: unknown) {
-      console.error('Failed to load Chalo status', err);
+    } catch {
+      // Non-fatal
     }
   }, []);
 
-  // 6. Fetch Passenger Nearby data
   const fetchNearby = useCallback(async () => {
     try {
-      const res = await fetch('http://localhost:8000/api/passenger/nearby');
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const res = await fetch(`${API_BASE_URL}/api/passenger/nearby`);
+      if (!res.ok) {
+        setNearbyStops([]);
+        setNearbyBuses([]);
+        return;
+      }
       const data: NearbyResponse = await res.json();
-      setNearbyStops(data.nearby_stops);
-      setNearbyBuses(data.nearby_buses);
-    } catch (err) {
-      console.error('Failed to load nearby passenger data', err);
+      setNearbyStops(data.nearby_stops || []);
+      setNearbyBuses(data.nearby_buses || []);
+    } catch {
+      setNearbyStops([]);
+      setNearbyBuses([]);
     }
   }, []);
 
-  // 7. Fetch Passenger Alerts
   const fetchAlerts = useCallback(async () => {
     try {
-      const res = await fetch('http://localhost:8000/api/passenger/alerts');
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const res = await fetch(`${API_BASE_URL}/api/passenger/alerts`);
+      if (!res.ok) {
+        setAlerts([]);
+        return;
+      }
       const data: AlertsResponse = await res.json();
-      setAlerts(data.alerts);
-    } catch (err) {
-      console.error('Failed to load alerts', err);
+      setAlerts(data.alerts || []);
+    } catch {
+      setAlerts([]);
     }
   }, []);
 
-  // 8. Run Optimization
   const handleRunOptimization = useCallback(async (peak: boolean) => {
     setIsOptimizing(true);
     setApplySuccessMessage(null);
     try {
-      const res = await fetch(`http://localhost:8000/api/optimize?is_peak=${peak}`, {
-        method: 'POST',
-      });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const res = await fetch(`${API_BASE_URL}/api/optimize?is_peak=${peak}`, { method: 'POST' });
+      if (!res.ok) {
+        setOptimizationResult(null);
+        return;
+      }
       const data: OptimizationResult = await res.json();
       setOptimizationResult(data);
-    } catch (err: unknown) {
-      console.error('Failed to run optimization', err);
+    } catch {
+      setOptimizationResult(null);
     } finally {
       setIsOptimizing(false);
     }
   }, []);
 
-  // 9. Apply optimization plan
   const handleApplyPlan = useCallback(async () => {
     setIsApplying(true);
     try {
-      const res = await fetch(`http://localhost:8000/api/optimize/apply?is_peak=${isPeak}`, {
+      const res = await fetch(`${API_BASE_URL}/api/optimize/apply?is_peak=${isPeak}`, {
         method: 'POST',
       });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      setApplySuccessMessage('Plan successfully applied! Idle bus RTH-104 mobilized to Corridor 101.');
+      if (!res.ok) return;
+      setApplySuccessMessage('Advisory assignments applied to local SQLite simulation fleet.');
       await fetchVehicles();
       await fetchNearby();
-    } catch (err: unknown) {
-      console.error('Failed to apply plan', err);
     } finally {
       setIsApplying(false);
     }
   }, [isPeak, fetchVehicles, fetchNearby]);
 
-  // 10. Chalo provider switch
   const handleSetChaloProvider = useCallback(async (provider: 'MOCK' | 'OFFICIAL_API') => {
     try {
-      const res = await fetch(`http://localhost:8000/api/chalo/provider?provider=${provider}`, {
+      const res = await fetch(`${API_BASE_URL}/api/chalo/provider?provider=${provider}`, {
         method: 'POST',
       });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      if (!res.ok) return;
       const data: ChaloStatus = await res.json();
       setChaloStatus(data);
       setSyncNotification(null);
-    } catch (err: unknown) {
-      console.error('Failed to set provider', err);
+    } catch {
+      // Non-fatal
     }
   }, []);
 
-  // 11. Chalo sync with explicit error handling (Fixes Issue 2 & 3)
   const handleSyncChalo = useCallback(async () => {
     setIsSyncing(true);
     setSyncNotification(null);
     try {
-      const res = await fetch('http://localhost:8000/api/chalo/sync', {
-        method: 'POST',
-      });
-
+      const res = await fetch(`${API_BASE_URL}/api/chalo/sync`, { method: 'POST' });
       if (res.status === 403) {
         setSyncNotification({
           type: 'error',
-          text: 'Sync Blocked: Official enterprise credentials (CHALO_API_KEY) required to access live partner feeds. Switched to safe mock provider.',
+          text: 'Sync blocked: Official partner credentials required for live feeds.',
         });
         await fetchChaloStatus();
         return;
       }
-
-      if (!res.ok) {
-        throw new Error(`Server returned HTTP ${res.status}`);
-      }
-
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data: FleetResponse = await res.json();
-      setVehicles(data.vehicles);
+      setVehicles(data.vehicles || []);
       setSyncNotification({
         type: 'success',
-        text: 'Successfully ingested normalized telemetry feed for 5 Lucknow transit buses.',
+        text: 'Telemetry normalized into local SQLite registry.',
       });
       await fetchChaloStatus();
       await fetchNearby();
     } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : 'Unknown sync failure';
       setSyncNotification({
         type: 'error',
-        text: `Sync Failed: ${msg}. Verify backend server is running.`,
+        text: err instanceof Error ? err.message : 'Sync failed.',
       });
     } finally {
       setIsSyncing(false);
     }
   }, [fetchChaloStatus, fetchNearby]);
 
-  // 12. Simulation tick
   const handleStepSimulation = useCallback(async () => {
     try {
-      const res = await fetch('http://localhost:8000/api/simulation/tick', {
-        method: 'POST',
-      });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const res = await fetch(`${API_BASE_URL}/api/simulation/tick`, { method: 'POST' });
+      if (!res.ok) return;
       const data: FleetResponse = await res.json();
-      setVehicles(data.vehicles);
+      setVehicles(data.vehicles || []);
       fetchNearby();
-    } catch (err: unknown) {
-      console.error('Failed to step simulation', err);
+    } catch {
+      // Non-fatal
     }
   }, [fetchNearby]);
 
-  // 13. Reset fleet
   const handleResetFleet = useCallback(async () => {
     try {
-      const res = await fetch('http://localhost:8000/api/vehicles/reset', {
-        method: 'POST',
-      });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const res = await fetch(`${API_BASE_URL}/api/vehicles/reset`, { method: 'POST' });
+      if (!res.ok) return;
       const data: FleetResponse = await res.json();
-      setVehicles(data.vehicles);
+      setVehicles(data.vehicles || []);
       setApplySuccessMessage(null);
       fetchNearby();
-    } catch (err: unknown) {
-      console.error('Failed to reset fleet', err);
+    } catch {
+      // Non-fatal
     }
   }, [fetchNearby]);
 
-  // 14. Update vehicle
   const handleUpdateVehicle = useCallback(
     async (vehicleId: string, updates: Partial<Vehicle>) => {
       try {
-        const res = await fetch(`http://localhost:8000/api/vehicles/${vehicleId}`, {
+        const res = await fetch(`${API_BASE_URL}/api/vehicles/${vehicleId}`, {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(updates),
         });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        if (!res.ok) return;
         await fetchVehicles();
         await fetchNearby();
-      } catch (err: unknown) {
-        console.error('Failed to update vehicle', err);
+      } catch {
+        // Non-fatal
       }
     },
     [fetchVehicles, fetchNearby]
   );
 
-  // Initial load
   useEffect(() => {
     checkHealth();
     fetchVehicles();
@@ -385,7 +393,6 @@ export default function App() {
     handleRunOptimization,
   ]);
 
-  // Auto simulation ticker (every 2.5s when toggled)
   useEffect(() => {
     if (!isSimulating) return;
     const interval = setInterval(() => {
@@ -394,142 +401,168 @@ export default function App() {
     return () => clearInterval(interval);
   }, [isSimulating, handleStepSimulation]);
 
-  const fleetStats = useMemo(() => {
-    return {
-      total: vehicles.length,
-      inTransit: vehicles.filter((v) => v.status === 'IN_TRANSIT').length,
-      stopped: vehicles.filter((v) => v.status === 'STOPPED').length,
-      idle: vehicles.filter((v) => v.status === 'IDLE').length,
-    };
-  }, [vehicles]);
+  const productionView = !healthData || healthData.mode === 'production';
+  const simulationAvailable = Boolean(healthData && healthData.mode !== 'production' && !vehiclesUnavailable);
 
   return (
     <div className="app-container">
-      {/* Top Application Header with Unified Role Switcher */}
+      {/* Compact Brand & Mode Header */}
       <header className="app-header">
-        <div className="brand-section">
-          <div className="brand-icon">R</div>
+        <div className="brand-mark">
+          <div className="brand-logo" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M5 17L12 6L19 17" stroke="#315B46" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+              <circle cx="12" cy="6" r="2.2" fill="#E58A27" />
+              <line x1="5" y1="20" x2="19" y2="20" stroke="#B69A6A" strokeWidth="1.6" strokeLinecap="round" />
+            </svg>
+          </div>
           <div>
-            <h1 className="brand-title">Rathniti AI &mdash; Unified Mobility Platform</h1>
-            <p className="brand-subtitle">
-              Lucknow Public Transport Intelligence &bull; Passenger App &amp; Fleet Operations
-            </p>
+            <h1 className="brand-name">Rathniti AI</h1>
+            <p className="brand-tagline">Tehzeeb in Every Journey</p>
           </div>
         </div>
 
-        {/* Center: Role Switcher Pill */}
-        <div className="role-switcher-container">
+        <div className="role-switcher" role="tablist" aria-label="Application mode">
           <button
             type="button"
-            className={`role-tab-btn ${appRole === 'passenger' ? 'active' : ''}`}
+            role="tab"
+            aria-selected={appRole === 'passenger'}
+            className={`role-btn ${appRole === 'passenger' ? 'active' : ''}`}
             onClick={() => setAppRole('passenger')}
           >
-            📱 Passenger App
+            <User size={14} /> Safar
           </button>
           <button
             type="button"
-            className={`role-tab-btn ${appRole === 'operator' ? 'active' : ''}`}
+            role="tab"
+            aria-selected={appRole === 'operator'}
+            className={`role-btn ${appRole === 'operator' ? 'active' : ''}`}
             onClick={() => setAppRole('operator')}
           >
-            🖥️ Operator Dashboard
+            <Monitor size={14} /> Sanchaalan
           </button>
         </div>
 
-        {/* Right Header Status */}
-        <div className="header-meta">
-          <span className="tag-badge royal-badge">PROTOTYPE 2026</span>
-          <div
-            className={`status-pill ${
+        <div className="header-right">
+          <StatusBadge
+            tone={
               connectionState === 'connected'
-                ? 'status-online'
+                ? 'green'
                 : connectionState === 'disconnected'
-                ? 'status-offline'
-                : 'status-checking'
-            }`}
+                ? 'error'
+                : 'gold'
+            }
+            dot
           >
-            <span className="status-indicator-dot" />
-            {connectionState === 'connected' ? 'SQLite Online' : 'Offline'}
-          </div>
+            App: {connectionState === 'connected' ? 'Online' : connectionState === 'disconnected' ? 'Offline' : 'Checking'}
+          </StatusBadge>
         </div>
       </header>
 
-      {/* Persistent Safety Notice */}
-      <div className="simulation-banner" role="alert">
-        <span className="banner-pill">SIMULATED DATA ONLY</span>
-        <span className="banner-text">
-          All bus locations, telemetry, passenger crowds, and headway metrics are synthetic simulation records for Lucknow.
-          Zero live vehicle dispatch &bull; Zero emergency services &bull; Zero paid APIs.
+      {/* Compact Data & Simulation Status Strip (no raw 503 banners) */}
+      <div className="status-strip" role="status">
+        <div className="status-strip__left">
+          <StatusBadge tone={healthData?.provider_connected ? 'green' : 'neutral'}>
+            Live Feed: {healthData?.provider_connected ? 'Connected' : 'Unavailable'}
+          </StatusBadge>
+          <StatusBadge tone={simulationAvailable ? 'gold' : 'neutral'}>
+            Simulation: {simulationAvailable ? 'Available (SIMULATED)' : 'Disabled in Production'}
+          </StatusBadge>
+          <span>
+            {productionView
+              ? 'No authorized live transport provider is connected; synthetic data is isolated.'
+              : 'Development mode active: vehicle positions and ETAs are SIMULATED.'}
+          </span>
+        </div>
+        <span className="mono" style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+          Checked {lastChecked}
         </span>
       </div>
 
-      {errorMessage && (
-        <div className="error-banner" style={{ margin: '0.5rem 1.75rem 0' }} role="alert">
-          <span>⚠️</span>
-          <span>{errorMessage}</span>
-        </div>
-      )}
-
-      {/* =========================================================================
-          VIEW A: PASSENGER EXPERIENCE (Mobile-First Layout)
-          ========================================================================= */}
+      {/* =====================================================================
+          PASSENGER EXPERIENCE — SAFAR
+          ===================================================================== */}
       {appRole === 'passenger' && (
-        <div className="passenger-app-wrapper">
-          {/* Passenger Sub-Header & Navigation */}
-          <div className="passenger-top-nav">
-            <button
-              type="button"
-              className={`p-nav-btn ${passengerTab === 'home' ? 'active' : ''}`}
-              onClick={() => setPassengerTab('home')}
-            >
-              <span className="p-nav-icon">🏠</span>
-              <span>Home</span>
-            </button>
-            <button
-              type="button"
-              className={`p-nav-btn ${passengerTab === 'track' ? 'active' : ''}`}
-              onClick={() => setPassengerTab('track')}
-            >
-              <span className="p-nav-icon">📍</span>
-              <span>Live Track</span>
-            </button>
-            <button
-              type="button"
-              className={`p-nav-btn ${passengerTab === 'plan' ? 'active' : ''}`}
-              onClick={() => setPassengerTab('plan')}
-            >
-              <span className="p-nav-icon">🗺️</span>
-              <span>Journey Plan</span>
-            </button>
-            <button
-              type="button"
-              className={`p-nav-btn ${passengerTab === 'mobility' ? 'active' : ''}`}
-              onClick={() => setPassengerTab('mobility')}
-            >
-              <span className="p-nav-icon">👤</span>
-              <span>My Mobility</span>
-              {savedData.savedRoutes.length > 0 && (
-                <span className="badge-count">{savedData.savedRoutes.length}</span>
-              )}
-            </button>
-          </div>
+        <div className="passenger-shell">
+          <nav className="passenger-top-nav" aria-label="Passenger navigation">
+            {(
+              [
+                { key: 'home', label: 'Home', icon: <Home size={15} /> },
+                { key: 'explore', label: 'Explore', icon: <Compass size={15} /> },
+                { key: 'plan', label: 'Journey Plan', icon: <RouteIcon size={15} /> },
+                { key: 'track', label: 'Live Track', icon: <Radio size={15} /> },
+                {
+                  key: 'mobility',
+                  label: 'Meri Sawari',
+                  icon: <User size={15} />,
+                  badge: savedData.savedRoutes.length,
+                },
+                { key: 'harit', label: 'Harit Safar', icon: <Leaf size={15} /> },
+              ] as const
+            ).map((item) => (
+              <button
+                key={item.key}
+                type="button"
+                className={`p-nav-btn ${passengerTab === item.key ? 'active' : ''}`}
+                onClick={() => setPassengerTab(item.key)}
+              >
+                {item.icon}
+                <span>{item.label}</span>
+                {'badge' in item && item.badge > 0 && (
+                  <span className="badge-count">{item.badge}</span>
+                )}
+              </button>
+            ))}
+          </nav>
 
-          {/* Passenger Main Body */}
-          <div className="passenger-content-area">
+          <main className="passenger-main">
             {passengerTab === 'home' && (
               <PassengerHome
                 nearbyStops={nearbyStops}
                 nearbyBuses={nearbyBuses}
                 alerts={alerts}
+                routes={routes}
+                vehicles={vehicles}
                 onSelectBus={(vid) => {
                   setSelectedVehicleId(vid);
                   setPassengerTab('track');
                 }}
-                onNavigateTab={(tab) => setPassengerTab(tab)}
+                onNavigateTab={setPassengerTab}
                 onQuickPlan={(orig, dest) => {
                   setPlannerOrigin(orig);
                   setPlannerDestination(dest);
                   setPassengerTab('plan');
                 }}
+                isProduction={productionView}
+              />
+            )}
+
+            {passengerTab === 'explore' && (
+              <Explore
+                nearbyStops={nearbyStops}
+                routes={routes}
+                vehicles={vehicles}
+                isProduction={productionView}
+                onPlanToStop={(stopName) => {
+                  setPlannerDestination(stopName);
+                  setPassengerTab('plan');
+                }}
+              />
+            )}
+
+            {passengerTab === 'plan' && (
+              <JourneyPlanner
+                initialOrigin={plannerOrigin}
+                initialDestination={plannerDestination}
+                routes={routes}
+                onTrackBus={(rId) => {
+                  const bus = vehicles.find((v) => v.route_id === rId);
+                  if (bus) setSelectedVehicleId(bus.vehicle_id);
+                  setPassengerTab('track');
+                }}
+                onSaveRoute={toggleSaveRoute}
+                isRouteSaved={isRouteSaved}
+                isProduction={productionView}
               />
             )}
 
@@ -538,23 +571,12 @@ export default function App() {
                 vehicles={vehicles}
                 routes={routes}
                 selectedVehicleId={selectedVehicleId}
-                onSelectVehicle={(vid) => setSelectedVehicleId(vid)}
+                onSelectVehicle={setSelectedVehicleId}
                 onSaveRoute={toggleSaveRoute}
                 isRouteSaved={isRouteSaved}
-              />
-            )}
-
-            {passengerTab === 'plan' && (
-              <JourneyPlanner
-                initialOrigin={plannerOrigin}
-                initialDestination={plannerDestination}
-                onTrackBus={(rId) => {
-                  const bus = vehicles.find((v) => v.route_id === rId);
-                  if (bus) setSelectedVehicleId(bus.vehicle_id);
-                  setPassengerTab('track');
-                }}
-                onSaveRoute={toggleSaveRoute}
-                isRouteSaved={isRouteSaved}
+                isProduction={productionView}
+                lastUpdated={lastChecked}
+                vehiclesUnavailable={vehiclesUnavailable}
               />
             )}
 
@@ -571,285 +593,177 @@ export default function App() {
                 }}
               />
             )}
-          </div>
 
-          {/* Mobile Bottom Navigation Bar (Sticky for Phone Screens) */}
-          <div className="mobile-bottom-bar">
-            <button
-              type="button"
-              className={`mob-btn ${passengerTab === 'home' ? 'active' : ''}`}
-              onClick={() => setPassengerTab('home')}
-            >
-              <span className="mob-icon">🏠</span>
-              <span className="mob-label">Home</span>
-            </button>
-            <button
-              type="button"
-              className={`mob-btn ${passengerTab === 'track' ? 'active' : ''}`}
-              onClick={() => setPassengerTab('track')}
-            >
-              <span className="mob-icon">📍</span>
-              <span className="mob-label">Track</span>
-            </button>
-            <button
-              type="button"
-              className={`mob-btn ${passengerTab === 'plan' ? 'active' : ''}`}
-              onClick={() => setPassengerTab('plan')}
-            >
-              <span className="mob-icon">🗺️</span>
-              <span className="mob-label">Plan</span>
-            </button>
-            <button
-              type="button"
-              className={`mob-btn ${passengerTab === 'mobility' ? 'active' : ''}`}
-              onClick={() => setPassengerTab('mobility')}
-            >
-              <span className="mob-icon">👤</span>
-              <span className="mob-label">Saved</span>
-            </button>
-          </div>
+            {passengerTab === 'harit' && <HaritSafar />}
+          </main>
+
+          <nav className="mobile-bottom-bar" aria-label="Mobile passenger navigation">
+            {(
+              [
+                { key: 'home', label: 'Home', icon: <Home size={18} /> },
+                { key: 'explore', label: 'Explore', icon: <Compass size={18} /> },
+                { key: 'plan', label: 'Plan', icon: <RouteIcon size={18} /> },
+                { key: 'track', label: 'Track', icon: <Radio size={18} /> },
+                { key: 'mobility', label: 'Sawari', icon: <User size={18} /> },
+                { key: 'harit', label: 'Harit', icon: <Leaf size={18} /> },
+              ] as const
+            ).map((item) => (
+              <button
+                key={item.key}
+                type="button"
+                className={`mob-btn ${passengerTab === item.key ? 'active' : ''}`}
+                onClick={() => setPassengerTab(item.key)}
+              >
+                {item.icon}
+                <span>{item.label}</span>
+              </button>
+            ))}
+          </nav>
         </div>
       )}
 
-      {/* =========================================================================
-          VIEW B: OPERATOR EXPERIENCE (Fleet Management Dashboard)
-          ========================================================================= */}
+      {/* =====================================================================
+          OPERATOR EXPERIENCE — SANCHAALAN
+          ===================================================================== */}
       {appRole === 'operator' && (
-        <div className="layout-body">
-          {/* Sidebar */}
-          <aside className="sidebar">
-            <div className="sidebar-section-title">OPERATIONS SUITE</div>
-            <nav className="sidebar-nav">
-              <button
-                type="button"
-                className={`nav-item ${operatorTab === 'overview' ? 'active' : ''}`}
-                onClick={() => setOperatorTab('overview')}
-              >
-                <span className="nav-icon">📊</span>
-                <span>Overview &amp; Fleet</span>
-              </button>
-
-              <button
-                type="button"
-                className={`nav-item ${operatorTab === 'map' ? 'active' : ''}`}
-                onClick={() => setOperatorTab('map')}
-              >
-                <span className="nav-icon">🗺️</span>
-                <span>Urban Mobility Map</span>
-              </button>
-
-              <button
-                type="button"
-                className={`nav-item ${operatorTab === 'optimization' ? 'active' : ''}`}
-                onClick={() => setOperatorTab('optimization')}
-              >
-                <span className="nav-icon">⚡</span>
-                <span>Fleet Optimization</span>
-              </button>
-
-              <button
-                type="button"
-                className={`nav-item ${operatorTab === 'analytics' ? 'active' : ''}`}
-                onClick={() => setOperatorTab('analytics')}
-              >
-                <span className="nav-icon">📈</span>
-                <span>Demand &amp; Emissions</span>
-              </button>
-
-              <button
-                type="button"
-                className={`nav-item ${operatorTab === 'chalo' ? 'active' : ''}`}
-                onClick={() => setOperatorTab('chalo')}
-              >
-                <span className="nav-icon">🔌</span>
-                <span>Chalo Integration</span>
-              </button>
-
-              <button
-                type="button"
-                className={`nav-item ${operatorTab === 'fleet' ? 'active' : ''}`}
-                onClick={() => setOperatorTab('fleet')}
-              >
-                <span className="nav-icon">🚌</span>
-                <span>Vehicle Dispatch</span>
-              </button>
+        <div className="operator-shell">
+          <aside className="operator-sidebar">
+            <div className="op-sidebar-label">Sanchaalan Suite</div>
+            <nav className="op-sidebar-nav" aria-label="Operator navigation">
+              {(
+                [
+                  { key: 'overview', label: 'Overview', icon: <LayoutDashboard size={16} /> },
+                  { key: 'map', label: 'Network Map', icon: <MapIcon size={16} /> },
+                  { key: 'fleet', label: 'Live Fleet', icon: <Bus size={16} /> },
+                  { key: 'optimization', label: 'Optimisation', icon: <Zap size={16} /> },
+                  { key: 'analytics', label: 'Route Analytics', icon: <BarChart3 size={16} /> },
+                  { key: 'sustainability', label: 'Sustainability', icon: <Leaf size={16} /> },
+                  { key: 'sources', label: 'Data & Sources', icon: <Database size={16} /> },
+                ] as const
+              ).map((item) => (
+                <button
+                  key={item.key}
+                  type="button"
+                  className={`op-nav-item ${operatorTab === item.key ? 'active' : ''}`}
+                  onClick={() => setOperatorTab(item.key)}
+                >
+                  {item.icon}
+                  <span>{item.label}</span>
+                </button>
+              ))}
             </nav>
 
-            <div className="sidebar-footer-card">
-              <div style={{ fontSize: '0.75rem', color: '#94a3b8', fontWeight: 'bold', textTransform: 'uppercase' }}>
-                System Architecture
-              </div>
-              <div style={{ fontSize: '0.8rem', color: '#f8fafc', marginTop: '0.2rem' }}>
-                DB: SQLite ({healthData?.persistence || 'Persistent'})
-              </div>
-              <div style={{ fontSize: '0.8rem', color: '#f8fafc' }}>
-                Corridors: {routes.length} Monitored
-              </div>
-              <div style={{ fontSize: '0.75rem', color: '#64748b', marginTop: '0.3rem' }}>
-                Ping: {lastChecked}
-              </div>
+            <div className="op-sidebar-footer">
+              <strong style={{ color: 'var(--deep-slate)' }}>System Runtime</strong>
+              <span>Mode: {healthData?.mode || 'production'}</span>
+              <span>DB: SQLite ({healthData?.persistence || 'Local'})</span>
+              <span>Corridors: {routes.length}</span>
             </div>
           </aside>
 
-          {/* Primary Main Content Area */}
-          <main className="content-area">
-            {/* OVERVIEW TAB */}
+          <main className="operator-main">
             {operatorTab === 'overview' && (
-              <div className="tab-pane">
-                <div className="fleet-stats-grid">
-                  <div className="stat-card">
-                    <span className="stat-label">Total Fleet</span>
-                    <span className="stat-value">{fleetStats.total}</span>
-                    <span style={{ fontSize: '0.75rem', color: '#94a3b8', marginTop: '0.2rem' }}>
-                      RTH-101 to RTH-105
-                    </span>
-                  </div>
-                  <div className="stat-card">
-                    <span className="stat-label">In Transit</span>
-                    <span className="stat-value" style={{ color: '#10b981' }}>
-                      {fleetStats.inTransit}
-                    </span>
-                    <span style={{ fontSize: '0.75rem', color: '#94a3b8', marginTop: '0.2rem' }}>
-                      Serving Lucknow corridors
-                    </span>
-                  </div>
-                  <div className="stat-card">
-                    <span className="stat-label">Stopped at Stop</span>
-                    <span className="stat-value" style={{ color: '#f59e0b' }}>
-                      {fleetStats.stopped}
-                    </span>
-                    <span style={{ fontSize: '0.75rem', color: '#94a3b8', marginTop: '0.2rem' }}>
-                      Boarding commuters
-                    </span>
-                  </div>
-                  <div className="stat-card">
-                    <span className="stat-label">Idle / Depot</span>
-                    <span className="stat-value" style={{ color: '#94a3b8' }}>
-                      {fleetStats.idle}
-                    </span>
-                    <span style={{ fontSize: '0.75rem', color: '#94a3b8', marginTop: '0.2rem' }}>
-                      Available for reallocation
-                    </span>
-                  </div>
-                </div>
-
-                <div style={{ marginTop: '1.5rem' }}>
-                  <UrbanMap
-                    vehicles={vehicles}
-                    routes={routes}
-                    onStepSimulation={handleStepSimulation}
-                    onResetFleet={handleResetFleet}
-                    isSimulating={isSimulating}
-                    onToggleAutoSim={() => setIsSimulating(!isSimulating)}
-                  />
-                </div>
-
-                <div style={{ marginTop: '1.5rem' }}>
-                  <OptimizationPanel
-                    optimizationResult={optimizationResult}
-                    onRunOptimization={handleRunOptimization}
-                    onApplyPlan={handleApplyPlan}
-                    isOptimizing={isOptimizing}
-                    isApplying={isApplying}
-                    isPeak={isPeak}
-                    onTogglePeak={(peak) => {
-                      setIsPeak(peak);
-                      fetchDemand(peak);
-                      handleRunOptimization(peak);
-                    }}
-                    applySuccessMessage={applySuccessMessage}
-                  />
-                </div>
-
-                <div style={{ marginTop: '1.5rem' }}>
-                  <ChaloIntegrationCard
-                    status={chaloStatus}
-                    onSetProvider={handleSetChaloProvider}
-                    onSyncTelemetry={handleSyncChalo}
-                    isSyncing={isSyncing}
-                    syncNotification={syncNotification}
-                  />
-                </div>
-              </div>
+              <OperatorOverview
+                vehicles={vehicles}
+                routes={routes}
+                demandList={demandList}
+                alerts={alerts}
+                isSimulating={isSimulating}
+                onToggleAutoSim={() => setIsSimulating(!isSimulating)}
+                onStepSimulation={handleStepSimulation}
+                onResetFleet={handleResetFleet}
+                isProduction={productionView}
+              />
             )}
 
-            {/* MAP TAB */}
             {operatorTab === 'map' && (
-              <div className="tab-pane">
-                <UrbanMap
-                  vehicles={vehicles}
+              <PageContainer>
+                <PageHeader
+                  title="Lucknow Network Map"
+                  subtitle="Corridor geometry, boarding stops, and vehicle positions"
+                />
+                <MapPanel
                   routes={routes}
-                  onStepSimulation={handleStepSimulation}
-                  onResetFleet={handleResetFleet}
-                  isSimulating={isSimulating}
-                  onToggleAutoSim={() => setIsSimulating(!isSimulating)}
-                />
-              </div>
-            )}
-
-            {/* OPTIMIZATION TAB */}
-            {operatorTab === 'optimization' && (
-              <div className="tab-pane">
-                <OptimizationPanel
-                  optimizationResult={optimizationResult}
-                  onRunOptimization={handleRunOptimization}
-                  onApplyPlan={handleApplyPlan}
-                  isOptimizing={isOptimizing}
-                  isApplying={isApplying}
-                  isPeak={isPeak}
-                  onTogglePeak={(peak) => {
-                    setIsPeak(peak);
-                    fetchDemand(peak);
-                    handleRunOptimization(peak);
-                  }}
-                  applySuccessMessage={applySuccessMessage}
-                />
-              </div>
-            )}
-
-            {/* ANALYTICS TAB */}
-            {operatorTab === 'analytics' && (
-              <div className="tab-pane">
-                <DemandAnalytics
                   vehicles={vehicles}
-                  demandList={demandList}
-                  optimizationResult={optimizationResult}
+                  allowSimulation={!productionView}
+                  height={580}
+                  footerLeft={
+                    <span>
+                      {routes.length} corridors · {vehicles.length} vehicles
+                    </span>
+                  }
+                  footerRight={
+                    <StatusBadge tone={productionView ? 'gold' : 'saffron'}>
+                      {productionView ? 'LIVE FEED UNAVAILABLE' : 'SIMULATED'}
+                    </StatusBadge>
+                  }
                 />
-              </div>
+              </PageContainer>
             )}
 
-            {/* CHALO TAB */}
-            {operatorTab === 'chalo' && (
-              <div className="tab-pane">
-                <ChaloIntegrationCard
-                  status={chaloStatus}
-                  onSetProvider={handleSetChaloProvider}
-                  onSyncTelemetry={handleSyncChalo}
-                  isSyncing={isSyncing}
-                  syncNotification={syncNotification}
-                />
-              </div>
-            )}
-
-            {/* FLEET MANAGEMENT TAB */}
             {operatorTab === 'fleet' && (
-              <div className="tab-pane">
-                <FleetManagement
-                  vehicles={vehicles}
-                  routes={routes}
-                  onUpdateVehicle={handleUpdateVehicle}
-                  onRefresh={fetchVehicles}
-                  isLoading={isFleetLoading}
-                />
-              </div>
+              <LiveFleet
+                vehicles={vehicles}
+                routes={routes}
+                onUpdateVehicle={handleUpdateVehicle}
+                onRefresh={fetchVehicles}
+                isLoading={isFleetLoading}
+                isProduction={productionView}
+              />
+            )}
+
+            {operatorTab === 'optimization' && (
+              <OptimizationPanel
+                optimizationResult={optimizationResult}
+                onRunOptimization={handleRunOptimization}
+                onApplyPlan={handleApplyPlan}
+                isOptimizing={isOptimizing}
+                isApplying={isApplying}
+                isPeak={isPeak}
+                onTogglePeak={(peak) => {
+                  setIsPeak(peak);
+                  fetchDemand(peak);
+                  handleRunOptimization(peak);
+                }}
+                applySuccessMessage={applySuccessMessage}
+                isProduction={productionView}
+              />
+            )}
+
+            {operatorTab === 'analytics' && (
+              <DemandAnalytics
+                vehicles={vehicles}
+                demandList={demandList}
+                optimizationResult={optimizationResult}
+                isProduction={productionView}
+              />
+            )}
+
+            {operatorTab === 'sustainability' && (
+              <Sustainability
+                optimizationResult={optimizationResult}
+                vehicles={vehicles}
+                isProduction={productionView}
+              />
+            )}
+
+            {operatorTab === 'sources' && (
+              <DataSources
+                chaloStatus={chaloStatus}
+                onSetProvider={handleSetChaloProvider}
+                onSyncTelemetry={handleSyncChalo}
+                isSyncing={isSyncing}
+                syncNotification={syncNotification}
+                isProduction={productionView}
+              />
             )}
           </main>
         </div>
       )}
 
-      {/* Footer */}
       <footer className="app-footer">
-        Rathniti AI &mdash; Unified Urban Public Transport Intelligence Platform &bull; Lucknow Metropolitan Transit &bull; Shared SQLite Telemetry
+        <span>Rathniti AI — Lucknow Urban Mobility Intelligence</span>
+        <span>Map data &copy; OpenStreetMap contributors · Simulated data explicitly labelled</span>
       </footer>
     </div>
   );

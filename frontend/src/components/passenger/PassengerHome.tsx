@@ -1,22 +1,40 @@
 import { useState } from 'react';
-import type { NearbyStop, NearbyBus, ServiceAlert } from '../../types';
+import { Bus, Clock, MapPin, Navigation, Search, AlertTriangle } from 'lucide-react';
+import type { NearbyStop, NearbyBus, ServiceAlert, Route, Vehicle } from '../../types';
+import {
+  PageContainer,
+  PageHeader,
+  ContentGrid,
+  SectionHeader,
+  MetricCard,
+  StatusBadge,
+  EmptyState,
+} from '../ui/LayoutPrimitives';
+import MapPanel from '../ui/MapPanel';
+import WeatherPanel from './WeatherPanel';
 
 interface PassengerHomeProps {
   nearbyStops: NearbyStop[];
   nearbyBuses: NearbyBus[];
   alerts: ServiceAlert[];
+  routes: Route[];
+  vehicles: Vehicle[];
   onSelectBus: (vehicleId: string) => void;
-  onNavigateTab: (tab: 'track' | 'plan' | 'mobility') => void;
+  onNavigateTab: (tab: 'home' | 'explore' | 'plan' | 'track' | 'mobility' | 'harit') => void;
   onQuickPlan: (origin: string, destination: string) => void;
+  isProduction?: boolean;
 }
 
 export default function PassengerHome({
   nearbyStops,
   nearbyBuses,
   alerts,
+  routes,
+  vehicles,
   onSelectBus,
   onNavigateTab,
   onQuickPlan,
+  isProduction = false,
 }: PassengerHomeProps) {
   const [sourceQuery, setSourceQuery] = useState('');
   const [destQuery, setDestQuery] = useState('');
@@ -28,243 +46,267 @@ export default function PassengerHome({
   };
 
   const handlePresetSelect = (origin: string, dest: string) => {
-    setSourceQuery(origin);
-    setDestQuery(dest);
     onQuickPlan(origin, dest);
     onNavigateTab('plan');
   };
 
+  const nearestWalkMin = nearbyStops.length > 0 ? Math.min(...nearbyStops.map((s) => s.walking_time_min)) : null;
+
   return (
-    <div className="passenger-home-container">
-      {/* Hero Welcome Card */}
-      <div className="passenger-hero-card">
-        <div className="passenger-hero-badge">
-          <span>📍 LUCKNOW METROPOLITAN TRANSIT</span>
+    <PageContainer>
+      <PageHeader
+        title="Lucknow Transit Home"
+        subtitle="Plan multimodal journeys across bus, metro, and walking corridors"
+        actions={
+          <StatusBadge tone={isProduction ? 'gold' : 'saffron'} dot>
+            {isProduction ? 'Live Feed: Unavailable' : 'Simulation Active'}
+          </StatusBadge>
+        }
+      />
+
+      {/* Row 1: Four Compact Mobility Insights */}
+      <ContentGrid>
+        <div className="col-span-3">
+          <MetricCard
+            label="Nearby Stops"
+            value={isProduction ? '—' : nearbyStops.length}
+            sub={isProduction ? 'Verified stops unavailable' : 'Walkable within 800 m'}
+            icon={<MapPin size={16} />}
+            mono
+          />
         </div>
-        <h2 className="passenger-hero-title">Where are you heading today?</h2>
-        <p className="passenger-hero-subtitle">
-          Real-time bus tracking, smart journey planning, and crowd intelligence across Lucknow
-        </p>
-
-        {/* Search Bar Box */}
-        <form className="passenger-search-form" onSubmit={handleSearchSubmit}>
-          <div className="search-input-group">
-            <span className="search-icon">🟢</span>
-            <input
-              type="text"
-              placeholder="From: e.g. Charbagh Station"
-              value={sourceQuery}
-              onChange={(e) => setSourceQuery(e.target.value)}
-              className="passenger-input"
-            />
-          </div>
-
-          <div className="search-input-group">
-            <span className="search-icon">🔴</span>
-            <input
-              type="text"
-              placeholder="To: e.g. Munshi Pulia / Ekana Stadium"
-              value={destQuery}
-              onChange={(e) => setDestQuery(e.target.value)}
-              className="passenger-input"
-            />
-          </div>
-
-          <button type="submit" className="btn-passenger-primary">
-            🔍 Find Best Bus Routes
-          </button>
-        </form>
-
-        {/* Quick Route Shortcuts */}
-        <div className="quick-presets-row">
-          <span style={{ fontSize: '0.75rem', color: '#94a3b8', fontWeight: 600 }}>Frequent:</span>
-          <button
-            type="button"
-            className="preset-pill"
-            onClick={() => handlePresetSelect('Charbagh Station', 'Munshi Pulia')}
-          >
-            Charbagh &rarr; Munshi Pulia
-          </button>
-          <button
-            type="button"
-            className="preset-pill"
-            onClick={() => handlePresetSelect('Hazratganj Square', 'Ekana Stadium')}
-          >
-            Hazratganj &rarr; Ekana
-          </button>
-          <button
-            type="button"
-            className="preset-pill"
-            onClick={() => handlePresetSelect('Alambagh Terminal', 'Engineering College')}
-          >
-            Alambagh &rarr; Engg College
-          </button>
+        <div className="col-span-3">
+          <MetricCard
+            label="Approaching Buses"
+            value={isProduction ? '—' : nearbyBuses.length}
+            sub={isProduction ? 'Live telemetry unavailable' : 'SIMULATED fleet units'}
+            icon={<Bus size={16} />}
+            mono
+          />
         </div>
-      </div>
-
-      {/* Live Alerts Notification Bar */}
-      {alerts.length > 0 && (
-        <div className="passenger-alerts-marquee">
-          <span className="alert-badge">ANNOUNCEMENT</span>
-          <span className="alert-text">{alerts[0].title}: {alerts[0].description}</span>
+        <div className="col-span-3">
+          <MetricCard
+            label="Nearest Walk"
+            value={isProduction || nearestWalkMin === null ? '—' : `${nearestWalkMin} min`}
+            sub={isProduction ? 'Unavailable' : 'To closest transit stop'}
+            icon={<Clock size={16} />}
+            mono
+          />
         </div>
-      )}
-
-      {/* Nearby Buses (Approaching Now) */}
-      <section className="passenger-section">
-        <div className="passenger-section-header">
-          <div>
-            <h3 className="section-title-clean">Approaching Buses Nearby</h3>
-            <p className="section-sub-clean">Live synthetic telemetry from nearest transit corridors</p>
-          </div>
-          <button
-            type="button"
-            className="btn-link"
-            onClick={() => onNavigateTab('track')}
-          >
-            View Live Map &rarr;
-          </button>
+        <div className="col-span-3">
+          <MetricCard
+            label="Service Alerts"
+            value={alerts.length}
+            sub={alerts.length > 0 ? alerts[0].corridor : 'No active disruptions'}
+            icon={<AlertTriangle size={16} />}
+            mono
+          />
         </div>
+      </ContentGrid>
 
-        <div className="nearby-buses-grid">
-          {nearbyBuses.slice(0, 4).map((bus) => (
-            <div
-              key={bus.vehicle_id}
-              className="passenger-bus-card"
-              onClick={() => {
-                onSelectBus(bus.vehicle_id);
-                onNavigateTab('track');
+      {/* Row 2: Map-First 8:4 Split Layout (~65% Map / ~35% Nearby & Search) */}
+      <ContentGrid>
+        {/* Left 8 cols: Search Panel + Interactive Map */}
+        <div className="col-span-8" style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-4)' }}>
+          <div className="ui-card" style={{ height: 'auto' }}>
+            <form
+              onSubmit={handleSearchSubmit}
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr) auto',
+                gap: 'var(--space-3)',
+                alignItems: 'end',
               }}
+              className="home-search-grid"
             >
-              <div className="bus-card-top">
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                  <span className="bus-emoji">🚌</span>
-                  <div>
-                    <span className="bus-id-tag">{bus.vehicle_id}</span>
-                    <div style={{ fontSize: '0.72rem', color: '#94a3b8', marginTop: '2px' }}>
-                      {bus.route_name.split(':')[0]}
+              <div className="field-group">
+                <label className="field-label" htmlFor="home-origin">Origin</label>
+                <input
+                  id="home-origin"
+                  type="text"
+                  className="ui-input"
+                  placeholder="e.g. Charbagh Station"
+                  value={sourceQuery}
+                  onChange={(e) => setSourceQuery(e.target.value)}
+                />
+              </div>
+              <div className="field-group">
+                <label className="field-label" htmlFor="home-dest">Destination</label>
+                <input
+                  id="home-dest"
+                  type="text"
+                  className="ui-input"
+                  placeholder="e.g. Munshi Pulia"
+                  value={destQuery}
+                  onChange={(e) => setDestQuery(e.target.value)}
+                />
+              </div>
+              <button type="submit" className="btn btn-primary" style={{ height: 40 }}>
+                <Search size={15} />
+                Plan Route
+              </button>
+            </form>
+
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', marginTop: 12 }}>
+              <span style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-muted)' }}>Quick corridors:</span>
+              {[
+                ['Charbagh Station', 'Munshi Pulia'],
+                ['Hazratganj Square', 'Ekana Stadium'],
+                ['Alambagh Terminal', 'Engineering College'],
+              ].map(([orig, dest]) => (
+                <button
+                  key={`${orig}-${dest}`}
+                  type="button"
+                  className="chip"
+                  onClick={() => handlePresetSelect(orig, dest)}
+                >
+                  {orig.split(' ')[0]} → {dest.split(' ')[0]}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <MapPanel
+            routes={routes}
+            vehicles={vehicles}
+            allowSimulation={!isProduction}
+            onSelectVehicle={(vid) => {
+              onSelectBus(vid);
+              onNavigateTab('track');
+            }}
+            height={440}
+            footerLeft={
+              <span>
+                {routes.length > 0
+                  ? `${routes.length} transit corridors · ${vehicles.length} vehicles`
+                  : 'Lucknow Metropolitan Geographic Base (verified live routes unavailable)'}
+              </span>
+            }
+            footerRight={
+              <button
+                type="button"
+                className="btn btn-ghost btn-sm"
+                onClick={() => onNavigateTab('explore')}
+              >
+                <Navigation size={13} /> Open Full Explore
+              </button>
+            }
+          />
+        </div>
+
+        {/* Right 4 cols: Nearby Transport & Microclimate */}
+        <div className="col-span-4" style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-4)' }}>
+          <div className="ui-card" style={{ height: 'auto' }}>
+            <SectionHeader
+              title="Nearby Departures"
+              subtitle={isProduction ? 'Live telemetry unavailable' : 'SIMULATED vehicle positions'}
+              action={
+                <button
+                  type="button"
+                  className="btn btn-ghost btn-sm"
+                  onClick={() => onNavigateTab('track')}
+                >
+                  Live Track →
+                </button>
+              }
+            />
+
+            {nearbyBuses.length > 0 ? (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                {nearbyBuses.slice(0, 4).map((bus) => (
+                  <button
+                    key={bus.vehicle_id}
+                    type="button"
+                    onClick={() => {
+                      onSelectBus(bus.vehicle_id);
+                      onNavigateTab('track');
+                    }}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      padding: '10px 12px',
+                      borderRadius: 'var(--radius-md)',
+                      background: 'var(--pearl)',
+                      border: '1px solid var(--border-subtle)',
+                      textAlign: 'left',
+                      width: '100%',
+                    }}
+                  >
+                    <div>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                        <span className="mono" style={{ fontWeight: 700, fontSize: '0.84rem', color: 'var(--nawabi-green)' }}>
+                          {bus.vehicle_id}
+                        </span>
+                        <StatusBadge tone="gold">SIM</StatusBadge>
+                      </div>
+                      <div style={{ fontSize: '0.76rem', color: 'var(--text-secondary)', marginTop: 2 }}>
+                        {bus.route_name.split(':')[0]} · {(bus.distance_m / 1000).toFixed(1)} km
+                      </div>
+                    </div>
+                    <div style={{ textAlign: 'right' }}>
+                      <div className="mono" style={{ fontWeight: 800, color: 'var(--saffron)', fontSize: '0.95rem' }}>
+                        {bus.eta_min} min
+                      </div>
+                      <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>
+                        {bus.speed_kmph.toFixed(0)} km/h
+                      </div>
+                    </div>
+                  </button>
+                ))}
+              </div>
+            ) : (
+              <EmptyState
+                icon={<Bus size={18} />}
+                title="Departures Unavailable"
+                description="Live bus departures require an authorized transit telemetry feed or active simulation mode."
+              />
+            )}
+          </div>
+
+          <div className="ui-card" style={{ height: 'auto' }}>
+            <SectionHeader
+              title="Nearest Stops"
+              subtitle="Walkable boarding points"
+            />
+            {nearbyStops.length > 0 ? (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                {nearbyStops.slice(0, 4).map((stop) => (
+                  <div
+                    key={stop.stop_id}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      padding: '8px 10px',
+                      borderRadius: 'var(--radius-md)',
+                      background: 'var(--pearl)',
+                      border: '1px solid var(--border-subtle)',
+                    }}
+                  >
+                    <div>
+                      <div style={{ fontWeight: 600, fontSize: '0.84rem' }}>{stop.name}</div>
+                      <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>{stop.route_id}</div>
+                    </div>
+                    <div style={{ textAlign: 'right', fontSize: '0.76rem' }}>
+                      <strong style={{ color: 'var(--nawabi-green)' }}>{stop.walking_time_min} min</strong>
+                      <div style={{ color: 'var(--text-muted)' }}>{stop.distance_m} m</div>
                     </div>
                   </div>
-                </div>
-
-                <div className="bus-eta-badge">
-                  <span className="eta-number">{bus.eta_min}</span>
-                  <span className="eta-unit">min</span>
-                </div>
+                ))}
               </div>
+            ) : (
+              <EmptyState
+                icon={<MapPin size={18} />}
+                title="Stop Directory Unavailable"
+                description="Verified public stop locations are not currently loaded."
+              />
+            )}
+          </div>
 
-              <div className="bus-card-bottom">
-                <span className="bus-dist-text">
-                  📍 {(bus.distance_m / 1000).toFixed(1)} km away &bull; {bus.speed_kmph.toFixed(0)} km/h
-                </span>
-                <span
-                  className={`crowd-badge ${
-                    bus.occupancy === 'HIGH'
-                      ? 'crowd-high'
-                      : bus.occupancy === 'MODERATE'
-                      ? 'crowd-mid'
-                      : 'crowd-low'
-                  }`}
-                >
-                  {bus.occupancy === 'HIGH' ? '🔴 Crowded' : bus.occupancy === 'MODERATE' ? '🟡 Moderate' : '🟢 Seats Avail'}
-                </span>
-              </div>
-            </div>
-          ))}
+          <WeatherPanel />
         </div>
-      </section>
-
-      {/* Nearby Bus Stops */}
-      <section className="passenger-section" style={{ marginTop: '1.5rem' }}>
-        <div className="passenger-section-header">
-          <div>
-            <h3 className="section-title-clean">Nearest Transit Stops</h3>
-            <p className="section-sub-clean">Walkable boarding locations in Lucknow central corridor</p>
-          </div>
-        </div>
-
-        <div className="nearby-stops-list">
-          {nearbyStops.map((stop) => (
-            <div key={stop.stop_id} className="stop-item-card">
-              <div className="stop-info-left">
-                <div className="stop-pin-icon">🚏</div>
-                <div>
-                  <h4 className="stop-name">{stop.name}</h4>
-                  <span className="stop-corridor-sub">
-                    Served by {stop.route_id}
-                  </span>
-                </div>
-              </div>
-
-              <div className="stop-walk-right">
-                <span className="walk-time">{stop.walking_time_min} min walk</span>
-                <span className="walk-distance">{stop.distance_m}m away</span>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Official LCTSL Route 101 Timetable Schedule */}
-      <section className="passenger-section" style={{ marginTop: '1.5rem', marginBottom: '1.5rem' }}>
-        <div className="passenger-section-header">
-          <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-              <h3 className="section-title-clean">Official LCTSL Timetable: Route 101</h3>
-              <span style={{
-                background: '#d1fae5',
-                color: '#065f46',
-                border: '1px solid #10b981',
-                borderRadius: '4px',
-                fontSize: '0.65rem',
-                fontWeight: 800,
-                padding: '2px 6px',
-              }}>
-                OFFICIAL_STATIC &bull; UPGOV.NET
-              </span>
-            </div>
-            <p className="section-sub-clean">Charbagh Railway Station &harr; Dayal Institute / BBD University (Gomti Nagar Depot)</p>
-          </div>
-        </div>
-
-        <div style={{
-          background: '#0d1527',
-          border: '1px solid #1e293b',
-          borderRadius: '12px',
-          padding: '1rem',
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
-          gap: '1rem',
-        }}>
-          <div style={{ background: '#111c38', padding: '0.75rem', borderRadius: '8px' }}>
-            <span style={{ fontSize: '0.72rem', color: '#94a3b8', textTransform: 'uppercase', fontWeight: 700 }}>Operating Hours</span>
-            <div style={{ fontSize: '1rem', fontWeight: 800, color: '#f8fafc', marginTop: '2px' }}>06:15 &ndash; 20:00</div>
-            <span style={{ fontSize: '0.7rem', color: '#10b981' }}>Daily municipal service</span>
-          </div>
-
-          <div style={{ background: '#111c38', padding: '0.75rem', borderRadius: '8px' }}>
-            <span style={{ fontSize: '0.72rem', color: '#94a3b8', textTransform: 'uppercase', fontWeight: 700 }}>Peak Frequency</span>
-            <div style={{ fontSize: '1rem', fontWeight: 800, color: '#f8fafc', marginTop: '2px' }}>Every 9 Minutes</div>
-            <span style={{ fontSize: '0.7rem', color: '#38bdf8' }}>High-frequency corridor</span>
-          </div>
-
-          <div style={{ background: '#111c38', padding: '0.75rem', borderRadius: '8px' }}>
-            <span style={{ fontSize: '0.72rem', color: '#94a3b8', textTransform: 'uppercase', fontWeight: 700 }}>Managing Depot</span>
-            <div style={{ fontSize: '1rem', fontWeight: 800, color: '#f8fafc', marginTop: '2px' }}>Gomti Nagar Depot</div>
-            <span style={{ fontSize: '0.7rem', color: '#94a3b8' }}>LCTSL Fleet Hub</span>
-          </div>
-
-          <div style={{ background: '#111c38', padding: '0.75rem', borderRadius: '8px' }}>
-            <span style={{ fontSize: '0.72rem', color: '#94a3b8', textTransform: 'uppercase', fontWeight: 700 }}>Upcoming Departures</span>
-            <div style={{ display: 'flex', gap: '6px', marginTop: '4px', flexWrap: 'wrap' }}>
-              <span style={{ background: '#1e293b', padding: '2px 6px', borderRadius: '4px', fontSize: '0.78rem', fontWeight: 700, color: '#f8fafc' }}>08:00</span>
-              <span style={{ background: '#1e293b', padding: '2px 6px', borderRadius: '4px', fontSize: '0.78rem', fontWeight: 700, color: '#f8fafc' }}>08:09</span>
-              <span style={{ background: '#1e293b', padding: '2px 6px', borderRadius: '4px', fontSize: '0.78rem', fontWeight: 700, color: '#f8fafc' }}>08:18</span>
-              <span style={{ background: '#1e293b', padding: '2px 6px', borderRadius: '4px', fontSize: '0.78rem', fontWeight: 700, color: '#38bdf8' }}>+89 trips</span>
-            </div>
-          </div>
-        </div>
-      </section>
-    </div>
+      </ContentGrid>
+    </PageContainer>
   );
 }

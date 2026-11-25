@@ -6,6 +6,8 @@ Provides five clearly labeled simulated vehicles for Lucknow operations.
 from datetime import datetime, timezone
 from backend.models import Vehicle, FleetResponse, VehicleCreateUpdate
 from backend.database import init_db, SessionLocal, VehicleDB, get_current_iso_time
+from backend.provenance import ProvenanceMetadata, VerificationStatus, DataQualityStatus
+from backend.data_availability import Availability
 
 # Plausible demo locations within Lucknow, Uttar Pradesh (Charbagh, Hazratganj, Gomti Nagar, Alambagh, Munshi Pulia)
 # Clearly labeled SIMULATED: synthetic demo records only, no live transit feeds.
@@ -91,6 +93,15 @@ class FleetService:
             observed_at=getattr(row, "observed_at", row.last_updated),
             data_quality=getattr(row, "data_quality", "ESTIMATED"),
             is_simulated=getattr(row, "is_simulated", True),
+            provenance=ProvenanceMetadata(
+                source_type=getattr(row, "source_type", None),
+                recorded_at=getattr(row, "observed_at", None),
+                received_at=getattr(row, "fetched_at", None),
+                processed_at=None,
+                verification_status=VerificationStatus.UNVERIFIED.value,
+                data_quality_status=DataQualityStatus.UNKNOWN.value,
+                freshness=Availability.UNKNOWN.value,
+            ).as_dict(),
         )
 
     def list_vehicles(self) -> FleetResponse:

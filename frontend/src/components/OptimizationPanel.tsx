@@ -1,4 +1,25 @@
+import { Zap, Clock, Leaf, Layers } from 'lucide-react';
+import {
+  ResponsiveContainer,
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  Legend,
+} from 'recharts';
 import type { OptimizationResult } from '../types';
+import {
+  PageContainer,
+  PageHeader,
+  ContentGrid,
+  SectionHeader,
+  MetricCard,
+  StatusBadge,
+  DataTable,
+  ErrorState,
+} from './ui/LayoutPrimitives';
 
 interface OptimizationPanelProps {
   optimizationResult: OptimizationResult | null;
@@ -9,6 +30,7 @@ interface OptimizationPanelProps {
   isPeak: boolean;
   onTogglePeak: (peak: boolean) => void;
   applySuccessMessage: string | null;
+  isProduction?: boolean;
 }
 
 export default function OptimizationPanel({
@@ -20,227 +42,228 @@ export default function OptimizationPanel({
   isPeak,
   onTogglePeak,
   applySuccessMessage,
+  isProduction = false,
 }: OptimizationPanelProps) {
+  const chartData =
+    optimizationResult?.allocations.map((a) => ({
+      corridor: a.route_id.replace('ROUTE-LKO-', 'C-'),
+      beforeWait: Math.round(a.current_headway_min / 2),
+      afterWait: a.estimated_waiting_time_min,
+    })) || [];
+
   return (
-    <div className="card optimization-panel">
-      {/* Header and Controls */}
-      <div className="opt-header-row">
-        <div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-            <h2 className="card-title">Fleet Optimization Engine</h2>
-            <span className="tag-badge royal-badge">AI ADVISORY</span>
-          </div>
-          <p className="card-desc">
-            Transparent demand-weighted mathematical solver for vehicle allocation, headway minimization, and crowd mitigation
-          </p>
-        </div>
-
-        <div className="opt-control-group">
-          <div className="peak-switch">
-            <button
-              type="button"
-              className={`filter-btn ${isPeak ? 'active' : ''}`}
-              onClick={() => onTogglePeak(true)}
-            >
-              Peak Hours (8-11 AM, 5-8 PM)
-            </button>
-            <button
-              type="button"
-              className={`filter-btn ${!isPeak ? 'active' : ''}`}
-              onClick={() => onTogglePeak(false)}
-            >
-              Off-Peak Normal
-            </button>
-          </div>
-
-          <button
-            type="button"
-            className="btn-primary"
-            onClick={() => onRunOptimization(isPeak)}
-            disabled={isOptimizing}
-          >
-            {isOptimizing ? 'Computing Allocation...' : '⚡ Run Optimization'}
-          </button>
-        </div>
-      </div>
+    <PageContainer>
+      <PageHeader
+        title="Fleet Optimisation"
+        subtitle="Advisory proportional-headway allocation and demand balancing"
+        actions={
+          !isProduction ? (
+            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
+              <button
+                type="button"
+                className={`chip ${isPeak ? 'active' : ''}`}
+                onClick={() => onTogglePeak(true)}
+              >
+                Peak (8–11 AM, 5–8 PM)
+              </button>
+              <button
+                type="button"
+                className={`chip ${!isPeak ? 'active' : ''}`}
+                onClick={() => onTogglePeak(false)}
+              >
+                Off-Peak
+              </button>
+              <button
+                type="button"
+                className="btn btn-primary btn-sm"
+                onClick={() => onRunOptimization(isPeak)}
+                disabled={isOptimizing}
+              >
+                <Zap size={13} />
+                {isOptimizing ? 'Computing…' : 'Run Optimisation'}
+              </button>
+            </div>
+          ) : (
+            <StatusBadge tone="gold">Inputs Unavailable</StatusBadge>
+          )
+        }
+      />
 
       {applySuccessMessage && (
-        <div className="success-banner" role="alert">
-          <span>✓</span>
-          <span>{applySuccessMessage}</span>
+        <div className="alert alert--success" role="alert">
+          {applySuccessMessage}
         </div>
       )}
 
-      {/* KPI Comparison Cards */}
-      {optimizationResult && (
+      {isProduction && !optimizationResult ? (
+        <ErrorState
+          title="Optimisation Inputs Unavailable"
+          description="Fleet optimisation requires verified route schedules, fleet positions, and demand inputs."
+        />
+      ) : optimizationResult ? (
         <>
-          <div className="fleet-stats-grid" style={{ marginTop: '1.25rem' }}>
-            <div className="stat-card">
-              <span className="stat-label">Avg Passenger Waiting Time</span>
-              <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.5rem', marginTop: '0.25rem' }}>
-                <span style={{ fontSize: '1.3rem', color: '#94a3b8', textDecoration: 'line-through' }}>
-                  {optimizationResult.before_avg_waiting_time_min}m
-                </span>
-                <span className="stat-value" style={{ color: '#10b981' }}>
-                  {optimizationResult.after_avg_waiting_time_min} min
-                </span>
-                <span className="improvement-pill">
-                  &darr; {optimizationResult.improvement_pct}%
-                </span>
+          {/* Row 1: Current Allocation Summary KPIs */}
+          <ContentGrid>
+            <div className="col-span-3">
+              <MetricCard
+                label="Avg Wait (Before → After)"
+                value={`${optimizationResult.before_avg_waiting_time_min}m → ${optimizationResult.after_avg_waiting_time_min}m`}
+                sub={`↓ ${optimizationResult.improvement_pct}% estimated reduction`}
+                icon={<Clock size={16} />}
+                accentColor="var(--nawabi-green)"
+                mono
+              />
+            </div>
+            <div className="col-span-3">
+              <MetricCard
+                label="Est. Emissions Saved"
+                value={`${optimizationResult.total_emissions_saved_kg} kg/hr`}
+                sub="Advisory modal-shift estimate"
+                icon={<Leaf size={16} />}
+                accentColor="var(--saffron)"
+                mono
+              />
+            </div>
+            <div className="col-span-3">
+              <MetricCard
+                label="Strategy"
+                value="Proportional"
+                sub="Balanced corridor headway"
+                icon={<Layers size={16} />}
+                accentColor="var(--muted-teal)"
+              />
+            </div>
+            <div className="col-span-3">
+              <MetricCard
+                label="Solver Data Source"
+                value={optimizationResult.data_source}
+                sub="Advisory only · Human review required"
+                mono
+              />
+            </div>
+          </ContentGrid>
+
+          {/* Row 2: Before/After Chart (6 cols) + Explanations (6 cols) */}
+          <ContentGrid>
+            <div className="col-span-6">
+              <div className="ui-card">
+                <SectionHeader
+                  title="Wait Time: Current vs. Optimised"
+                  subtitle={`Minutes per passenger · ${isPeak ? 'Peak' : 'Off-Peak'} · Source: ${optimizationResult.data_source}`}
+                />
+                <div style={{ width: '100%', height: 240 }}>
+                  <ResponsiveContainer width="100%" height="100%">
+                    <BarChart data={chartData}>
+                      <CartesianGrid strokeDasharray="3 3" stroke="#E2DACB" />
+                      <XAxis dataKey="corridor" stroke="#5C6B63" fontSize={12} />
+                      <YAxis stroke="#5C6B63" fontSize={12} unit="m" />
+                      <Tooltip
+                        contentStyle={{
+                          backgroundColor: '#FFFCF5',
+                          borderColor: '#E2DACB',
+                          borderRadius: 8,
+                          fontSize: 12,
+                        }}
+                      />
+                      <Legend wrapperStyle={{ fontSize: 12 }} />
+                      <Bar dataKey="beforeWait" name="Current Wait (min)" fill="#B69A6A" radius={[4, 4, 0, 0]} />
+                      <Bar dataKey="afterWait" name="Optimised Wait (min)" fill="#315B46" radius={[4, 4, 0, 0]} />
+                    </BarChart>
+                  </ResponsiveContainer>
+                </div>
               </div>
             </div>
 
-            <div className="stat-card">
-              <span className="stat-label">Estimated Emissions Saved</span>
-              <span className="stat-value" style={{ color: '#f59e0b' }}>
-                {optimizationResult.total_emissions_saved_kg} kg CO₂/hr
-              </span>
-              <span style={{ fontSize: '0.75rem', color: '#94a3b8', marginTop: '0.2rem' }}>
-                From modal shift & reduced idling
-              </span>
-            </div>
-
-            <div className="stat-card">
-              <span className="stat-label">Optimization Strategy</span>
-              <span className="stat-value" style={{ color: '#38bdf8', fontSize: '1.25rem' }}>
-                Proportional Headway
-              </span>
-              <span style={{ fontSize: '0.75rem', color: '#94a3b8', marginTop: '0.2rem' }}>
-                Balanced load factor across routes
-              </span>
-            </div>
-
-            <div className="stat-card">
-              <span className="stat-label">Solver Data Integrity</span>
-              <span className="stat-value" style={{ color: '#a855f7', fontSize: '1.25rem' }}>
-                {optimizationResult.data_source}
-              </span>
-              <span style={{ fontSize: '0.75rem', color: '#94a3b8', marginTop: '0.2rem' }}>
-                Non-intrusive advisory model
-              </span>
-            </div>
-          </div>
-
-          {/* Allocation Comparison Table */}
-          <div className="table-container" style={{ marginTop: '1.5rem' }}>
-            <table className="fleet-table">
-              <thead>
-                <tr>
-                  <th>Corridor</th>
-                  <th>Hourly Demand</th>
-                  <th>Recommended Fleet</th>
-                  <th>Current Headway</th>
-                  <th>Optimized Headway</th>
-                  <th>Avg Wait Time</th>
-                  <th>Unallocated Demand</th>
-                  <th>Utilization</th>
-                </tr>
-              </thead>
-              <tbody>
-                {optimizationResult.allocations.map((alloc) => (
-                  <tr key={alloc.route_id}>
-                    <td>
-                      <span className="route-badge">{alloc.route_id}</span>
-                    </td>
-                    <td>
-                      <span style={{ fontWeight: 600 }}>{alloc.passenger_demand} pax/hr</span>
-                    </td>
-                    <td>
-                      <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
-                        {alloc.assigned_vehicle_ids.map((vid) => (
-                          <span
-                            key={vid}
-                            className="vehicle-tag-pill"
-                            style={{
-                              background: vid === 'RTH-104' ? '#1e3a8a' : '#1e293b',
-                              border: vid === 'RTH-104' ? '1px solid #3b82f6' : '1px solid #334155',
-                              color: vid === 'RTH-104' ? '#60a5fa' : '#f8fafc',
-                            }}
-                          >
-                            🚌 {vid} {vid === 'RTH-104' ? '★ (Mobilized)' : ''}
-                          </span>
-                        ))}
-                      </div>
-                    </td>
-                    <td style={{ color: '#94a3b8' }}>{alloc.current_headway_min} min</td>
-                    <td>
-                      <span style={{ color: '#10b981', fontWeight: 'bold' }}>
-                        {alloc.optimized_headway_min} min
-                      </span>
-                    </td>
-                    <td>
-                      <span style={{ color: '#38bdf8', fontWeight: 600 }}>
-                        {alloc.estimated_waiting_time_min} min
-                      </span>
-                    </td>
-                    <td>
-                      {alloc.unallocated_demand > 0 ? (
-                        <span style={{ color: '#fb7185', fontWeight: 'bold' }}>
-                          +{alloc.unallocated_demand} pax
-                        </span>
-                      ) : (
-                        <span style={{ color: '#10b981' }}>0 (Full coverage)</span>
-                      )}
-                    </td>
-                    <td>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                        <div className="progress-bar-bg">
-                          <div
-                            className="progress-bar-fill"
-                            style={{
-                              width: `${Math.min(alloc.expected_utilization_pct, 100)}%`,
-                              backgroundColor:
-                                alloc.expected_utilization_pct > 90
-                                  ? '#f59e0b'
-                                  : alloc.expected_utilization_pct < 50
-                                  ? '#94a3b8'
-                                  : '#10b981',
-                            }}
-                          />
-                        </div>
-                        <span style={{ fontSize: '0.8rem', fontFamily: 'monospace' }}>
-                          {alloc.expected_utilization_pct}%
-                        </span>
-                      </div>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-
-          {/* AI Decision Explanations */}
-          <div className="explanations-box" style={{ marginTop: '1.5rem' }}>
-            <h4 style={{ fontSize: '0.95rem', color: '#f8fafc', marginBottom: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-              <span>🧠</span> Transparent Optimization Explanations
-            </h4>
-            <div className="explanation-items">
-              {optimizationResult.explanations.map((exp, idx) => (
-                <div key={idx} className="explanation-pill">
-                  <span className="bullet-dot" />
-                  <span>{exp}</span>
+            <div className="col-span-6">
+              <div className="ui-card">
+                <SectionHeader
+                  title="Advisory Explanations"
+                  subtitle="Transparent rule-based allocation reasoning"
+                />
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 8, flex: 1 }}>
+                  {optimizationResult.explanations.map((exp, idx) => (
+                    <div key={idx} className="alert alert--info" style={{ padding: '8px 12px' }}>
+                      <span>{exp}</span>
+                    </div>
+                  ))}
                 </div>
-              ))}
+                {!isProduction && (
+                  <div style={{ marginTop: 16, display: 'flex', justifyContent: 'flex-end' }}>
+                    <button
+                      type="button"
+                      className="btn btn-primary btn-sm"
+                      onClick={onApplyPlan}
+                      disabled={isApplying}
+                    >
+                      {isApplying ? 'Applying…' : 'Apply Advisory Assignments'}
+                    </button>
+                  </div>
+                )}
+              </div>
             </div>
-          </div>
+          </ContentGrid>
 
-          {/* Apply Plan Button */}
-          <div style={{ marginTop: '1.5rem', display: 'flex', justifyContent: 'flex-end', gap: '1rem', alignItems: 'center' }}>
-            <span style={{ fontSize: '0.82rem', color: '#94a3b8' }}>
-              Review recommendations above before updating vehicle routes in database.
-            </span>
-            <button
-              type="button"
-              className="btn-primary"
-              style={{ background: 'linear-gradient(135deg, #f59e0b, #d97706)', color: '#0f172a', fontWeight: 'bold' }}
-              onClick={onApplyPlan}
-              disabled={isApplying}
-            >
-              {isApplying ? 'Applying Assignments...' : '✓ Apply Assignments to Fleet'}
-            </button>
-          </div>
+          {/* Row 3: Recommendation Table */}
+          <ContentGrid>
+            <div className="col-span-12">
+              <div className="ui-card">
+                <SectionHeader
+                  title="Recommended Corridor Allocations"
+                  subtitle="Headway, assigned fleet, and utilization targets"
+                />
+                <DataTable>
+                  <thead>
+                    <tr>
+                      <th>Corridor</th>
+                      <th>Demand</th>
+                      <th>Assigned Fleet</th>
+                      <th>Current Headway</th>
+                      <th>Optimised Headway</th>
+                      <th>Avg Wait</th>
+                      <th>Utilization</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {optimizationResult.allocations.map((alloc) => (
+                      <tr key={alloc.route_id}>
+                        <td className="mono" style={{ fontWeight: 700 }}>{alloc.route_id}</td>
+                        <td className="mono">{alloc.passenger_demand} pax/hr</td>
+                        <td>
+                          <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap' }}>
+                            {alloc.assigned_vehicle_ids.map((vid) => (
+                              <StatusBadge key={vid} tone={vid === 'RTH-104' ? 'teal' : 'neutral'}>
+                                {vid}
+                              </StatusBadge>
+                            ))}
+                          </div>
+                        </td>
+                        <td className="mono" style={{ color: 'var(--text-muted)' }}>{alloc.current_headway_min} min</td>
+                        <td className="mono" style={{ color: 'var(--nawabi-green)', fontWeight: 700 }}>
+                          {alloc.optimized_headway_min} min
+                        </td>
+                        <td className="mono">{alloc.estimated_waiting_time_min} min</td>
+                        <td>
+                          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                            <div className="progress-bar" style={{ width: 64 }}>
+                              <div
+                                className="progress-bar__fill"
+                                style={{ width: `${Math.min(100, alloc.expected_utilization_pct)}%` }}
+                              />
+                            </div>
+                            <span className="mono" style={{ fontSize: '0.76rem' }}>
+                              {alloc.expected_utilization_pct}%
+                            </span>
+                          </div>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </DataTable>
+              </div>
+            </div>
+          </ContentGrid>
         </>
-      )}
-    </div>
+      ) : null}
+    </PageContainer>
   );
 }

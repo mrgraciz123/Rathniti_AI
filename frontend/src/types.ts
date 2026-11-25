@@ -14,6 +14,21 @@ export interface Vehicle {
   observed_at?: string;
   data_quality?: 'HIGH' | 'MEDIUM' | 'LOW' | 'DEGRADED';
   is_simulated?: boolean;
+  provenance?: ProvenanceMetadata | null;
+}
+
+export interface ProvenanceMetadata {
+  source_id: string | null;
+  source_type: string | null;
+  provider_name: string | null;
+  recorded_at: string | null;
+  received_at: string | null;
+  processed_at: string | null;
+  verification_status: 'VERIFIED' | 'UNVERIFIED' | 'REJECTED' | 'UNKNOWN';
+  data_quality_status: 'VALID' | 'DEGRADED' | 'INVALID' | 'UNKNOWN';
+  geographic_coverage: string | null;
+  record_identifier: string | null;
+  freshness: 'LIVE' | 'DELAYED' | 'STALE' | 'UNAVAILABLE' | 'UNKNOWN';
 }
 
 export interface FleetResponse {
@@ -108,7 +123,9 @@ export interface ChaloStatus {
 export interface HealthResponse {
   status: string;
   service: string;
-  mode: string;
+  mode: 'development' | 'testing' | 'production';
+  data_availability: 'LIVE' | 'DELAYED' | 'STALE' | 'UNAVAILABLE' | 'UNKNOWN';
+  provider_connected: boolean;
   version: string;
   persistence?: string;
 }
@@ -172,6 +189,11 @@ export interface JourneyPlanResponse {
   destination: string;
   options: JourneyOption[];
   data_source: string;
+  availability: 'LIVE' | 'DELAYED' | 'STALE' | 'UNAVAILABLE' | 'UNKNOWN';
+  freshness: 'LIVE' | 'DELAYED' | 'STALE' | 'UNAVAILABLE' | 'UNKNOWN';
+  source_name: string | null;
+  last_updated: string | null;
+  message: string | null;
 }
 
 export interface UpcomingStopETA {

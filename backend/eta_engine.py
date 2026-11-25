@@ -46,7 +46,12 @@ class RealETAEngine:
             # 2. Check for an active vehicle assigned to this route
             vehicle = (
                 session.query(VehicleDB)
-                .filter(VehicleDB.route_id == route_id, VehicleDB.status != "MAINTENANCE")
+                .filter(
+                    VehicleDB.route_id == route_id,
+                    VehicleDB.status != "MAINTENANCE",
+                    VehicleDB.data_quality == "VERIFIED",
+                    VehicleDB.is_simulated.is_(False),
+                )
                 .first()
             )
 

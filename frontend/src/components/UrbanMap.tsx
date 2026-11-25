@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import type { Vehicle, Route } from '../types';
+import { escapeMapText, mapVehicleDisplayState } from '../mapVehicleEligibility.mjs';
 
 interface UrbanMapProps {
   vehicles: Vehicle[];
@@ -10,6 +11,7 @@ interface UrbanMapProps {
   onResetFleet: () => void;
   isSimulating: boolean;
   onToggleAutoSim: () => void;
+  allowSimulation?: boolean;
 }
 
 export default function UrbanMap({
@@ -19,11 +21,16 @@ export default function UrbanMap({
   onResetFleet,
   isSimulating,
   onToggleAutoSim,
+  allowSimulation = true,
 }: UrbanMapProps) {
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
   const mapInstanceRef = useRef<L.Map | null>(null);
   const routeLayerGroupRef = useRef<L.LayerGroup | null>(null);
   const vehicleLayerGroupRef = useRef<L.LayerGroup | null>(null);
+  const stopCount = routes.reduce((count, route) => count + route.stops.length, 0);
+  const displayableVehicleCount = vehicles.filter(
+    (vehicle) => mapVehicleDisplayState(vehicle, allowSimulation) !== null,
+  ).length;
 
   // Initialize Leaflet Map once
   useEffect(() => {
@@ -37,8 +44,8 @@ export default function UrbanMap({
     });
 
     // Dark-themed or standard OpenStreetMap tiles
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '&copy; OpenStreetMap contributors | Rathniti AI (Simulated)',
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> | Rathniti AI',
       maxZoom: 18,
     }).addTo(map);
 
@@ -91,17 +98,17 @@ export default function UrbanMap({
         });
 
         stopCircle.bindPopup(`
-          <div style="font-family: sans-serif; min-width: 170px;">
-            <div style="font-size: 0.75rem; color: #64748b; text-transform: uppercase; font-weight: bold;">
+          <div style="font-family: var(--font-sans, sans-serif); min-width: 170px; color: #293B36;">
+            <div style="font-size: 0.75rem; color: #68766E; text-transform: uppercase; font-weight: bold;">
               ${route.route_id} &bull; Stop #${stop.sequence}
             </div>
-            <div style="font-size: 0.95rem; font-weight: bold; margin: 4px 0; color: #0f172a;">
+            <div style="font-size: 0.95rem; font-weight: bold; margin: 4px 0; color: #293B36;">
               ${stop.name}
             </div>
-            <div style="font-size: 0.75rem; color: #475569;">
+            <div style="font-size: 0.75rem; color: #68766E;">
               GPS: ${stop.latitude.toFixed(4)}°N, ${stop.longitude.toFixed(4)}°E
             </div>
-            <span style="display: inline-block; background: ${isOfficialStop ? '#d1fae5' : '#fef3c7'}; color: ${isOfficialStop ? '#065f46' : '#92400e'}; border: 1px solid ${isOfficialStop ? '#10b981' : '#f59e0b'}; font-size: 0.65rem; padding: 2px 6px; border-radius: 4px; margin-top: 6px; font-weight: bold;">
+            <span style="display: inline-block; background: ${isOfficialStop ? 'rgba(49, 91, 70, 0.12)' : 'rgba(182, 154, 106, 0.15)'}; color: ${isOfficialStop ? '#315B46' : '#7A6035'}; border: 1px solid ${isOfficialStop ? '#315B46' : '#B69A6A'}; font-size: 0.65rem; padding: 2px 6px; border-radius: 4px; margin-top: 6px; font-weight: bold;">
               ${isOfficialStop ? 'OFFICIAL LCTSL STOP (UPGOV.NET)' : 'SIMULATED TRANSIT STOP'}
             </span>
           </div>
@@ -122,32 +129,49 @@ export default function UrbanMap({
     const now = Date.now();
 
     vehicles.forEach((v) => {
-      // Provenance & Freshness evaluation
-      const isSimulated = v.is_simulated !== false && v.source_type !== 'AUTHORIZED_LIVE' && v.source_type !== 'MANUAL_VERIFIED';
-      const updatedTime = v.last_updated ? new Date(v.last_updated).getTime() : now;
-      const ageSec = Math.max(0, Math.round((now - updatedTime) / 1000));
-      const isStale = ageSec > 120 && !isSimulated;
+      const displayState = mapVehicleDisplayState(v, allowSimulation);
+      if (!displayState) return;
+      const isSimulated = displayState === 'SIMULATED';
+      const isStale = displayState === 'STALE';
+      const provenance = v.provenance;
+      const receivedAt = provenance?.received_at ?? null;
+      const receivedTime = receivedAt ? Date.parse(receivedAt) : Number.NaN;
+      const ageSec = Number.isFinite(receivedTime)
+        ? Math.max(0, Math.round((now - receivedTime) / 1000))
+        : null;
+      const freshnessLabel = isSimulated ? 'SIMULATED' : displayState;
+      const providerLabel = isSimulated
+        ? (v.source_name ?? 'SIMULATION')
+        : (provenance?.provider_name ?? 'Provider unavailable');
+      const vehicleLabel = escapeMapText(v.vehicle_id);
+      const routeLabel = escapeMapText(v.route_id);
+      const safeProviderLabel = escapeMapText(providerLabel);
+      const recordedLabel = escapeMapText(isSimulated ? 'Unavailable' : provenance?.recorded_at ?? 'Unavailable');
+      const receivedLabel = escapeMapText(isSimulated ? 'Unavailable' : provenance?.received_at ?? 'Unavailable');
+      const sourceLabel = escapeMapText(isSimulated
+        ? 'SIMULATED'
+        : `${provenance?.source_id} · ${provenance?.record_identifier}`);
 
       // Color based on status and staleness
       const statusColor = isStale
-        ? '#ef4444'
+        ? '#A0392C'
         : v.status === 'IN_TRANSIT'
-        ? '#10b981'
+        ? '#315B46'
         : v.status === 'STOPPED'
-        ? '#f59e0b'
-        : '#94a3b8';
+        ? '#E58A27'
+        : '#B69A6A';
 
       const customIcon = L.divIcon({
         className: 'custom-bus-marker',
         html: `
           <div style="
-            background: #0f172a;
+            background: #FFFFFF;
             border: 2px solid ${statusColor};
-            box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+            box-shadow: 0 4px 14px rgba(41, 59, 54, 0.18);
             border-radius: 8px;
             padding: 3px 6px;
-            color: #ffffff;
-            font-family: sans-serif;
+            color: #293B36;
+            font-family: var(--font-sans, sans-serif);
             font-size: 11px;
             font-weight: bold;
             display: flex;
@@ -157,18 +181,19 @@ export default function UrbanMap({
             transform: translate(-50%, -50%);
           ">
             <span style="font-size: 13px;">🚌</span>
-            <span>${v.vehicle_id}</span>
+            <span style="color: #293B36;">${vehicleLabel}</span>
             <span style="
-              background: ${isSimulated ? '#f59e0b' : '#10b981'};
-              color: #0f172a;
+              background: ${isSimulated ? 'rgba(229, 138, 39, 0.15)' : 'rgba(49, 91, 70, 0.15)'};
+              color: ${isSimulated ? '#B56A14' : '#315B46'};
+              border: 1px solid ${isSimulated ? 'rgba(229, 138, 39, 0.3)' : 'rgba(49, 91, 70, 0.3)'};
               font-size: 8px;
               padding: 1px 3px;
               border-radius: 3px;
-              font-weight: 900;
-            ">${isSimulated ? 'SIM' : 'LIVE'}</span>
+              font-weight: 800;
+            ">${freshnessLabel}</span>
             <span style="
               background: ${statusColor};
-              color: #0f172a;
+              color: #FFFFFF;
               font-size: 9px;
               padding: 1px 4px;
               border-radius: 4px;
@@ -183,44 +208,53 @@ export default function UrbanMap({
       const marker = L.marker([v.latitude, v.longitude], { icon: customIcon });
 
       marker.bindPopup(`
-        <div style="font-family: sans-serif; min-width: 220px; line-height: 1.4;">
-          <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e2e8f0; padding-bottom: 4px; margin-bottom: 6px;">
-            <strong style="font-size: 1.05rem; color: #0f172a;">🚌 ${v.vehicle_id}</strong>
-            <span style="background: ${isSimulated ? '#fef3c7' : '#d1fae5'}; color: ${isSimulated ? '#92400e' : '#065f46'}; font-size: 0.72rem; font-weight: bold; padding: 2px 6px; border-radius: 4px; border: 1px solid ${isSimulated ? '#f59e0b' : '#10b981'};">
-              ${isSimulated ? '🟡 SIMULATED' : '🟢 REAL GPS'}
+        <div style="font-family: var(--font-sans, sans-serif); min-width: 220px; line-height: 1.4; color: #293B36;">
+          <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #E6DFD2; padding-bottom: 4px; margin-bottom: 6px;">
+            <strong style="font-size: 1.05rem; color: #293B36;">🚌 ${vehicleLabel}</strong>
+            <span style="background: ${isSimulated ? 'rgba(182, 154, 106, 0.15)' : 'rgba(49, 91, 70, 0.12)'}; color: ${isSimulated ? '#7A6035' : '#315B46'}; font-size: 0.72rem; font-weight: bold; padding: 2px 6px; border-radius: 4px; border: 1px solid ${isSimulated ? '#B69A6A' : '#315B46'};">
+              ${isSimulated ? '🟡 SIMULATED' : isStale ? '🔴 STALE VERIFIED GPS' : `🟢 VERIFIED ${displayState} GPS`}
             </span>
           </div>
-          <div style="font-size: 0.8rem; color: #334155; margin-bottom: 3px;">
-            <b>Assigned Route:</b> <span style="font-family: monospace; font-weight: bold;">${v.route_id}</span>
+          <div style="font-size: 0.8rem; color: #68766E; margin-bottom: 3px;">
+            <b>Assigned Route:</b> <span style="font-family: monospace; font-weight: bold; color: #293B36;">${routeLabel}</span>
           </div>
-          <div style="font-size: 0.8rem; color: #334155; margin-bottom: 3px;">
+          <div style="font-size: 0.8rem; color: #68766E; margin-bottom: 3px;">
             <b>Telemetry Speed:</b> ${v.speed_kmph.toFixed(1)} km/h
           </div>
-          <div style="font-size: 0.8rem; color: #334155; margin-bottom: 3px;">
+          <div style="font-size: 0.8rem; color: #68766E; margin-bottom: 3px;">
             <b>GPS Coordinates:</b> ${v.latitude.toFixed(4)}°N, ${v.longitude.toFixed(4)}°E
           </div>
-          <div style="font-size: 0.8rem; color: #334155; margin-bottom: 3px;">
-            <b>Data Freshness:</b> ${ageSec < 5 ? 'Just now' : `${ageSec}s ago`}
+          <div style="font-size: 0.8rem; color: #68766E; margin-bottom: 3px;">
+            <b>Provider:</b> ${safeProviderLabel}
           </div>
-          <div style="font-size: 0.8rem; color: #334155; margin-bottom: 6px;">
+          <div style="font-size: 0.8rem; color: #68766E; margin-bottom: 3px;">
+            <b>Freshness:</b> ${freshnessLabel} · <b>Verification:</b> ${isSimulated ? 'NOT VERIFIED LIVE' : provenance?.verification_status}
+          </div>
+          <div style="font-size: 0.8rem; color: #68766E; margin-bottom: 3px;">
+            <b>Provider recorded:</b> ${recordedLabel}
+          </div>
+          <div style="font-size: 0.8rem; color: #68766E; margin-bottom: 6px;">
+            <b>Server received:</b> ${receivedLabel}${ageSec === null ? '' : ` (${ageSec}s ago)`}
+          </div>
+          <div style="font-size: 0.8rem; color: #68766E; margin-bottom: 6px;">
             <b>Passenger Capacity:</b> ${v.capacity} seats
           </div>
           ${
             isStale
-              ? `<div style="background: #fee2e2; border: 1px solid #ef4444; color: #991b1b; font-size: 0.7rem; font-weight: bold; padding: 4px; border-radius: 4px; text-align: center; margin-bottom: 6px;">
+              ? `<div style="background: rgba(160, 57, 44, 0.1); border: 1px solid #A0392C; color: #A0392C; font-size: 0.7rem; font-weight: bold; padding: 4px; border-radius: 4px; text-align: center; margin-bottom: 6px;">
                   ⚠️ TELEMETRY STALE (>120s) — LIVE TRACKING PAUSED
                 </div>`
               : ''
           }
-          <div style="background: ${isSimulated ? '#fef3c7' : '#f0fdf4'}; border: 1px solid ${isSimulated ? '#f59e0b' : '#22c55e'}; color: ${isSimulated ? '#92400e' : '#15803d'}; font-size: 0.7rem; font-weight: bold; padding: 4px; border-radius: 4px; text-align: center;">
-            PROVENANCE: ${v.source_type || (isSimulated ? 'SIMULATED' : 'AUTHORIZED_LIVE')} &bull; ${v.source_name || (isSimulated ? 'RATHNITI_LOCAL_SIM' : 'LCTSL_TELEMETRY')}
+          <div style="background: ${isSimulated ? 'rgba(182, 154, 106, 0.12)' : 'rgba(49, 91, 70, 0.1)'}; border: 1px solid ${isSimulated ? '#B69A6A' : '#315B46'}; color: ${isSimulated ? '#7A6035' : '#315B46'}; font-size: 0.7rem; font-weight: bold; padding: 4px; border-radius: 4px; text-align: center;">
+            PROVENANCE: ${sourceLabel}
           </div>
         </div>
       `);
 
       marker.addTo(layer);
     });
-  }, [vehicles]);
+  }, [vehicles, allowSimulation]);
 
   return (
     <div className="urban-map-wrapper">
@@ -229,11 +263,13 @@ export default function UrbanMap({
         <div className="map-title-info">
           <h3 className="section-title">Lucknow Urban Mobility Corridor Map</h3>
           <p className="section-desc">
-            Displaying 5 simulated transit vehicles across 3 major Lucknow metropolitan corridors with OpenStreetMap tiles
+            {allowSimulation
+              ? 'Development map; vehicle records are synthetic and are not live.'
+              : 'Vehicle locations are unavailable until a verified live provider is connected.'}
           </p>
         </div>
 
-        <div className="map-actions">
+        {allowSimulation && <div className="map-actions">
           <button
             type="button"
             className={`btn-control ${isSimulating ? 'active-pulse' : ''}`}
@@ -255,7 +291,7 @@ export default function UrbanMap({
           >
             ↺ Reset Fleet
           </button>
-        </div>
+        </div>}
       </div>
 
       {/* Map Container */}
@@ -263,22 +299,14 @@ export default function UrbanMap({
 
       {/* Corridor Legend & Simulation Status */}
       <div className="map-legend-bar">
-        <div className="legend-items">
-          <div className="legend-item">
-            <span className="legend-color-box" style={{ background: '#f59e0b' }} />
-            <span>Corridor 101: Charbagh &ndash; Munshi Pulia (Metro Hub)</span>
-          </div>
-          <div className="legend-item">
-            <span className="legend-color-box" style={{ background: '#38bdf8' }} />
-            <span>Corridor 204: Hazratganj &ndash; Gomti Nagar Ext</span>
-          </div>
-          <div className="legend-item">
-            <span className="legend-color-box" style={{ background: '#a855f7' }} />
-            <span>Corridor 308: Alambagh &ndash; Engineering College</span>
-          </div>
-        </div>
+        {routes.length > 0 ? <div className="legend-items">
+          {routes.map((route) => <div className="legend-item" key={route.route_id}>
+            <span className="legend-color-box" style={{ background: route.color }} />
+            <span>{route.name}</span>
+          </div>)}
+        </div> : <span role="status">Verified route data is unavailable.</span>}
         <div className="map-status-pill">
-          <span>Active Nodes: {vehicles.length} Buses | 14 Stops</span>
+          <span>{displayableVehicleCount > 0 ? `${displayableVehicleCount} vehicles shown` : 'Verified vehicle locations unavailable'} | {routes.length > 0 ? `${stopCount} sourced stops` : 'Stop data unavailable'}</span>
         </div>
       </div>
     </div>

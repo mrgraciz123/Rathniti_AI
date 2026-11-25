@@ -63,7 +63,7 @@ def test_admin_key_authorization(monkeypatch):
 def test_webhook_signature_verification(monkeypatch):
     """2. Test HMAC-SHA256 signature verification when CHALO_WEBHOOK_SECRET is active."""
     secret = "test_webhook_shared_secret_key"
-    monkeypatch.setenv("CHALO_WEBHOOK_SECRET", secret)
+    monkeypatch.setenv("TEST_CHALO_WEBHOOK_SECRET", secret)
 
     now_iso = datetime.now(timezone.utc).isoformat()
     payload = {
@@ -73,29 +73,31 @@ def test_webhook_signature_verification(monkeypatch):
         "longitude": 80.9450,
         "speed_kmph": 20.0,
         "timestamp": now_iso,
+        "source_id": "test-chalo-provider",
+        "record_identifier": "test-chalo-signature-event",
     }
     raw_body = json.dumps(payload).encode("utf-8")
 
     # Missing signature -> 401 Unauthorized
     res_missing = client.post("/api/chalo/telemetry", content=raw_body, headers={"Content-Type": "application/json"})
     assert res_missing.status_code == 401
-    assert "Missing X-Chalo-Signature" in res_missing.json()["detail"]
+    assert "authentication failed" in res_missing.json()["detail"]
 
     # Invalid signature -> 401 Unauthorized
     res_bad = client.post(
         "/api/chalo/telemetry",
         content=raw_body,
-        headers={"Content-Type": "application/json", "X-Chalo-Signature": "sha256=invalid_hex_string"},
+        headers={"Content-Type": "application/json", "X-Provider-Signature": "sha256=invalid_hex_string"},
     )
     assert res_bad.status_code == 401
-    assert "Invalid payload signature" in res_bad.json()["detail"]
+    assert "authentication failed" in res_bad.json()["detail"]
 
     # Valid HMAC-SHA256 signature -> 200 OK
     computed_mac = hmac.new(secret.encode("utf-8"), msg=raw_body, digestmod=hashlib.sha256).hexdigest()
     res_valid = client.post(
         "/api/chalo/telemetry",
         content=raw_body,
-        headers={"Content-Type": "application/json", "X-Chalo-Signature": f"sha256={computed_mac}"},
+        headers={"Content-Type": "application/json", "X-Provider-Signature": f"sha256={computed_mac}"},
     )
     assert res_valid.status_code == 200
     assert res_valid.json()["status"] == "ACCEPTED"
@@ -113,8 +115,11 @@ def test_rejection_of_unmapped_live_vehicles():
         "timestamp": now_iso,
         "source_type": "AUTHORIZED_LIVE",
         "source_name": "UNVERIFIED_GATEWAY",
+        "source_id": "test-unknown-provider",
+        "record_identifier": "test-unknown-vehicle-event",
     }
-    res = client.post("/api/gps/telemetry", json=unmapped_payload)
+    res = client.post("/api/gps/telemetry", json=unmapped_payload,
+                      headers={"X-Provider-API-Key": "test-only-unknown-api-key"})
     assert res.status_code == 403
     assert "not in authorized fleet mapping registry" in res.json()["detail"]
 
@@ -129,6 +134,8 @@ def test_rate_limiting_enforcement():
         "longitude": 80.9330,
         "speed_kmph": 15.0,
         "timestamp": now_iso,
+        "source_id": "test-lctsl-provider",
+        "record_identifier": f"rate-limit-{now_iso.replace('+', '')}",
         "source_type": "AUTHORIZED_LIVE",
         "source_name": "CHALO_AUTHORIZED_AVL",
     }
@@ -137,14 +144,15 @@ def test_rate_limiting_enforcement():
     from backend.security import _RATE_LIMIT_BUCKETS
     import time
     # Artificially fill the bucket with 120 recent timestamps
-    _RATE_LIMIT_BUCKETS["UP-32-LCT-102"] = [time.time()] * 120
+    _RATE_LIMIT_BUCKETS["test-lctsl-provider:UP-32-LCT-102"] = [time.time()] * 120
 
-    res = client.post("/api/gps/telemetry", json=payload)
+    res = client.post("/api/gps/telemetry", json=payload,
+                      headers={"X-Provider-API-Key": "test-only-lctsl-api-key"})
     assert res.status_code == 429
     assert "Rate limit exceeded" in res.json()["detail"]
 
     # Clear bucket after test
-    _RATE_LIMIT_BUCKETS["UP-32-LCT-102"] = []
+    _RATE_LIMIT_BUCKETS["test-lctsl-provider:UP-32-LCT-102"] = []
 
 
 def test_vehicle_mappings_data_classification():

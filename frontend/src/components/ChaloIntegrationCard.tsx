@@ -11,6 +11,7 @@ interface ChaloIntegrationCardProps {
   onSyncTelemetry: () => void;
   isSyncing: boolean;
   syncNotification: SyncNotification | null;
+  isProduction?: boolean;
 }
 
 export default function ChaloIntegrationCard({
@@ -19,10 +20,11 @@ export default function ChaloIntegrationCard({
   onSyncTelemetry,
   isSyncing,
   syncNotification,
+  isProduction = false,
 }: ChaloIntegrationCardProps) {
-  const currentProvider = status?.provider || 'MOCK';
-  const displayStatus = status?.status || (currentProvider === 'MOCK' ? 'SIMULATED_DEMO_READY' : 'STANDBY');
-  const isOnline = currentProvider === 'MOCK' || Boolean(status?.auth_configured);
+  const currentProvider = status?.provider || (isProduction ? 'OFFICIAL_API' : 'MOCK');
+  const displayStatus = status?.status || (isProduction ? 'UNAVAILABLE' : currentProvider === 'MOCK' ? 'SIMULATED_DEMO_READY' : 'STANDBY');
+  const isOnline = !isProduction && (currentProvider === 'MOCK' || Boolean(status?.auth_configured));
 
   return (
     <div className="card chalo-card">
@@ -44,8 +46,8 @@ export default function ChaloIntegrationCard({
       </div>
 
       {/* Provider Selector Switch */}
-      <div className="chalo-provider-select" style={{ marginTop: '1.25rem' }}>
-        <span style={{ fontSize: '0.85rem', fontWeight: 600, color: '#f8fafc' }}>
+      {!isProduction && <div className="chalo-provider-select" style={{ marginTop: '1.25rem' }}>
+        <span style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--deep-slate)' }}>
           Active Provider Adapter:
         </span>
         <div className="fleet-filters">
@@ -64,7 +66,7 @@ export default function ChaloIntegrationCard({
             ● OFFICIAL API (Enterprise Gateway)
           </button>
         </div>
-      </div>
+      </div>}
 
       {/* Robust Status Banner: Colors based explicitly on notification type, never provider */}
       {syncNotification && (
@@ -82,38 +84,38 @@ export default function ChaloIntegrationCard({
       <div className="kv-list" style={{ marginTop: '1.25rem' }}>
         <div className="kv-item">
           <span className="kv-label">Integration State</span>
-          <span className="kv-value" style={{ color: isOnline ? '#10b981' : '#fb7185' }}>
-            {status?.message || (currentProvider === 'MOCK' ? 'Operating in synthetic Chalo Partner Feed mode for Lucknow.' : 'Official enterprise API credentials not configured.')}
+          <span className="kv-value" style={{ color: isOnline ? 'var(--nawabi-green)' : 'var(--color-error)' }}>
+            {status?.message || (isProduction ? 'No authorized provider is connected; live data is unavailable.' : currentProvider === 'MOCK' ? 'Development-only synthetic feed.' : 'Official provider is not configured.')}
           </span>
         </div>
         <div className="kv-item">
           <span className="kv-label">Authentication Credentials</span>
           <span className="kv-value">
-            {currentProvider === 'MOCK' ? 'Synthetic Partner Credentials Active' : 'Unconfigured (CHALO_API_KEY required for live feed)'}
+            {isProduction ? 'Unavailable' : currentProvider === 'MOCK' ? 'Development fixture only' : 'Not configured'}
           </span>
         </div>
         <div className="kv-item">
           <span className="kv-label">Data Mode</span>
           <span className="kv-value">
-            <span className="sim-source-tag">{status?.data_source || 'SIMULATED'}</span>
+            <span className="sim-source-tag">{status?.data_source || (isProduction ? 'UNAVAILABLE' : 'SIMULATED')}</span>
           </span>
         </div>
         <div className="kv-item">
           <span className="kv-label">Last Successful Telemetry Sync</span>
-          <span className="kv-value">{status?.last_sync || 'Local simulation active'}</span>
+          <span className="kv-value">{status?.last_sync || (isProduction ? 'Never connected' : 'Development fixture')}</span>
         </div>
         <div className="kv-item">
           <span className="kv-label">Vehicles Monitored</span>
-          <span className="kv-value">{status?.vehicles_synced ?? 5} Synthetic Units</span>
+          <span className="kv-value">{status?.vehicles_synced ?? (isProduction ? 'Unavailable' : '5 Development Units')}</span>
         </div>
       </div>
 
       {/* Compliance & Safety Guarantee Box */}
-      <div className="safety-box" style={{ marginTop: '1.25rem' }}>
-        <h4 style={{ fontSize: '0.82rem', color: '#f59e0b', fontWeight: 'bold', textTransform: 'uppercase', marginBottom: '0.3rem' }}>
+      <div className="safety-box" style={{ marginTop: '1.25rem', padding: '1rem', background: 'rgba(182, 154, 106, 0.08)', border: '1px solid rgba(182, 154, 106, 0.25)', borderRadius: 'var(--radius-md)' }}>
+        <h4 style={{ fontSize: '0.82rem', color: 'var(--saffron)', fontWeight: 'bold', textTransform: 'uppercase', marginBottom: '0.3rem' }}>
           🛡️ Enterprise Compliance & Non-Intrusive Guarantee
         </h4>
-        <p style={{ fontSize: '0.8rem', color: '#94a3b8', lineHeight: '1.4' }}>
+        <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: '1.4' }}>
           Rathniti AI strictly prohibits unauthenticated scraping or reverse-engineering of consumer APIs.
           Live production feeds are enabled exclusively via official authorized enterprise partner contracts.
           In demonstration mode, all transit positions conform to standard normalized GTFS-RT schemas.
@@ -121,7 +123,7 @@ export default function ChaloIntegrationCard({
       </div>
 
       {/* Actions */}
-      <div style={{ marginTop: '1.25rem', display: 'flex', gap: '0.75rem', justifyContent: 'flex-end' }}>
+      {!isProduction && <div style={{ marginTop: '1.25rem', display: 'flex', gap: '0.75rem', justifyContent: 'flex-end' }}>
         <button
           type="button"
           className="btn-primary"
@@ -130,7 +132,7 @@ export default function ChaloIntegrationCard({
         >
           {isSyncing ? 'Syncing Telemetry...' : '↻ Ingest & Normalize Telemetry'}
         </button>
-      </div>
+      </div>}
     </div>
   );
 }

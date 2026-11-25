@@ -28,6 +28,7 @@ yarn-error.log*
 # Editor and OS
 *.db
 *.sqlite3
+*.sqlite
 .vscode/
 .idea/
 *.swp

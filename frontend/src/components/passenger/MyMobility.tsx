@@ -1,5 +1,14 @@
 import { useState } from 'react';
+import { Bell, Bookmark, MessageSquare, Settings, Trash2 } from 'lucide-react';
 import type { Route, ServiceAlert, UserSavedData } from '../../types';
+import {
+  PageContainer,
+  PageHeader,
+  ContentGrid,
+  SectionHeader,
+  StatusBadge,
+  EmptyState,
+} from '../ui/LayoutPrimitives';
 
 interface MyMobilityProps {
   savedData: UserSavedData;
@@ -21,8 +30,9 @@ export default function MyMobility({
   const [feedbackSubmitted, setFeedbackSubmitted] = useState(false);
 
   const handleRemoveSavedRoute = (routeId: string) => {
-    const updated = savedData.savedRoutes.filter((r) => r !== routeId);
-    onUpdateSavedData({ savedRoutes: updated });
+    onUpdateSavedData({
+      savedRoutes: savedData.savedRoutes.filter((r) => r !== routeId),
+    });
   };
 
   const handleFeedbackSubmit = (e: React.FormEvent) => {
@@ -36,208 +46,259 @@ export default function MyMobility({
   };
 
   return (
-    <div className="my-mobility-container">
-      {/* Header */}
-      <div className="card-header" style={{ marginBottom: '1.25rem' }}>
-        <div>
-          <h2 className="card-title">My Mobility & Commuter Profile</h2>
-          <p className="card-desc">
-            Personal transit bookmarks, travel preferences, and Lucknow service alerts
-          </p>
-        </div>
-        <span className="tag-badge royal-badge">PASSENGER PROFILE</span>
-      </div>
+    <PageContainer>
+      <PageHeader
+        title="Meri Sawari"
+        subtitle="Saved corridors, commute preferences, service announcements, and feedback"
+        actions={<StatusBadge tone="teal">Commuter Profile</StatusBadge>}
+      />
 
-      <div className="grid-two-column">
-        {/* Saved Routes Section */}
-        <div className="card">
-          <div className="card-header" style={{ marginBottom: '1rem' }}>
-            <h3 style={{ fontSize: '1rem', color: '#f8fafc', fontWeight: 700 }}>
-              ★ Saved Transit Routes ({savedData.savedRoutes.length})
-            </h3>
-          </div>
-
-          {savedData.savedRoutes.length === 0 ? (
-            <div style={{ color: '#94a3b8', fontSize: '0.85rem', padding: '1rem 0' }}>
-              No saved routes yet. Tap &ldquo;Save Route&rdquo; on any bus or journey itinerary to bookmark your daily commute.
-            </div>
-          ) : (
-            <div className="saved-routes-list">
-              {savedData.savedRoutes.map((rId) => {
-                const rObj = routes.find((r) => r.route_id === rId);
-                const rName = rObj ? rObj.name : rId;
-
-                return (
-                  <div key={rId} className="saved-route-item">
-                    <div>
-                      <span className="route-badge">{rId}</span>
-                      <div style={{ fontSize: '0.85rem', fontWeight: 600, color: '#f8fafc', marginTop: '4px' }}>
-                        {rName}
-                      </div>
-                    </div>
-
-                    <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
-                      <button
-                        type="button"
-                        className="btn-tiny btn-edit"
-                        onClick={() => onTrackRoute(rId)}
-                      >
-                        📍 Track
-                      </button>
-                      <button
-                        type="button"
-                        className="btn-tiny btn-cancel"
-                        onClick={() => handleRemoveSavedRoute(rId)}
-                        title="Remove from saved"
-                      >
-                        ✕
-                      </button>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          )}
-        </div>
-
-        {/* Travel Preferences Section */}
-        <div className="card">
-          <h3 style={{ fontSize: '1rem', color: '#f8fafc', fontWeight: 700, marginBottom: '1rem' }}>
-            ⚙ Commute Preferences
-          </h3>
-
-          <div className="preferences-form">
-            <div className="pref-toggle-row">
-              <div>
-                <strong style={{ fontSize: '0.85rem', color: '#f8fafc' }}>
-                  Prefer Direct Routes
-                </strong>
-                <p style={{ fontSize: '0.75rem', color: '#94a3b8' }}>
-                  Filter out itineraries requiring transfers at Hazratganj when direct options exist.
-                </p>
-              </div>
-              <input
-                type="checkbox"
-                checked={savedData.preferDirectOnly}
-                onChange={(e) => onUpdateSavedData({ preferDirectOnly: e.target.checked })}
-                style={{ width: '18px', height: '18px', cursor: 'pointer' }}
-              />
-            </div>
-
-            <div className="pref-toggle-row" style={{ marginTop: '1rem' }}>
-              <div>
-                <strong style={{ fontSize: '0.85rem', color: '#f8fafc' }}>
-                  Bus Arrival Notifications
-                </strong>
-                <p style={{ fontSize: '0.75rem', color: '#94a3b8' }}>
-                  Simulated lead time alert before your scheduled bus arrives at your stop.
-                </p>
-              </div>
-              <select
-                className="select-input"
-                value={savedData.preferredNotifyMin}
-                onChange={(e) => onUpdateSavedData({ preferredNotifyMin: Number(e.target.value) })}
-              >
-                <option value={3}>3 min before</option>
-                <option value={5}>5 min before</option>
-                <option value={10}>10 min before</option>
-              </select>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Service Announcements & Live Notifications */}
-      <div className="card" style={{ marginTop: '1.5rem' }}>
-        <h3 style={{ fontSize: '1rem', color: '#f8fafc', fontWeight: 700, marginBottom: '1rem' }}>
-          📢 Live Lucknow Transit Announcements ({alerts.length})
-        </h3>
-
-        <div className="alerts-list-full">
-          {alerts.map((al) => (
-            <div key={al.alert_id} className={`alert-card-row ${al.severity.toLowerCase()}`}>
-              <div className="alert-icon-col">
-                {al.severity === 'SUCCESS' ? '🟢' : al.severity === 'WARNING' ? '🟡' : '🔵'}
-              </div>
-              <div className="alert-content-col">
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
-                  <h4 style={{ fontSize: '0.9rem', color: '#f8fafc', fontWeight: 600 }}>{al.title}</h4>
-                  <span style={{ fontSize: '0.72rem', color: '#94a3b8' }}>{al.corridor}</span>
-                </div>
-                <p style={{ fontSize: '0.8rem', color: '#cbd5e1', marginTop: '2px' }}>
-                  {al.description}
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Commuter Feedback Form */}
-      <div className="card" style={{ marginTop: '1.5rem' }}>
-        <h3 style={{ fontSize: '1rem', color: '#f8fafc', fontWeight: 700, marginBottom: '0.25rem' }}>
-          💬 Report Transit Issue / Commuter Feedback
-        </h3>
-        <p style={{ fontSize: '0.8rem', color: '#94a3b8', marginBottom: '1rem' }}>
-          Help Rathniti AI improve fleet scheduling and crowd advisory predictions for Lucknow
-        </p>
-
-        {feedbackSubmitted ? (
-          <div className="success-banner" role="alert">
-            <span>✓</span>
-            <span>Thank you! Your simulated feedback has been submitted to Rathniti transit dispatch.</span>
-          </div>
-        ) : (
-          <form onSubmit={handleFeedbackSubmit} className="feedback-form">
-            <div style={{ display: 'flex', gap: '0.75rem', marginBottom: '0.75rem', flexWrap: 'wrap' }}>
-              <label style={{ fontSize: '0.8rem', color: '#cbd5e1', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
-                <input
-                  type="radio"
-                  name="cat"
-                  checked={feedbackCategory === 'CROWDING'}
-                  onChange={() => setFeedbackCategory('CROWDING')}
-                />
-                Overcrowded Bus
-              </label>
-              <label style={{ fontSize: '0.8rem', color: '#cbd5e1', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
-                <input
-                  type="radio"
-                  name="cat"
-                  checked={feedbackCategory === 'DELAY'}
-                  onChange={() => setFeedbackCategory('DELAY')}
-                />
-                Bus Delayed
-              </label>
-              <label style={{ fontSize: '0.8rem', color: '#cbd5e1', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
-                <input
-                  type="radio"
-                  name="cat"
-                  checked={feedbackCategory === 'SUGGESTION'}
-                  onChange={() => setFeedbackCategory('SUGGESTION')}
-                />
-                Route Suggestion
-              </label>
-            </div>
-
-            <textarea
-              className="passenger-textarea"
-              rows={3}
-              placeholder="e.g. Bus RTH-101 was full at Hazratganj Metro during 6 PM rush hour..."
-              value={feedbackComment}
-              onChange={(e) => setFeedbackComment(e.target.value)}
+      {/* Row 1: Saved Routes (6 cols) + Commute Preferences (6 cols) */}
+      <ContentGrid>
+        <div className="col-span-6">
+          <div className="ui-card">
+            <SectionHeader
+              title={`Saved Routes (${savedData.savedRoutes.length})`}
+              subtitle="Bookmarked Lucknow transit corridors"
+              action={<Bookmark size={16} style={{ color: 'var(--nawabi-green)' }} />}
             />
 
-            <button
-              type="submit"
-              className="btn-passenger-primary"
-              style={{ alignSelf: 'flex-start', marginTop: '0.5rem' }}
-              disabled={!feedbackComment.trim()}
-            >
-              Submit Commuter Report
-            </button>
-          </form>
-        )}
-      </div>
-    </div>
+            {savedData.savedRoutes.length === 0 ? (
+              <EmptyState
+                icon={<Bookmark size={18} />}
+                title="No Saved Routes"
+                description="Save any corridor from Journey Planner or Live Track to access it quickly here."
+              />
+            ) : (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                {savedData.savedRoutes.map((rId) => {
+                  const rObj = routes.find((r) => r.route_id === rId);
+                  return (
+                    <div
+                      key={rId}
+                      style={{
+                        display: 'flex',
+                        justifyContent: 'space-between',
+                        alignItems: 'center',
+                        padding: '10px 12px',
+                        borderRadius: 'var(--radius-md)',
+                        background: 'var(--pearl)',
+                        border: '1px solid var(--border-subtle)',
+                        gap: 12,
+                      }}
+                    >
+                      <div style={{ minWidth: 0 }}>
+                        <span className="mono" style={{ fontSize: '0.74rem', fontWeight: 700, color: 'var(--nawabi-green)' }}>
+                          {rId}
+                        </span>
+                        <div style={{ fontSize: '0.84rem', fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                          {rObj ? rObj.name : rId}
+                        </div>
+                      </div>
+                      <div style={{ display: 'flex', gap: 6, flexShrink: 0 }}>
+                        <button
+                          type="button"
+                          className="btn btn-secondary btn-sm"
+                          onClick={() => onTrackRoute(rId)}
+                        >
+                          Track
+                        </button>
+                        <button
+                          type="button"
+                          className="btn btn-ghost btn-sm"
+                          onClick={() => handleRemoveSavedRoute(rId)}
+                          aria-label={`Remove ${rId}`}
+                        >
+                          <Trash2 size={14} />
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        </div>
+
+        <div className="col-span-6">
+          <div className="ui-card">
+            <SectionHeader
+              title="Commute Preferences"
+              subtitle="Stored locally in your browser"
+              action={<Settings size={16} style={{ color: 'var(--muted-teal)' }} />}
+            />
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+              <label
+                style={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  gap: 16,
+                  padding: '10px 12px',
+                  borderRadius: 'var(--radius-md)',
+                  background: 'var(--pearl)',
+                  border: '1px solid var(--border-subtle)',
+                  cursor: 'pointer',
+                }}
+              >
+                <div>
+                  <div style={{ fontWeight: 600, fontSize: '0.86rem' }}>Prefer Direct Routes</div>
+                  <div style={{ fontSize: '0.76rem', color: 'var(--text-secondary)' }}>
+                    Prioritize single-seat rides without Hazratganj transfers when available
+                  </div>
+                </div>
+                <input
+                  type="checkbox"
+                  checked={savedData.preferDirectOnly}
+                  onChange={(e) => onUpdateSavedData({ preferDirectOnly: e.target.checked })}
+                  style={{ width: 18, height: 18, accentColor: 'var(--nawabi-green)' }}
+                />
+              </label>
+
+              <div
+                style={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  gap: 16,
+                  padding: '10px 12px',
+                  borderRadius: 'var(--radius-md)',
+                  background: 'var(--pearl)',
+                  border: '1px solid var(--border-subtle)',
+                }}
+              >
+                <div>
+                  <div style={{ fontWeight: 600, fontSize: '0.86rem' }}>Arrival Lead Notification</div>
+                  <div style={{ fontSize: '0.76rem', color: 'var(--text-secondary)' }}>
+                    Advisory alert threshold before bus reaches boarding stop
+                  </div>
+                </div>
+                <select
+                  className="ui-select"
+                  style={{ width: 140 }}
+                  value={savedData.preferredNotifyMin}
+                  onChange={(e) => onUpdateSavedData({ preferredNotifyMin: Number(e.target.value) })}
+                  aria-label="Arrival lead notification time"
+                >
+                  <option value={3}>3 min before</option>
+                  <option value={5}>5 min before</option>
+                  <option value={10}>10 min before</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+      </ContentGrid>
+
+      {/* Row 2: Notifications & Service Announcements (12 cols) */}
+      <ContentGrid>
+        <div className="col-span-12">
+          <div className="ui-card">
+            <SectionHeader
+              title={`Notifications & Service Announcements (${alerts.length})`}
+              subtitle="Corridor advisories and operational updates"
+              action={<Bell size={16} style={{ color: 'var(--saffron)' }} />}
+            />
+
+            {alerts.length === 0 ? (
+              <EmptyState
+                icon={<Bell size={18} />}
+                title="No Active Announcements"
+                description="No service advisories are currently reported for Lucknow corridors."
+              />
+            ) : (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                {alerts.map((al) => (
+                  <div
+                    key={al.alert_id}
+                    className={`alert ${
+                      al.severity === 'WARNING'
+                        ? 'alert--warning'
+                        : al.severity === 'SUCCESS'
+                        ? 'alert--success'
+                        : 'alert--info'
+                    }`}
+                  >
+                    <div style={{ flex: 1 }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
+                        <strong>{al.title}</strong>
+                        <span className="mono" style={{ fontSize: '0.74rem' }}>{al.corridor}</span>
+                      </div>
+                      <p style={{ marginTop: 2 }}>{al.description}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      </ContentGrid>
+
+      {/* Row 3: Commuter Feedback Form (12 cols) */}
+      <ContentGrid>
+        <div className="col-span-12">
+          <div className="ui-card">
+            <SectionHeader
+              title="Commuter Feedback"
+              subtitle="Report crowding, delays, or route suggestions (local prototype form)"
+              action={<MessageSquare size={16} style={{ color: 'var(--nawabi-green)' }} />}
+            />
+
+            {feedbackSubmitted ? (
+              <div className="alert alert--success" role="alert">
+                Feedback recorded locally for prototype evaluation. Thank you.
+              </div>
+            ) : (
+              <form
+                onSubmit={handleFeedbackSubmit}
+                style={{ display: 'flex', flexDirection: 'column', gap: 12, maxWidth: 720 }}
+              >
+                <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                  {(
+                    [
+                      ['CROWDING', 'Overcrowded Bus'],
+                      ['DELAY', 'Service Delay'],
+                      ['SUGGESTION', 'Route Suggestion'],
+                    ] as const
+                  ).map(([key, label]) => (
+                    <button
+                      key={key}
+                      type="button"
+                      className={`chip ${feedbackCategory === key ? 'active' : ''}`}
+                      onClick={() => setFeedbackCategory(key)}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
+
+                <div className="field-group">
+                  <label className="field-label" htmlFor="commuter-feedback">Details</label>
+                  <textarea
+                    id="commuter-feedback"
+                    className="ui-textarea"
+                    rows={3}
+                    placeholder="Describe stop, corridor, and time of observation…"
+                    value={feedbackComment}
+                    onChange={(e) => setFeedbackComment(e.target.value)}
+                  />
+                </div>
+
+                <div>
+                  <button
+                    type="submit"
+                    className="btn btn-primary"
+                    disabled={!feedbackComment.trim()}
+                  >
+                    Submit Feedback
+                  </button>
+                </div>
+              </form>
+            )}
+          </div>
+        </div>
+      </ContentGrid>
+    </PageContainer>
   );
 }

@@ -1,267 +1,309 @@
-import { useState, useEffect } from 'react';
-import type { JourneyPlanResponse, Stop } from '../../types';
+import { useMemo, useState } from 'react';
+import { ArrowUpDown, Bus, Footprints, Search, TrainFront } from 'lucide-react';
+import type { JourneyPlanResponse, Route } from '../../types';
+import { API_BASE_URL } from '../../apiConfig';
+import {
+  PageContainer,
+  PageHeader,
+  ContentGrid,
+  SectionHeader,
+  StatusBadge,
+  EmptyState,
+  ErrorState,
+  LoadingState,
+} from '../ui/LayoutPrimitives';
+import MapPanel, { type MapMarkerPin } from '../ui/MapPanel';
 
 interface JourneyPlannerProps {
   initialOrigin?: string;
   initialDestination?: string;
+  routes?: Route[];
   onTrackBus: (routeId: string) => void;
   onSaveRoute: (routeId: string) => void;
   isRouteSaved: (routeId: string) => boolean;
+  isProduction?: boolean;
 }
+
+type ModeFilter = 'all' | 'bus' | 'metro' | 'walk';
 
 export default function JourneyPlanner({
   initialOrigin = 'Charbagh Station',
   initialDestination = 'Munshi Pulia',
+  routes = [],
   onTrackBus,
   onSaveRoute,
   isRouteSaved,
+  isProduction = false,
 }: JourneyPlannerProps) {
   const [origin, setOrigin] = useState(initialOrigin);
   const [destination, setDestination] = useState(initialDestination);
+  const [modeFilter, setModeFilter] = useState<ModeFilter>('all');
   const [planResult, setPlanResult] = useState<JourneyPlanResponse | null>(null);
   const [isLoading, setIsLoading] = useState(false);
-  const [allStops, setAllStops] = useState<Stop[]>([]);
+  const [unavailableMsg, setUnavailableMsg] = useState<string | null>(null);
 
-  // Load stops for autocomplete / selector
-  useEffect(() => {
-    fetch('http://localhost:8000/api/passenger/stops')
-      .then((res) => res.json())
-      .then((data) => {
-        if (data.stops) setAllStops(data.stops);
-      })
-      .catch((err) => console.error(err));
-  }, []);
-
-  const searchJourneys = (orig: string, dest: string) => {
+  const searchJourneys = async (orig: string, dest: string) => {
     setIsLoading(true);
-    fetch(
-      `http://localhost:8000/api/passenger/journey-plan?origin=${encodeURIComponent(
-        orig
-      )}&destination=${encodeURIComponent(dest)}`
-    )
-      .then((res) => res.json())
-      .then((data: JourneyPlanResponse) => {
-        setPlanResult(data);
-      })
-      .catch((err) => console.error(err))
-      .finally(() => setIsLoading(false));
+    setUnavailableMsg(null);
+    try {
+      const res = await fetch(
+        `${API_BASE_URL}/api/passenger/journey-plan?origin=${encodeURIComponent(orig)}&destination=${encodeURIComponent(dest)}`
+      );
+      if (res.status === 503) {
+        const body = await res.json().catch(() => null);
+        setUnavailableMsg(
+          body?.message ||
+            'Verified public transit schedules are not connected. Journey calculation is unavailable.'
+        );
+        setPlanResult(null);
+        return;
+      }
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data: JourneyPlanResponse = await res.json();
+      setPlanResult(data);
+    } catch {
+      setUnavailableMsg('Unable to reach journey planning service.');
+    } finally {
+      setIsLoading(false);
+    }
   };
-
-  useEffect(() => {
-    searchJourneys(initialOrigin, initialDestination);
-  }, [initialOrigin, initialDestination]);
 
   const handleSwap = () => {
-    const temp = origin;
-    setOrigin(destination);
-    setDestination(temp);
-    searchJourneys(destination, temp);
+    const nextOrig = destination;
+    const nextDest = origin;
+    setOrigin(nextOrig);
+    setDestination(nextDest);
   };
 
+  // Match stops in loaded routes for map visualization when available
+  const mapPins = useMemo<MapMarkerPin[]>(() => {
+    const pins: MapMarkerPin[] = [];
+    const allStops = routes.flatMap((r) => r.stops);
+    const origMatch = allStops.find((s) =>
+      s.name.toLowerCase().includes(origin.trim().toLowerCase())
+    );
+    const destMatch = allStops.find((s) =>
+      s.name.toLowerCase().includes(destination.trim().toLowerCase())
+    );
+    if (origMatch) {
+      pins.push({
+        id: 'origin',
+        latitude: origMatch.latitude,
+        longitude: origMatch.longitude,
+        label: `A: ${origMatch.name}`,
+        tone: 'green',
+      });
+    }
+    if (destMatch) {
+      pins.push({
+        id: 'dest',
+        latitude: destMatch.latitude,
+        longitude: destMatch.longitude,
+        label: `B: ${destMatch.name}`,
+        tone: 'saffron',
+      });
+    }
+    return pins;
+  }, [routes, origin, destination]);
+
   return (
-    <div className="journey-planner-container">
-      {/* Search Header Card */}
-      <div className="card journey-search-box">
-        <h3 className="section-title-clean" style={{ marginBottom: '0.25rem' }}>
-          Lucknow Multi-Modal Journey Planner
-        </h3>
-        <p className="section-sub-clean" style={{ marginBottom: '1.25rem' }}>
-          Smart itinerary search with direct corridor ranking and Hazratganj interchange intelligence
-        </p>
+    <PageContainer>
+      <PageHeader
+        title="Multimodal Journey Planner"
+        subtitle="Plan city bus, metro, and walking connections across Lucknow"
+        actions={
+          <StatusBadge tone={isProduction ? 'gold' : 'teal'}>
+            {isProduction ? 'Schedule Source: Unavailable' : 'Development Preview'}
+          </StatusBadge>
+        }
+      />
 
-        <div className="journey-inputs-grid">
-          <div className="journey-input-wrapper">
-            <span className="input-dot green" />
-            <div style={{ flex: 1 }}>
-              <label className="input-label">FROM (BOARDING STOP / HUB)</label>
-              <input
-                type="text"
-                className="passenger-input-field"
-                value={origin}
-                onChange={(e) => setOrigin(e.target.value)}
-                placeholder="e.g. Charbagh Station"
-                list="stops-datalist"
-              />
-            </div>
-          </div>
+      {/* 5:7 Two-Column Workspace */}
+      <ContentGrid>
+        {/* Left 5 Columns: Search Controls & Route Alternatives */}
+        <div className="col-span-5" style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-4)' }}>
+          <div className="ui-card" style={{ height: 'auto' }}>
+            <SectionHeader
+              title="Route Search"
+              subtitle="Select origin, destination, and preferred modes"
+            />
 
-          <button
-            type="button"
-            className="btn-swap-stops"
-            onClick={handleSwap}
-            title="Swap Origin and Destination"
-          >
-            ⇅
-          </button>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-3)' }}>
+              <div className="field-group">
+                <label className="field-label" htmlFor="jp-origin">Origin Stop / Hub</label>
+                <input
+                  id="jp-origin"
+                  type="text"
+                  className="ui-input"
+                  value={origin}
+                  onChange={(e) => setOrigin(e.target.value)}
+                  placeholder="e.g. Charbagh Station"
+                />
+              </div>
 
-          <div className="journey-input-wrapper">
-            <span className="input-dot red" />
-            <div style={{ flex: 1 }}>
-              <label className="input-label">TO (DESTINATION STOP / HUB)</label>
-              <input
-                type="text"
-                className="passenger-input-field"
-                value={destination}
-                onChange={(e) => setDestination(e.target.value)}
-                placeholder="e.g. Munshi Pulia"
-                list="stops-datalist"
-              />
-            </div>
-          </div>
+              <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+                <button
+                  type="button"
+                  className="btn btn-secondary btn-sm"
+                  onClick={handleSwap}
+                  title="Swap origin and destination"
+                >
+                  <ArrowUpDown size={14} /> Swap
+                </button>
+              </div>
 
-          <datalist id="stops-datalist">
-            {allStops.map((s) => (
-              <option key={s.stop_id} value={s.name} />
-            ))}
-          </datalist>
+              <div className="field-group">
+                <label className="field-label" htmlFor="jp-dest">Destination Stop / Hub</label>
+                <input
+                  id="jp-dest"
+                  type="text"
+                  className="ui-input"
+                  value={destination}
+                  onChange={(e) => setDestination(e.target.value)}
+                  placeholder="e.g. Munshi Pulia"
+                />
+              </div>
 
-          <button
-            type="button"
-            className="btn-passenger-primary"
-            onClick={() => searchJourneys(origin, destination)}
-            disabled={isLoading}
-          >
-            {isLoading ? 'Finding Best Routes...' : 'Search Available Itineraries'}
-          </button>
-        </div>
-
-        {/* Quick Presets */}
-        <div className="planner-quick-presets">
-          <span style={{ fontSize: '0.75rem', color: '#94a3b8' }}>Popular corridors:</span>
-          <button
-            type="button"
-            className="preset-tiny-btn"
-            onClick={() => {
-              setOrigin('Charbagh Station');
-              setDestination('Munshi Pulia');
-              searchJourneys('Charbagh Station', 'Munshi Pulia');
-            }}
-          >
-            Charbagh &rarr; Munshi Pulia (Direct)
-          </button>
-          <button
-            type="button"
-            className="preset-tiny-btn"
-            onClick={() => {
-              setOrigin('Charbagh Station');
-              setDestination('Ekana Stadium');
-              searchJourneys('Charbagh Station', 'Ekana Stadium');
-            }}
-          >
-            Charbagh &rarr; Ekana Stadium (Interchange)
-          </button>
-          <button
-            type="button"
-            className="preset-tiny-btn"
-            onClick={() => {
-              setOrigin('Alambagh Terminal');
-              setDestination('Engineering College');
-              searchJourneys('Alambagh Terminal', 'Engineering College');
-            }}
-          >
-            Alambagh &rarr; Engg College
-          </button>
-        </div>
-      </div>
-
-      {/* Results Section */}
-      <div className="journey-results-section" style={{ marginTop: '1.5rem' }}>
-        <div className="results-header-row">
-          <h4 style={{ fontSize: '1rem', color: '#f8fafc', fontWeight: 700 }}>
-            Available Route Options ({planResult?.options.length || 0})
-          </h4>
-          <span className="sim-source-tag">LUCKNOW DEMO</span>
-        </div>
-
-        {isLoading ? (
-          <div className="card" style={{ padding: '2rem', textAlign: 'center', color: '#94a3b8' }}>
-            Calculating best bus combinations across Lucknow...
-          </div>
-        ) : planResult && planResult.options.length > 0 ? (
-          <div className="journey-cards-list">
-            {planResult.options.map((opt) => (
-              <div key={opt.journey_id} className="journey-option-card">
-                {/* Top Badge & Duration */}
-                <div className="journey-card-header">
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-                    <span className="journey-duration-number">{opt.total_duration_min} min</span>
-                    {opt.badge && <span className="journey-badge-pill">{opt.badge}</span>}
-                  </div>
-
-                  <div className="journey-fare-info">
-                    <span className="fare-tag">₹{opt.fare_inr}</span>
-                    <span
-                      className={`crowd-badge ${
-                        opt.crowd_level === 'HIGH'
-                          ? 'crowd-high'
-                          : opt.crowd_level === 'MODERATE'
-                          ? 'crowd-mid'
-                          : 'crowd-low'
-                      }`}
+              <div>
+                <div className="field-label" style={{ marginBottom: 6 }}>Transport Modes</div>
+                <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                  {(
+                    [
+                      { key: 'all', label: 'All', icon: null },
+                      { key: 'bus', label: 'Bus', icon: <Bus size={13} /> },
+                      { key: 'metro', label: 'Metro', icon: <TrainFront size={13} /> },
+                      { key: 'walk', label: 'Walk', icon: <Footprints size={13} /> },
+                    ] as const
+                  ).map((m) => (
+                    <button
+                      key={m.key}
+                      type="button"
+                      className={`chip ${modeFilter === m.key ? 'active' : ''}`}
+                      onClick={() => setModeFilter(m.key)}
                     >
-                      {opt.crowd_level === 'HIGH' ? 'Crowded' : opt.crowd_level === 'MODERATE' ? 'Moderate' : 'Seats Available'}
-                    </span>
-                  </div>
-                </div>
-
-                {/* Subtitle Details */}
-                <div className="journey-meta-sub">
-                  <span>{opt.transfers === 0 ? '✓ Direct Bus' : `⇄ ${opt.transfers} Transfer`}</span>
-                  <span>&bull;</span>
-                  <span>Walking ~{opt.walking_distance_m}m</span>
-                </div>
-
-                {/* Leg Breakdown Timeline */}
-                <div className="journey-legs-container">
-                  {opt.legs.map((leg, lIdx) => (
-                    <div key={lIdx} className="journey-leg-row">
-                      <div className="leg-indicator" style={{ background: leg.color }} />
-                      <div className="leg-details">
-                        <div className="leg-title-row">
-                          <span className="leg-route-badge" style={{ borderColor: leg.color }}>
-                            {leg.route_id}
-                          </span>
-                          <span className="leg-route-name">{leg.route_name.split(':')[0]}</span>
-                          <span className="leg-time-tag">~{leg.duration_min}m</span>
-                        </div>
-                        <div className="leg-stop-flow">
-                          <span>Board at: <strong>{leg.from_stop}</strong></span>
-                          <span> &rarr; </span>
-                          <span>Alight at: <strong>{leg.to_stop}</strong></span>
-                          <span style={{ color: '#94a3b8', fontSize: '0.75rem' }}> ({leg.stops_count} stops)</span>
-                        </div>
-                      </div>
-                    </div>
+                      {m.icon}
+                      {m.label}
+                    </button>
                   ))}
                 </div>
-
-                {/* Bottom Actions */}
-                <div className="journey-card-actions">
-                  <button
-                    type="button"
-                    className="btn-tiny-action"
-                    onClick={() => onTrackBus(opt.legs[0].route_id)}
-                  >
-                    📍 Track Bus on Live Map
-                  </button>
-
-                  <button
-                    type="button"
-                    className={`btn-tiny-action ${isRouteSaved(opt.legs[0].route_id) ? 'active' : ''}`}
-                    onClick={() => onSaveRoute(opt.legs[0].route_id)}
-                  >
-                    {isRouteSaved(opt.legs[0].route_id) ? '★ Saved' : '☆ Save Route'}
-                  </button>
-                </div>
               </div>
-            ))}
+
+              <button
+                type="button"
+                className="btn btn-primary"
+                onClick={() => searchJourneys(origin, destination)}
+                disabled={isLoading || !origin.trim() || !destination.trim()}
+                style={{ width: '100%', marginTop: 4 }}
+              >
+                <Search size={15} />
+                {isLoading ? 'Searching Itineraries…' : 'Find Journeys'}
+              </button>
+            </div>
           </div>
-        ) : (
-          <div className="card" style={{ padding: '2rem', textAlign: 'center', color: '#94a3b8' }}>
-            No routes found matching your query. Try searching &ldquo;Charbagh Station&rdquo; to &ldquo;Munshi Pulia&rdquo;.
+
+          {/* Results / Limitation Area */}
+          <div className="ui-card" style={{ flex: 1 }}>
+            <SectionHeader
+              title="Route Alternatives"
+              subtitle={
+                planResult
+                  ? `${planResult.options.length} itineraries found`
+                  : 'Timetable-verified journeys'
+              }
+            />
+
+            {isLoading ? (
+              <LoadingState label="Checking available corridors…" />
+            ) : unavailableMsg || isProduction ? (
+              <ErrorState
+                title="Verified Schedules Unavailable"
+                description={
+                  unavailableMsg ||
+                  'No validated GTFS schedule is loaded in production mode. Select stops to inspect geographic coverage on the map.'
+                }
+              />
+            ) : planResult && planResult.options.length > 0 ? (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+                {planResult.options.map((opt) => (
+                  <div
+                    key={opt.journey_id}
+                    style={{
+                      border: '1px solid var(--border)',
+                      borderRadius: 'var(--radius-md)',
+                      padding: 12,
+                      background: 'var(--pearl)',
+                    }}
+                  >
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                        <strong style={{ fontSize: '1.05rem' }}>{opt.total_duration_min} min</strong>
+                        {opt.badge && <StatusBadge tone="green">{opt.badge}</StatusBadge>}
+                      </div>
+                      <span className="mono" style={{ fontWeight: 700, color: 'var(--nawabi-green)' }}>
+                        ₹{opt.fare_inr}
+                      </span>
+                    </div>
+                    <div style={{ fontSize: '0.76rem', color: 'var(--text-secondary)', marginBottom: 8 }}>
+                      {opt.transfers === 0 ? 'Direct' : `${opt.transfers} transfer`} · Walk ~{opt.walking_distance_m} m
+                    </div>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: 6, marginBottom: 10 }}>
+                      {opt.legs.map((leg, i) => (
+                        <div key={i} style={{ fontSize: '0.78rem', paddingLeft: 8, borderLeft: `3px solid ${leg.color || 'var(--nawabi-green)'}` }}>
+                          <strong>{leg.route_id}</strong>: {leg.from_stop} → {leg.to_stop} ({leg.duration_min}m)
+                        </div>
+                      ))}
+                    </div>
+                    <div style={{ display: 'flex', gap: 8 }}>
+                      <button
+                        type="button"
+                        className="btn btn-secondary btn-sm"
+                        onClick={() => onTrackBus(opt.legs[0].route_id)}
+                      >
+                        Track Route
+                      </button>
+                      <button
+                        type="button"
+                        className="btn btn-ghost btn-sm"
+                        onClick={() => onSaveRoute(opt.legs[0].route_id)}
+                      >
+                        {isRouteSaved(opt.legs[0].route_id) ? '★ Saved' : '☆ Save'}
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <EmptyState
+                title="Enter Origin & Destination"
+                description={
+                  planResult?.message ||
+                  'Use the search panel to query available Lucknow transit corridors.'
+                }
+              />
+            )}
           </div>
-        )}
-      </div>
-    </div>
+        </div>
+
+        {/* Right 7 Columns: Interactive Map */}
+        <div className="col-span-7">
+          <MapPanel
+            routes={routes}
+            customPins={mapPins}
+            allowSimulation={!isProduction}
+            height={580}
+            footerLeft={
+              <span>
+                {mapPins.length > 0
+                  ? `Showing ${mapPins.map((p) => p.label).join(' · ')}`
+                  : 'Lucknow corridor map · Enter known stops to highlight endpoints'}
+              </span>
+            }
+            footerRight={
+              <StatusBadge tone="teal">Mode: {modeFilter.toUpperCase()}</StatusBadge>
+            }
+          />
+        </div>
+      </ContentGrid>
+    </PageContainer>
   );
 }

@@ -1,7 +1,16 @@
-import { useState, useEffect, useRef } from 'react';
-import L from 'leaflet';
-import 'leaflet/dist/leaflet.css';
-import type { Vehicle, Route, BusDetailResponse } from '../../types';
+import { useEffect, useState } from 'react';
+import { Bus, Clock, MapPin, Radio, ShieldCheck } from 'lucide-react';
+import type { BusDetailResponse, Route, Vehicle } from '../../types';
+import { API_BASE_URL } from '../../apiConfig';
+import {
+  PageContainer,
+  PageHeader,
+  SectionHeader,
+  StatusBadge,
+  EmptyState,
+  LoadingState,
+} from '../ui/LayoutPrimitives';
+import MapPanel from '../ui/MapPanel';
 
 interface LiveBusTrackingProps {
   vehicles: Vehicle[];
@@ -10,6 +19,9 @@ interface LiveBusTrackingProps {
   onSelectVehicle: (vehicleId: string) => void;
   onSaveRoute: (routeId: string) => void;
   isRouteSaved: (routeId: string) => boolean;
+  isProduction?: boolean;
+  lastUpdated?: string;
+  vehiclesUnavailable?: boolean;
 }
 
 export default function LiveBusTracking({
@@ -19,345 +31,279 @@ export default function LiveBusTracking({
   onSelectVehicle,
   onSaveRoute,
   isRouteSaved,
+  isProduction = false,
+  lastUpdated = 'Never',
+  vehiclesUnavailable = false,
 }: LiveBusTrackingProps) {
-  const mapContainerRef = useRef<HTMLDivElement | null>(null);
-  const mapInstanceRef = useRef<L.Map | null>(null);
-  const routeLayerGroupRef = useRef<L.LayerGroup | null>(null);
-  const vehicleLayerGroupRef = useRef<L.LayerGroup | null>(null);
-
   const [busDetails, setBusDetails] = useState<BusDetailResponse | null>(null);
   const [isLoadingDetails, setIsLoadingDetails] = useState(false);
 
-  // Initialize Map
+  const activeVehicle = vehicles.find((v) => v.vehicle_id === selectedVehicleId) || null;
+
   useEffect(() => {
-    if (!mapContainerRef.current || mapInstanceRef.current) return;
-
-    const map = L.map(mapContainerRef.current, {
-      center: [26.8467, 80.9462],
-      zoom: 12,
-      zoomControl: true,
-    });
-
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '&copy; OpenStreetMap | Rathniti Passenger Mobility',
-      maxZoom: 18,
-    }).addTo(map);
-
-    routeLayerGroupRef.current = L.layerGroup().addTo(map);
-    vehicleLayerGroupRef.current = L.layerGroup().addTo(map);
-
-    mapInstanceRef.current = map;
-
-    return () => {
-      map.remove();
-      mapInstanceRef.current = null;
-    };
-  }, []);
-
-  // Draw Routes and Stops
-  useEffect(() => {
-    const layer = routeLayerGroupRef.current;
-    if (!layer || routes.length === 0) return;
-
-    layer.clearLayers();
-
-    routes.forEach((route) => {
-      if (!route.stops || route.stops.length === 0) return;
-
-      const latlngs: [number, number][] = route.stops.map((s) => [s.latitude, s.longitude]);
-
-      const polyline = L.polyline(latlngs, {
-        color: route.color || '#3b82f6',
-        weight: 4,
-        opacity: 0.85,
-      });
-      polyline.addTo(layer);
-
-      route.stops.forEach((stop) => {
-        const stopCircle = L.circleMarker([stop.latitude, stop.longitude], {
-          radius: 5,
-          fillColor: '#ffffff',
-          color: route.color || '#3b82f6',
-          weight: 2,
-          fillOpacity: 1,
-        });
-
-        stopCircle.bindTooltip(`<b>${stop.name}</b>`, { direction: 'top' });
-        stopCircle.addTo(layer);
-      });
-    });
-  }, [routes]);
-
-  // Draw Vehicles
-  useEffect(() => {
-    const layer = vehicleLayerGroupRef.current;
-    if (!layer) return;
-
-    layer.clearLayers();
-
-    vehicles.forEach((v) => {
-      const isSelected = v.vehicle_id === selectedVehicleId;
-      const isSimulated = v.is_simulated !== false && v.source_type !== 'AUTHORIZED_LIVE' && v.source_type !== 'MANUAL_VERIFIED';
-      const statusColor =
-        v.status === 'IN_TRANSIT'
-          ? '#10b981'
-          : v.status === 'STOPPED'
-          ? '#f59e0b'
-          : '#94a3b8';
-
-      const customIcon = L.divIcon({
-        className: 'passenger-bus-marker',
-        html: `
-          <div style="
-            background: ${isSelected ? '#f59e0b' : '#0f172a'};
-            border: 2px solid ${isSelected ? '#ffffff' : statusColor};
-            box-shadow: 0 4px 12px rgba(0,0,0,0.6);
-            border-radius: 8px;
-            padding: 3px 6px;
-            color: ${isSelected ? '#070d1e' : '#ffffff'};
-            font-family: sans-serif;
-            font-size: 11px;
-            font-weight: 800;
-            display: flex;
-            align-items: center;
-            gap: 4px;
-            cursor: pointer;
-            transform: translate(-50%, -50%);
-          ">
-            <span>🚌</span>
-            <span>${v.vehicle_id}</span>
-            <span style="
-              background: ${isSimulated ? '#d97706' : '#10b981'};
-              color: #ffffff;
-              font-size: 8px;
-              padding: 1px 3px;
-              border-radius: 3px;
-              font-weight: 900;
-            ">${isSimulated ? 'SIM' : 'LIVE'}</span>
-          </div>
-        `,
-        iconSize: [75, 26],
-        iconAnchor: [37, 13],
-      });
-
-      const marker = L.marker([v.latitude, v.longitude], { icon: customIcon });
-      marker.on('click', () => {
-        onSelectVehicle(v.vehicle_id);
-      });
-
-      marker.addTo(layer);
-    });
-  }, [vehicles, selectedVehicleId, onSelectVehicle]);
-
-  // Fetch Bus Details when selected
-  useEffect(() => {
-    if (!selectedVehicleId) {
+    if (!selectedVehicleId || isProduction) {
       setBusDetails(null);
       return;
     }
 
-    let isMounted = true;
+    let mounted = true;
     setIsLoadingDetails(true);
-
-    fetch(`http://localhost:8000/api/passenger/bus/${selectedVehicleId}`)
+    fetch(`${API_BASE_URL}/api/passenger/bus/${encodeURIComponent(selectedVehicleId)}`)
       .then((res) => {
-        if (!res.ok) throw new Error('Failed to load bus details');
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return res.json();
       })
       .then((data: BusDetailResponse) => {
-        if (isMounted) setBusDetails(data);
+        if (mounted) setBusDetails(data);
       })
-      .catch((err) => {
-        console.error(err);
+      .catch(() => {
+        if (mounted) setBusDetails(null);
       })
       .finally(() => {
-        if (isMounted) setIsLoadingDetails(false);
+        if (mounted) setIsLoadingDetails(false);
       });
 
     return () => {
-      isMounted = false;
+      mounted = false;
     };
-  }, [selectedVehicleId]);
+  }, [selectedVehicleId, isProduction]);
 
-  const activeVehicle = vehicles.find((v) => v.vehicle_id === selectedVehicleId);
+  const statusTone = (status: Vehicle['status']) => {
+    if (status === 'IN_TRANSIT') return 'green';
+    if (status === 'STOPPED') return 'saffron';
+    if (status === 'MAINTENANCE') return 'error';
+    return 'gold';
+  };
 
   return (
-    <div className="passenger-tracking-container">
-      {/* Bus Selector Header Pills */}
-      <div className="tracking-header-selector">
-        <span style={{ fontSize: '0.82rem', fontWeight: 700, color: '#f8fafc' }}>
-          Select Bus to Track:
-        </span>
-        <div className="bus-pills-scroll">
-          {vehicles.map((v) => (
-            <button
-              key={v.vehicle_id}
-              type="button"
-              className={`bus-select-pill ${v.vehicle_id === selectedVehicleId ? 'active' : ''}`}
-              onClick={() => onSelectVehicle(v.vehicle_id)}
-            >
-              🚌 {v.vehicle_id} ({v.route_id.replace('ROUTE-LKO-', 'C-')})
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {/* Map Element */}
-      <div
-        className="passenger-map-frame"
-        ref={mapContainerRef}
-        style={{ height: '420px', width: '100%', borderRadius: '12px', overflow: 'hidden' }}
+    <PageContainer>
+      <PageHeader
+        title="Live Fleet Tracking"
+        subtitle="Inspect active vehicle records, coordinates, and corridor telemetry"
+        actions={
+          <>
+            <StatusBadge tone={isProduction ? 'gold' : 'saffron'} dot>
+              {isProduction ? 'Live Feed: Unavailable' : 'Simulation Active'}
+            </StatusBadge>
+            <StatusBadge tone="teal">
+              <Bus size={12} /> {vehicles.length} Vehicles
+            </StatusBadge>
+            <StatusBadge tone="neutral">
+              <Clock size={12} /> Updated: {lastUpdated}
+            </StatusBadge>
+          </>
+        }
       />
 
-      {/* Bus Details Bottom Sheet / Panel */}
-      {selectedVehicleId && (
-        <div className="bus-detail-bottom-sheet">
-          <div className="sheet-handle" />
+      {/* 3-Column Split View: Vehicle List (310px) | Map (flexible) | Detail Panel (290px) */}
+      <div className="live-track-grid">
+        {/* Left Column: Vehicle List */}
+        <div className="ui-card" style={{ padding: 'var(--space-4)' }}>
+          <SectionHeader
+            title="Fleet Vehicles"
+            subtitle={
+              vehiclesUnavailable || isProduction
+                ? 'Live telemetry unavailable'
+                : `${vehicles.length} units returned by API`
+            }
+          />
 
-          {isLoadingDetails && !busDetails ? (
-            <div style={{ padding: '1rem', textAlign: 'center', color: '#94a3b8' }}>
-              Loading live bus intelligence...
+          {vehicles.length === 0 ? (
+            <EmptyState
+              icon={<Radio size={18} />}
+              title="No Vehicles Available"
+              description={
+                isProduction
+                  ? 'Verified live vehicle records are unavailable in production mode until an authorized provider is connected.'
+                  : 'No vehicle records were returned by /api/vehicles.'
+              }
+            />
+          ) : (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 8, maxHeight: 500, overflowY: 'auto' }}>
+              {vehicles.map((v) => {
+                const isSelected = v.vehicle_id === selectedVehicleId;
+                const isSim = v.is_simulated !== false && v.source_type !== 'AUTHORIZED_LIVE';
+                return (
+                  <button
+                    key={v.vehicle_id}
+                    type="button"
+                    onClick={() => onSelectVehicle(v.vehicle_id)}
+                    style={{
+                      padding: '10px 12px',
+                      borderRadius: 'var(--radius-md)',
+                      background: isSelected ? 'rgba(49, 91, 70, 0.08)' : 'var(--pearl)',
+                      border: `1.5px solid ${isSelected ? 'var(--nawabi-green)' : 'var(--border-subtle)'}`,
+                      textAlign: 'left',
+                      width: '100%',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: 6,
+                    }}
+                  >
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+                      <span className="mono" style={{ fontWeight: 700, fontSize: '0.88rem' }}>
+                        {v.vehicle_id}
+                      </span>
+                      <StatusBadge tone={statusTone(v.status)}>
+                        {v.status.replace('_', ' ')}
+                      </StatusBadge>
+                    </div>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
+                      <span>{v.route_id || 'Unassigned'}</span>
+                      <StatusBadge tone={isSim ? 'gold' : 'green'}>
+                        {isSim ? 'SIMULATED' : 'LIVE'}
+                      </StatusBadge>
+                    </div>
+                  </button>
+                );
+              })}
             </div>
-          ) : busDetails ? (
-            <div className="sheet-content">
-              {/* Top Row: Vehicle ID, Status, and Save Route */}
-              <div className="sheet-header-row">
-                <div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-                    <h3 className="sheet-bus-id">🚌 {busDetails.vehicle_id}</h3>
-                    <span
-                      style={{
-                        fontSize: '0.68rem',
-                        fontWeight: 800,
-                        padding: '2px 6px',
-                        borderRadius: '4px',
-                        background: busDetails.data_source === 'SIMULATED' ? '#fef3c7' : '#d1fae5',
-                        color: busDetails.data_source === 'SIMULATED' ? '#92400e' : '#065f46',
-                        border: `1px solid ${busDetails.data_source === 'SIMULATED' ? '#f59e0b' : '#10b981'}`,
-                      }}
-                    >
-                      {busDetails.data_source === 'SIMULATED' ? '🟡 SIMULATED TELEMETRY' : '🟢 VERIFIED REAL AVL'}
-                    </span>
-                    <span
-                      className={`crowd-badge ${
-                        busDetails.crowd_level === 'HIGH'
-                          ? 'crowd-high'
-                          : busDetails.crowd_level === 'MODERATE'
-                          ? 'crowd-mid'
-                          : 'crowd-low'
-                      }`}
-                    >
-                      {busDetails.crowd_level === 'HIGH'
-                        ? '🔴 Heavy Crowd'
-                        : busDetails.crowd_level === 'MODERATE'
-                        ? '🟡 Moderate Seating'
-                        : '🟢 Plentiful Seats'}
-                    </span>
-                  </div>
-                  <p className="sheet-route-name">{busDetails.route_name}</p>
-                </div>
+          )}
+        </div>
 
-                <button
-                  type="button"
-                  className={`btn-save-route ${isRouteSaved(busDetails.route_id) ? 'saved' : ''}`}
-                  onClick={() => onSaveRoute(busDetails.route_id)}
-                >
-                  {isRouteSaved(busDetails.route_id) ? '★ Route Saved' : '☆ Save Route'}
-                </button>
+        {/* Center Column: Interactive Map */}
+        <div>
+          <MapPanel
+            routes={routes}
+            vehicles={vehicles}
+            selectedVehicleId={selectedVehicleId}
+            onSelectVehicle={onSelectVehicle}
+            allowSimulation={!isProduction}
+            height={540}
+            footerLeft={
+              <span>
+                {vehicles.length > 0
+                  ? `Plotting ${vehicles.filter((v) => Number.isFinite(v.latitude) && Number.isFinite(v.longitude)).length} vehicles with valid coordinates`
+                  : 'No vehicle coordinates available to plot'}
+              </span>
+            }
+            footerRight={
+              <StatusBadge tone={isProduction ? 'gold' : 'saffron'}>
+                {isProduction ? 'Live Data Unavailable' : 'SIMULATED Coordinates'}
+              </StatusBadge>
+            }
+          />
+        </div>
+
+        {/* Right Column: Selected Vehicle Detail Panel */}
+        <div className="ui-card live-track-detail-col" style={{ padding: 'var(--space-4)' }}>
+          <SectionHeader
+            title="Vehicle Details"
+            subtitle={activeVehicle ? activeVehicle.vehicle_id : 'Select a unit'}
+          />
+
+          {!activeVehicle ? (
+            <EmptyState
+              icon={<MapPin size={18} />}
+              title="No Vehicle Selected"
+              description="Select a vehicle from the list or map to inspect its coordinates, route, and provenance."
+            />
+          ) : isLoadingDetails ? (
+            <LoadingState label="Loading telemetry details…" />
+          ) : (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <span className="mono" style={{ fontSize: '1.1rem', fontWeight: 800 }}>
+                  {activeVehicle.vehicle_id}
+                </span>
+                <StatusBadge tone={statusTone(activeVehicle.status)}>
+                  {activeVehicle.status.replace('_', ' ')}
+                </StatusBadge>
               </div>
 
-              {/* Next Stop & Speed Row */}
-              <div className="sheet-eta-highlight">
-                <div className="eta-left">
-                  <span className="eta-label">NEXT STOP</span>
-                  <strong className="eta-stop-name">{busDetails.next_stop}</strong>
+              <div
+                style={{
+                  background: 'var(--pearl)',
+                  border: '1px solid var(--border-subtle)',
+                  borderRadius: 'var(--radius-md)',
+                  padding: 12,
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: 8,
+                  fontSize: '0.8rem',
+                }}
+              >
+                <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                  <span style={{ color: 'var(--text-secondary)' }}>Route</span>
+                  <strong className="mono">{activeVehicle.route_id}</strong>
                 </div>
-                <div className="eta-right">
-                  <span className="eta-minutes">ETA {busDetails.next_stop_eta_min} min</span>
-                  <span className="eta-speed">Speed: {busDetails.speed_kmph.toFixed(0)} km/h</span>
-                </div>
-              </div>
-
-              {/* Provenance & Prediction Mode Note */}
-              <div style={{
-                background: '#0b1329',
-                border: '1px solid #1e293b',
-                borderRadius: '8px',
-                padding: '6px 10px',
-                margin: '8px 0',
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                fontSize: '0.72rem',
-                color: '#94a3b8'
-              }}>
-                <span><b>Provenance:</b> {busDetails.data_source} &bull; LKO Metro</span>
-                <span><b>Prediction Basis:</b> {busDetails.data_source === 'SIMULATED' ? 'Corridor Simulation Heuristic' : 'Verified AVL Telemetry'}</span>
-              </div>
-
-              {/* Occupancy Intelligence Bar */}
-              <div className="sheet-occupancy-section">
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.8rem', marginBottom: '4px' }}>
-                  <span style={{ color: '#94a3b8' }}>Seat Occupancy</span>
-                  <span style={{ fontWeight: 'bold', color: '#f8fafc' }}>
-                    {busDetails.current_occupancy} / {busDetails.capacity} seats ({busDetails.available_seats} available)
+                <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                  <span style={{ color: 'var(--text-secondary)' }}>Coordinates</span>
+                  <span className="mono">
+                    {Number.isFinite(activeVehicle.latitude) && Number.isFinite(activeVehicle.longitude)
+                      ? `${activeVehicle.latitude.toFixed(4)}°N, ${activeVehicle.longitude.toFixed(4)}°E`
+                      : 'Unavailable'}
                   </span>
                 </div>
-                <div className="occupancy-progress-bar">
-                  <div
-                    className="occupancy-progress-fill"
-                    style={{
-                      width: `${Math.round((busDetails.current_occupancy / busDetails.capacity) * 100)}%`,
-                      background:
-                        busDetails.crowd_level === 'HIGH'
-                          ? '#fb7185'
-                          : busDetails.crowd_level === 'MODERATE'
-                          ? '#f59e0b'
-                          : '#10b981',
-                    }}
-                  />
+                <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                  <span style={{ color: 'var(--text-secondary)' }}>Speed</span>
+                  <span className="mono">{activeVehicle.speed_kmph.toFixed(1)} km/h</span>
+                </div>
+                <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                  <span style={{ color: 'var(--text-secondary)' }}>Last Updated</span>
+                  <span className="mono">
+                    {activeVehicle.last_updated
+                      ? new Date(activeVehicle.last_updated).toLocaleTimeString()
+                      : 'Unavailable'}
+                  </span>
+                </div>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <span style={{ color: 'var(--text-secondary)' }}>Provenance</span>
+                  <StatusBadge tone={activeVehicle.is_simulated !== false ? 'gold' : 'green'}>
+                    <ShieldCheck size={11} />
+                    {activeVehicle.data_source || 'SIMULATED'}
+                  </StatusBadge>
                 </div>
               </div>
 
-              {/* Crowded Alternative Advice */}
-              {busDetails.alternative_recommendation && (
-                <div className="crowd-tip-box">
-                  <span className="tip-icon">💡</span>
-                  <span>{busDetails.alternative_recommendation}</span>
-                </div>
+              {busDetails && (
+                <>
+                  <div
+                    style={{
+                      background: 'rgba(49, 91, 70, 0.06)',
+                      border: '1px solid rgba(49, 91, 70, 0.2)',
+                      borderRadius: 'var(--radius-md)',
+                      padding: 10,
+                    }}
+                  >
+                    <div style={{ fontSize: '0.7rem', fontWeight: 700, color: 'var(--text-muted)' }}>NEXT STOP</div>
+                    <div style={{ fontWeight: 700, fontSize: '0.9rem' }}>{busDetails.next_stop}</div>
+                    <div className="mono" style={{ fontSize: '0.78rem', color: 'var(--saffron)', fontWeight: 700 }}>
+                      ETA ~{busDetails.next_stop_eta_min} min
+                    </div>
+                  </div>
+
+                  <div>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.76rem', marginBottom: 4 }}>
+                      <span style={{ color: 'var(--text-secondary)' }}>Occupancy</span>
+                      <span className="mono">
+                        {busDetails.current_occupancy}/{busDetails.capacity}
+                      </span>
+                    </div>
+                    <div className="progress-bar">
+                      <div
+                        className="progress-bar__fill"
+                        style={{
+                          width: `${Math.min(100, Math.round((busDetails.current_occupancy / busDetails.capacity) * 100))}%`,
+                        }}
+                      />
+                    </div>
+                  </div>
+                </>
               )}
 
-              {/* Upcoming Stops List */}
-              <div className="sheet-upcoming-stops">
-                <h4 style={{ fontSize: '0.82rem', color: '#94a3b8', textTransform: 'uppercase', marginBottom: '0.5rem' }}>
-                  Approaching Stops Along Corridor
-                </h4>
-                <div className="upcoming-stops-timeline">
-                  {busDetails.upcoming_stops.map((stop, idx) => (
-                    <div key={stop.stop_id} className="timeline-stop-item">
-                      <div className="timeline-dot-wrapper">
-                        <span className={`timeline-dot ${idx === 0 ? 'next' : ''}`} />
-                        {idx < busDetails.upcoming_stops.length - 1 && <span className="timeline-line" />}
-                      </div>
-                      <div className="timeline-stop-text">
-                        <span className="timeline-stop-name">{stop.name}</span>
-                        <span className="timeline-stop-eta">~{stop.eta_min} min</span>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
+              <button
+                type="button"
+                className="btn btn-secondary btn-sm"
+                onClick={() => onSaveRoute(activeVehicle.route_id)}
+                style={{ width: '100%' }}
+              >
+                {isRouteSaved(activeVehicle.route_id) ? '★ Route Saved' : '☆ Save Corridor'}
+              </button>
             </div>
-          ) : null}
+          )}
         </div>
-      )}
-
-      {/* Quick Summary Pill when no bus selected */}
-      {!selectedVehicleId && activeVehicle && (
-        <div className="select-prompt-pill">
-          Tap any bus marker on the map to view real-time arrival estimates and seating capacity
-        </div>
-      )}
-    </div>
+      </div>
+    </PageContainer>
   );
 }

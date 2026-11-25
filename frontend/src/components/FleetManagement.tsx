@@ -193,7 +193,11 @@ export default function FleetManagement({
 
                   {/* Source */}
                   <td>
-                    <span className="sim-source-tag">{v.data_source}</span>
+                    <span className="sim-source-tag">{v.provenance?.provider_name ?? v.source_name ?? v.data_source}</span>
+                    <small style={{ display: 'block', color: 'var(--text-secondary)' }}>
+                      {v.provenance?.freshness ?? 'UNKNOWN'} · {v.provenance?.verification_status ?? 'UNKNOWN'}
+                      <br />Updated: {v.provenance?.recorded_at ? new Date(v.provenance.recorded_at).toLocaleString() : 'Unavailable'}
+                    </small>
                   </td>
 
                   {/* Actions */}

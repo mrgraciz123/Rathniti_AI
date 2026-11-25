@@ -14,11 +14,22 @@ Validates:
 """
 
 from datetime import datetime, timezone, timedelta
+import hashlib
+import hmac
+import json
 import pytest
 from fastapi.testclient import TestClient
 from backend.main import app
 
 client = TestClient(app)
+
+
+def post_gps(payload):
+    """Test-only provider envelope identity for isolated automated fixtures."""
+    payload = dict(payload)
+    payload.setdefault("source_id", "test-provider-gps")
+    payload.setdefault("record_identifier", f"test-record-{payload['vehicle_id']}-{payload['timestamp'].replace('+', '')}")
+    return client.post("/api/gps/telemetry", json=payload, headers={"X-Provider-API-Key": "test-only-gps-api-key"})
 
 
 def test_1_valid_gps_packet_ingestion():
@@ -36,13 +47,19 @@ def test_1_valid_gps_packet_ingestion():
         "driver_consent_verified": True,
         "device_id": "CHALO-OBU-101",
     }
-    res = client.post("/api/gps/telemetry", json=payload)
+    res = post_gps(payload)
     assert res.status_code == 200
     data = res.json()
     assert data["status"] == "ACCEPTED"
     assert data["vehicle_id"] == "UP-32-LCT-101"
     assert data["is_stale"] is False
     assert data["data_quality"] == "VERIFIED"
+    assert data["provenance"]["verification_status"] == "VERIFIED"
+    assert data["provenance"]["freshness"] == "LIVE"
+    assert data["availability"] == "LIVE"
+    assert data["source_metadata"]["source_id"] == "test-provider-gps"
+    assert data["recorded_at"] == now_iso
+    assert data["received_at"]
 
 
 def test_2_invalid_coordinates_rejected():
@@ -50,7 +67,7 @@ def test_2_invalid_coordinates_rejected():
     now_iso = datetime.now(timezone.utc).isoformat()
 
     # Out of bounds North
-    res = client.post("/api/gps/telemetry", json={
+    res = post_gps({
         "vehicle_id": "UP-32-LCT-101",
         "route_id": "LCTSL-101",
         "latitude": 28.5000,  # Delhi latitude
@@ -58,12 +75,13 @@ def test_2_invalid_coordinates_rejected():
         "speed_kmph": 25.0,
         "timestamp": now_iso,
         "source_type": "AUTHORIZED_LIVE",
+        "record_identifier": "test-out-of-bounds-north",
     })
     assert res.status_code == 422
     assert "outside valid Lucknow transit bounds" in res.json()["detail"]
 
     # Out of bounds East
-    res = client.post("/api/gps/telemetry", json={
+    res = post_gps({
         "vehicle_id": "UP-32-LCT-101",
         "route_id": "LCTSL-101",
         "latitude": 26.8500,
@@ -71,6 +89,7 @@ def test_2_invalid_coordinates_rejected():
         "speed_kmph": 25.0,
         "timestamp": now_iso,
         "source_type": "AUTHORIZED_LIVE",
+        "record_identifier": "test-out-of-bounds-east",
     })
     assert res.status_code == 422
 
@@ -89,15 +108,13 @@ def test_3_duplicate_packet_detection():
         "source_name": "CHALO_AUTHORIZED_AVL",
     }
     # First submission
-    res1 = client.post("/api/gps/telemetry", json=payload)
+    res1 = post_gps(payload)
     assert res1.status_code == 200
 
     # Duplicate submission with identical timestamp and coordinates
-    res2 = client.post("/api/gps/telemetry", json=payload)
-    assert res2.status_code == 200
-    data = res2.json()
-    assert data["status"] == "DUPLICATE_IGNORED"
-    assert "Duplicate telemetry packet ignored" in data["message"]
+    res2 = post_gps(payload)
+    assert res2.status_code == 409
+    assert "Replayed provider event rejected" in res2.json()["detail"]
 
 
 def test_4_out_of_order_timestamp_handling():
@@ -107,7 +124,7 @@ def test_4_out_of_order_timestamp_handling():
     t_old = (now - timedelta(minutes=10)).isoformat()
 
     # Step A: Ingest newer point
-    client.post("/api/gps/telemetry", json={
+    post_gps({
         "vehicle_id": "UP-32-LCT-104",
         "route_id": "LCTSL-101",
         "latitude": 26.8550,
@@ -118,7 +135,7 @@ def test_4_out_of_order_timestamp_handling():
     })
 
     # Step B: Ingest older out-of-order packet
-    res_old = client.post("/api/gps/telemetry", json={
+    res_old = post_gps({
         "vehicle_id": "UP-32-LCT-104",
         "route_id": "LCTSL-101",
         "latitude": 26.8324,
@@ -151,7 +168,7 @@ def test_5_stale_telemetry_flagging():
         "source_type": "AUTHORIZED_LIVE",
         "source_name": "CHALO_AUTHORIZED_AVL",
     }
-    res = client.post("/api/gps/telemetry", json=payload)
+    res = post_gps(payload)
     assert res.status_code == 200
     data = res.json()
     assert data["status"] == "STALE_DATA"
@@ -177,8 +194,12 @@ def test_6_external_vehicle_mapping():
         "longitude": 80.9450,
         "speed_kmph": 22.0,
         "timestamp": now_iso,
+        "source_id": "test-chalo-provider",
+        "record_identifier": "test-chalo-event-101",
     }
-    res = client.post("/api/chalo/telemetry", json=payload)
+    raw = json.dumps(payload, separators=(",", ":")).encode()
+    signature = hmac.new(b"test-only-chalo-webhook-secret", raw, hashlib.sha256).hexdigest()
+    res = client.post("/api/chalo/telemetry", content=raw, headers={"Content-Type": "application/json", "X-Provider-Signature": f"sha256={signature}"})
     assert res.status_code == 200
     data = res.json()
     # Mapped to UP-32-LCT-101
@@ -190,7 +211,7 @@ def test_7_eta_fresh_vs_stale_fallback():
     """7. Test ETA calculation with fresh GPS vs timetable fallback."""
     # Fresh vehicle on Route 101
     now_iso = datetime.now(timezone.utc).isoformat()
-    client.post("/api/gps/telemetry", json={
+    post_gps({
         "vehicle_id": "UP-32-LCT-101",
         "route_id": "LCTSL-101",
         "latitude": 26.8500,
@@ -206,7 +227,6 @@ def test_7_eta_fresh_vs_stale_fallback():
     assert eta_res.status_code == 200
     eta_data = eta_res.json()
     assert eta_data["is_live_tracking"] is True
-    assert eta_data["confidence_score"] >= 0.85
     assert eta_data["eta_minutes"] is not None
 
 

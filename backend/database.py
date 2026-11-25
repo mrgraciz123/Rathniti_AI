@@ -5,16 +5,40 @@ Phase 2: Source-Aware Ingestion System & LCTSL Official Route Persistence.
 
 from pathlib import Path
 from datetime import datetime, timezone
-from sqlalchemy import create_engine, Column, String, Float, Integer, Boolean, ForeignKey
+import os
+from sqlalchemy.engine import make_url
+from sqlalchemy import create_engine, Column, String, Float, Integer, Boolean, ForeignKey, UniqueConstraint, Index
 from sqlalchemy.orm import declarative_base, sessionmaker
+from sqlalchemy.pool import StaticPool
+from backend.runtime_config import get_runtime_environment
 
-DB_PATH = Path(__file__).resolve().parent / "rathniti.db"
-DATABASE_URL = f"sqlite:///{DB_PATH}"
+_BACKEND_DIR = Path(__file__).resolve().parent
+_RUNTIME_ENV = get_runtime_environment()
+_DEFAULT_DATABASES = {
+    "development": f"sqlite:///{_BACKEND_DIR / 'rathniti.db'}",
+    "testing": f"sqlite:///{_BACKEND_DIR / 'rathniti-test.db'}",
+    "production": f"sqlite:///{_BACKEND_DIR / 'rathniti-production.db'}",
+}
+DATABASE_URL = os.getenv("RATHNITI_DATABASE_URL", _DEFAULT_DATABASES[_RUNTIME_ENV])
+_DATABASE_URL_OBJECT = make_url(DATABASE_URL)
+if _RUNTIME_ENV == "production" and _DATABASE_URL_OBJECT.get_backend_name() == "sqlite":
+    _production_db = Path(_DATABASE_URL_OBJECT.database or "").resolve()
+    _demo_db = (_BACKEND_DIR / "rathniti.db").resolve()
+    if _production_db == _demo_db:
+        raise RuntimeError("Production database must not use the development/demo SQLite file.")
 
-engine = create_engine(
-    DATABASE_URL,
-    connect_args={"check_same_thread": False},
+DB_PATH = (
+    Path(_DATABASE_URL_OBJECT.database).resolve()
+    if _DATABASE_URL_OBJECT.get_backend_name() == "sqlite" and _DATABASE_URL_OBJECT.database
+    else None
 )
+_ENGINE_OPTIONS = {}
+if _DATABASE_URL_OBJECT.get_backend_name() == "sqlite":
+    _ENGINE_OPTIONS["connect_args"] = {"check_same_thread": False}
+if _RUNTIME_ENV == "testing" and _DATABASE_URL_OBJECT.database in (None, "", ":memory:"):
+    _ENGINE_OPTIONS["poolclass"] = StaticPool
+
+engine = create_engine(DATABASE_URL, **_ENGINE_OPTIONS)
 
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 Base = declarative_base()
@@ -128,6 +152,32 @@ class VehicleLocationHistoryDB(Base):
     source_name = Column(String, default="GPS_INGESTION_SERVICE", nullable=False)
 
 
+class GPSProviderEventDB(Base):
+    """Append-only, provenance-complete provider GPS history with durable deduplication."""
+    __tablename__ = "gps_provider_events"
+    __table_args__ = (
+        UniqueConstraint("provider_id", "provider_event_id", name="uq_gps_provider_event"),
+        Index("ix_gps_provider_events_vehicle_recorded", "vehicle_id", "provider_recorded_at"),
+    )
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    vehicle_id = Column(String, nullable=False)
+    provider_id = Column(String, nullable=False)
+    provider_name = Column(String, nullable=True)
+    provider_event_id = Column(String, nullable=False)
+    latitude = Column(Float, nullable=False)
+    longitude = Column(Float, nullable=False)
+    accuracy_meters = Column(Float, nullable=True)
+    speed_kmph = Column(Float, nullable=False)
+    provider_recorded_at = Column(String, nullable=False)
+    server_received_at = Column(String, nullable=False)
+    processed_at = Column(String, nullable=False)
+    verification_status = Column(String, nullable=False)
+    freshness_status = Column(String, nullable=False)
+    data_quality_status = Column(String, nullable=False)
+    geographic_coverage = Column(String, nullable=True)
+
+
 class DemandSurveyDB(Base):
     """Privacy-conscious passenger boarding records without personal data (Phase 6)."""
     __tablename__ = "demand_surveys"
@@ -181,7 +231,7 @@ class ChaloVehicleMappingDB(Base):
 def _migrate_tables():
     """Adds missing columns dynamically to existing SQLite tables."""
     import sqlite3
-    if not DB_PATH.exists():
+    if DB_PATH is None or not DB_PATH.exists():
         return
     conn = sqlite3.connect(DB_PATH)
     try:
@@ -232,9 +282,17 @@ def _migrate_tables():
 
 
 def init_db():
-    """Initializes tables and seeds LCTSL official and simulated demo data."""
-    _migrate_tables()
+    """Create schemas; only explicit dev/test environments may seed demo records."""
+    if _RUNTIME_ENV != "production":
+        _migrate_tables()
+    # Register LTDE Canonical Transit Data Models on Base metadata
+    import backend.transit_data.models  # noqa: F401
+    # Register M3 Walking Network Models on Base metadata
+    import backend.walking.models  # noqa: F401
     Base.metadata.create_all(bind=engine)
+    if _RUNTIME_ENV == "production":
+        # Production begins empty. A provider adapter must explicitly ingest verified data.
+        return
     session = SessionLocal()
     try:
         # Seed Routes (including official LCTSL Route 101)
@@ -274,7 +332,7 @@ def init_db():
                 session.add_all(lctsl_stops)
                 session.commit()
 
-        if session.query(RouteDB).count() == 0:
+        if not session.query(RouteDB).filter(RouteDB.route_id == "ROUTE-LKO-101").first():
             routes_data = [
                 # Official LCTSL Route 101 (Verified Public Data)
                 RouteDB(
@@ -339,11 +397,14 @@ def init_db():
                     is_simulated=True,
                 ),
             ]
-            session.add_all(routes_data)
+            session.add_all(
+                route for route in routes_data
+                if not session.query(RouteDB).filter(RouteDB.route_id == route.route_id).first()
+            )
             session.commit()
 
         # Seed Stops (including Official LCTSL Route 101 stops)
-        if session.query(StopDB).count() == 0:
+        if not session.query(StopDB).filter(StopDB.stop_id == "ST-101-1").first():
             stops_data = [
                 # Verified LCTSL Route 101 stops
                 StopDB(stop_id="LCTSL-101-1", route_id="LCTSL-101", name="Charbagh Bus Station", sequence=1, latitude=26.8324, longitude=80.9220, source_type="OFFICIAL_STATIC", source_name="LCTSL_CITYBUS_PORTAL", is_simulated=False),
@@ -375,7 +436,10 @@ def init_db():
                 StopDB(stop_id="ST-308-3", route_id="ROUTE-LKO-308", name="Polytechnic Chauraha", sequence=3, latitude=26.8740, longitude=80.9850),
                 StopDB(stop_id="ST-308-4", route_id="ROUTE-LKO-308", name="Engineering College", sequence=4, latitude=26.9150, longitude=80.9420),
             ]
-            session.add_all(stops_data)
+            session.add_all(
+                stop for stop in stops_data
+                if not session.query(StopDB).filter(StopDB.stop_id == stop.stop_id).first()
+            )
             session.commit()
 
         # Seed Vehicles (RTH-101 to RTH-105)

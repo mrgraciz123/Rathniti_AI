@@ -21,6 +21,13 @@ from backend.main import app
 client = TestClient(app)
 
 
+def post_gps(payload):
+    payload = dict(payload)
+    payload.setdefault("source_id", "test-lctsl-provider")
+    payload.setdefault("record_identifier", f"test-event-{payload['vehicle_id']}-{payload['timestamp'].replace('+', '')}")
+    return client.post("/api/gps/telemetry", json=payload, headers={"X-Provider-API-Key": "test-only-lctsl-api-key"})
+
+
 def test_import_official_route_information():
     """1. Test official LCTSL Route 101 timetable and route metadata."""
     res = client.get("/api/routes/101/timetable")
@@ -68,7 +75,7 @@ def test_real_gps_ingestion():
         "driver_consent_verified": True,
         "device_id": "AVL-BOX-901",
     }
-    res = client.post("/api/gps/telemetry", json=payload)
+    res = post_gps(payload)
     assert res.status_code == 200
     data = res.json()
     assert data["status"] == "ACCEPTED"
@@ -91,7 +98,7 @@ def test_stale_telemetry_detection():
         "source_name": "LCTSL_AVL_GATEWAY",
         "driver_consent_verified": True,
     }
-    res = client.post("/api/gps/telemetry", json=payload)
+    res = post_gps(payload)
     assert res.status_code == 200
     data = res.json()
     assert data["status"] == "STALE_DATA"
@@ -113,7 +120,7 @@ def test_vehicle_to_route_mapping():
         "source_name": "LCTSL_AVL_GATEWAY",
         "driver_consent_verified": True,
     }
-    res = client.post("/api/gps/telemetry", json=payload)
+    res = post_gps(payload)
     assert res.status_code == 200
     data = res.json()
     assert data["mapped_stop_id"] == "LCTSL-101-4"  # Hazratganj Chauraha

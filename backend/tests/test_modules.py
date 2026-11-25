@@ -19,7 +19,7 @@ def test_health_check_returns_sqlite_persistence():
     assert response.status_code == 200
     data = response.json()
     assert data["status"] == "healthy"
-    assert data["mode"] == "SIMULATED"
+    assert data["mode"] == "testing"
     assert data["persistence"] == "SQLite"
 
 

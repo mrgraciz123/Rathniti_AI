@@ -213,7 +213,13 @@ class AuthorizedChaloConnector(ChaloConnector):
         finally:
             session.close()
 
-        timestamp = packet.get("timestamp") or packet.get("recorded_at") or get_current_iso_time()
+        timestamp = packet.get("timestamp") or packet.get("recorded_at")
+        if not timestamp:
+            raise ValueError("Chalo telemetry packet is incomplete: provider timestamp is required.")
+        source_id = packet.get("source_id")
+        record_identifier = packet.get("record_identifier") or packet.get("event_id")
+        if not source_id or not record_identifier:
+            raise ValueError("Chalo telemetry packet requires provider source_id and record_identifier.")
         speed = float(packet.get("speed_kmph") or packet.get("speed", 0.0))
         lat = float(packet.get("latitude") or packet.get("lat"))
         lon = float(packet.get("longitude") or packet.get("lon"))
@@ -228,15 +234,23 @@ class AuthorizedChaloConnector(ChaloConnector):
             source_type="AUTHORIZED_LIVE",
             source_name="CHALO_AUTHORIZED_AVL",
             driver_consent_verified=True,
-            device_id=packet.get("device_id") or "CHALO-OBU",
+            device_id=packet.get("device_id"),
+            source_id=source_id,
+            record_identifier=record_identifier,
         )
 
-    def ingest_packet(self, packet: dict) -> GPSLocationResponse:
+    def ingest_packet(self, packet: dict, *, provider_verified: bool = False,
+                      provider_name: str | None = None, geographic_coverage: dict | None = None,
+                      server_received_at: datetime | None = None) -> GPSLocationResponse:
         """Parses and ingests a single Chalo telemetry packet through GPSService."""
         from backend.gps_service import gps_service
         try:
             payload = self.parse_chalo_packet(packet)
-            res = gps_service.ingest_telemetry(payload)
+            if provider_verified:
+                payload = payload.model_copy(update={"source_type": "AUTHORIZED_LIVE", "source_name": provider_name})
+            res = gps_service.ingest_telemetry(payload, provider_verified=provider_verified,
+                provider_name=provider_name, geographic_coverage=geographic_coverage,
+                server_received_at=server_received_at)
             self._last_sync = get_current_iso_time()
             self._packets_processed += 1
             self._consecutive_failures = 0
