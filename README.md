@@ -1,187 +1,147 @@
-# Rathniti AI — Urban Mobility Intelligence Platform
+# Rathniti AI
 
-Welcome to **Rathniti AI**, a local-first, simulation-first urban public transport intelligence and fleet optimization platform focused on Lucknow metropolitan transit corridors.
+**Tehzeeb in Every Journey • Unified Urban Mobility Intelligence**
 
-> **⚠️ SAFETY & ETHICAL PRINCIPLES**  
-> - **Simulated Data Mode:** All vehicle telemetry, GPS coordinates, passenger loads, and headway metrics are synthetic simulation records for Lucknow.  
-> - **Zero Budget (₹0):** Built entirely with free, local tools (SQLite, FastAPI, React, Leaflet, OpenStreetMap, Recharts). No paid cloud services or paid APIs.  
-> - **Advisory Decision Support:** Zero automatic vehicle control and zero connection to real emergency services.  
-> - **Non-Intrusive Chalo Integration Adapter:** Operates via a modular interface with synthetic GTFS-RT demo telemetry. Strictly respects platform terms without scraping or unauthorized API calls; live feeds require enterprise partner credentials.
+*Building Lucknow's Data-First Multimodal Public Transport & Fleet Intelligence Platform*
 
 ---
 
-## 🚀 Quick Start Guide (Windows PowerShell)
+## 🌍 The Vision
 
-Follow these exact steps in Windows PowerShell to run and test the complete prototype locally on your laptop.
+**Static timetables** organize schedules.  
+**Live telemetry** tracks vehicles.  
+**Rathniti AI** unifies the journey.
 
-### 1. Prerequisites Check
+**Rathniti AI** is a local-first, simulation-first urban public transport intelligence and fleet optimization platform designed for Lucknow metropolitan transit corridors (LCTSL buses, Lucknow Metro, and pedestrian walking networks).
 
-Make sure you have Python, Node.js, and npm installed:
-
-```powershell
-python --version
-node -v
-npm -v
-```
+Instead of fragmented bus timetables, isolated GPS feeds, and disconnected commuter tools, Rathniti AI brings together a **passenger experience (*Safar*)** and an **operator command suite (*Sanchaalan*)** on a single verified-provenance data layer — built with the **Awadhi Botanical** design identity.
 
 ---
 
-### 2. Backend Setup & Startup (Terminal 1)
+## ⚡ Why Rathniti AI?
 
-1. Open a PowerShell terminal in the project root: `d:\SaathiRide\Rathniti_Antigravity_Bootstrap`.
-2. Activate the virtual environment:
-   ```powershell
-   .venv\Scripts\Activate.ps1
-   ```
-   *(If PowerShell displays an execution policy error, run `.venv\Scripts\python` directly without activating).*
+### 🚌 Passengers (*Safar*)
+- **Map-First Home**: Immediate view of nearby corridors, stops, and departures
+- **Multimodal Journey Planner**: Bus, metro, and walking connections in one workspace
+- **Live Fleet Tracking**: 3-column split map with real-time coordinates and provenance tags
+- **Meri Sawari**: Saved corridors, commute preferences, alerts, and commuter feedback
+- **Harit Safar**: Sustainability insights, walking challenges, and modal-shift education
 
-3. Explicitly select the local development environment (synthetic data is for development only):
-   ```powershell
-   $env:RATHNITI_ENV = "development"
-   ```
+### 🖥️ Transit Operators (*Sanchaalan*)
+- **Fleet Overview**: Compact KPIs, network map, active incidents, and corridor performance
+- **Live Fleet & Dispatch**: Vehicle registry table paired with live map inspection and editing
+- **Fleet Optimisation**: Proportional-headway allocation with before/after wait comparisons
+- **Route Analytics**: Hourly passenger demand vs. seating capacity and headway charts
+- **Data & Sources**: Structured provenance tables for partner adapters and OSM graphs
 
-4. Start the FastAPI backend server:
-   ```powershell
-   .venv\Scripts\uvicorn backend.main:app --reload --port 8000
-   ```
-
-5. **Expected Output:**
-   ```text
-   INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
-   INFO:     Started reloader process [...]
-   INFO:     Application startup complete.
-   ```
-
-6. Available Endpoints:
-   - `GET  /health` & `GET /api/health` &mdash; System status & SQLite persistence readiness.
-   - `GET  /vehicles` & `GET /api/vehicles` &mdash; 5 simulated vehicles (RTH-101 to RTH-105).
-   - `PUT  /vehicles/{id}` & `PUT /api/vehicles/{id}` &mdash; Update vehicle assignment, status, speed, or coordinates.
-   - `POST /vehicles/reset` & `POST /api/vehicles/reset` &mdash; Reset fleet to Lucknow baseline.
-   - `GET  /routes` & `GET /api/routes` &mdash; Lucknow transit corridors with sequential stops.
-   - `GET  /demand` & `GET /api/demand` &mdash; Simulated passenger loads by corridor (peak vs off-peak).
-   - `POST /optimize` & `POST /api/optimize` &mdash; Fleet optimization solver (before/after comparisons & explanations).
-   - `POST /optimize/apply` & `POST /api/optimize/apply` &mdash; Apply recommendations directly to the active fleet.
-   - `GET  /chalo/status` & `GET /api/chalo/status` &mdash; Chalo adapter provider, sync status, and auth config.
-   - `POST /chalo/provider` & `POST /api/chalo/provider` &mdash; Toggle provider (MOCK vs OFFICIAL_API).
-   - `POST /chalo/sync` & `POST /api/chalo/sync` &mdash; Ingest and normalize transit telemetry.
-   - `POST /simulation/tick` & `POST /api/simulation/tick` &mdash; Advance simulated vehicle positions along corridors.
-   - `GET  /api/passenger/routes` &mdash; Passenger-accessible transit corridors & stop sequences.
-   - `GET  /api/passenger/stops` &mdash; All monitored Lucknow transit stops with GPS coordinates.
-   - `GET  /api/passenger/nearby` &mdash; Nearby bus stops & approaching vehicles with ETA countdowns.
-   - `GET  /api/passenger/journey-plan` &mdash; Ranked multi-leg itineraries with interchange intelligence.
-   - `GET  /api/passenger/bus/{id}` &mdash; Live telemetry, occupancy breakdown, upcoming stops, & crowd alternatives.
-   - `GET  /api/passenger/occupancy` &mdash; Seating capacity, occupancy levels (Low/Moderate/High), & crowd warnings.
-   - `GET  /api/passenger/alerts` &mdash; Real-time commuter service announcements & corridor advisories.
+### 🏛️ City & Mobility Authorities
+- **Strict Data Provenance**: Every record is explicitly tagged (`OFFICIAL_STATIC`, `AUTHORIZED_LIVE`, `OSM_DERIVED`, or `SIMULATED`)
+- **Production Isolation**: Defaults safely to `production` mode (`UNAVAILABLE`) until authorized live feeds are connected
+- **Advisory-Only Control**: Zero autonomous dispatch or live vehicle override; human review required
+- **Zero-Budget Infrastructure**: 100% local open-source stack (`₹0` cloud/API cost)
 
 ---
 
-### Production data isolation
+## 🏗️ Platform Architecture
 
-- If `RATHNITI_ENV` is missing, the backend defaults to `production`.
-- Production uses `backend/rathniti-production.db`, separate from the development database, and does not seed demo records.
-- No authorized live provider adapter is currently configured. Production health reports `UNAVAILABLE`, and operational API requests return HTTP 503 with `availability: "UNAVAILABLE"` and `data: null`.
-- Set `RATHNITI_ENV="development"` only for the local prototype. Automated tests select `testing` and use isolated in-memory SQLite through `backend/tests/conftest.py`.
-- To override a database, set `RATHNITI_DATABASE_URL`. Production refuses to use the known development SQLite database file.
-
-### Provenance and freshness (M1.2/M1.3)
-
-- GPS ingestion requires provider-supplied `source_id`, stable `record_identifier`, and an observation timestamp. Missing event identity is rejected; future timestamps and unknown vehicles are rejected.
-- Freshness is centralized in `backend/provenance.py`. GPS, static schedules, and historical records have separate default windows. Optional per-provider/type overrides use `RATHNITI_FRESHNESS_THRESHOLDS` JSON, keyed like `provider-name:gps` or `*:static_schedule` with `live_seconds` and `delayed_seconds`.
-- `LIVE` requires a registered/known provider, verified record, and timestamp. No provider registry or authorized Lucknow provider is configured yet, so submitted GPS provenance stays `UNVERIFIED` / `UNKNOWN`; production endpoints remain unavailable under M1.1.
-- Legacy SQLite GPS history has no separate received/processed timestamps or event identifier. It is reported with those fields absent and verification/freshness `UNKNOWN`. Durable expansion waits for a reviewed, reversible database migration plan; existing tables were not altered.
-- GPS history, route updates, schedule versions, provider availability, and data-quality events have a common history interface, but durable writes for new record types await that migration plan.
-
-### Provider trust management (M1.4)
-
-- Provider configuration is empty by default. A provider ID is only a registry lookup; ingestion also requires configured API-key, HMAC signature, or mTLS evidence and the provider state `AUTHORIZED`.
-- Credentials stay in backend environment variables. The provider registry API omits secrets. Expired credentials, replayed event IDs, unknown providers, non-authorized states, unsupported data types, and out-of-coverage GPS points are rejected.
-- Provider state and replay IDs are kept in a separate provider-state SQLite file, not the application database. See [provider onboarding](docs/PROVIDER_ONBOARDING.md) for setup, rotation, lifecycle, and incident steps.
-- Provider fixtures and their API keys exist only in the isolated automated tests. No production provider is preconfigured.
-
-### Durable GPS storage (M1.5)
-
-- Verified GPS events are appended to `gps_provider_events`, uniquely keyed by provider and provider event ID. The history insert and current-position update share one SQLite transaction; source, received, and processing timestamps are stored separately.
-- The old GPS history table and existing rows are preserved as legacy history with unknown provenance. No existing records are backfilled or reclassified.
-- Provider claims and security audit events remain in the separate provider-state database. Pending claims from a process crash can be retried after 15 minutes; the operational unique key remains authoritative.
-- No automatic GPS retention/deletion is enabled. See [M1.5 migration and recovery](docs/M1_5_MIGRATION_AND_RECOVERY.md) for backups, integrity checks, rollback, retention planning, and the PostgreSQL/PostGIS decision.
-
-### M2.0 GPS provider readiness
-
-- No real LCTSL/VTS provider is connected. Production operational endpoints remain `UNAVAILABLE` until a provider's written authorization and technical contract are supplied and an adapter is implemented and verified.
-- The provider-neutral adapter contract and external onboarding checklist are documented in [M2.0 GPS provider integration readiness](docs/M2_GPS_PROVIDER_INTEGRATION_READINESS.md).
-- The map only labels a provider vehicle verified when coordinates, provider/event identity, timestamps, and verified provenance are present. The production fleet API projection is still blocked pending implementation of an authorized provider adapter.
-
-### Public data first assessment
-
-- See [public data source assessment](docs/PUBLIC_DATA_FIRST_ASSESSMENT.md) for source URLs, access and licensing status, GTFS validation counts, coverage limits, and current integration blockers.
-- At the initial assessment, no public dataset was loaded. M2.1 later imported a dated OSM road and walking snapshot; no Lucknow bus schedule, live traffic, or GPS source is loaded. The community GTFS archive remains unimported because its license is not stated.
-- The journey-plan API now returns an empty result with `UNAVAILABLE` availability until a validated schedule with confirmed reuse rights is loaded. It no longer returns hard-coded example routes, fares, duration, walking distance, or crowd estimates.
-- OSM base-map tiles remain a visualization only; the separate M2.1 graph datasets provide static road and walking routing, not vehicle positions or traffic.
-
-### M2.1 Lucknow public data
-
-- A dated Lucknow-area OSM snapshot is imported into the production SQLite database as separate walking and road graphs. Dataset IDs, source URL, date, timestamp, bounds, CRS, license, processing version, counts and verified route outcomes are in [M2.1 road-network report](docs/M2_1_LUCKNOW_PUBLIC_DATA_IMPLEMENTATION.md).
-- Static OSM read-only status, nearest-node and route endpoints are available in production. Road routing returns network distance and geometry only; it does not estimate drive time or traffic. OSM turn restrictions are not modeled.
-- Optional Open-Meteo model weather is disabled by default and only works in non-commercial development when `RATHNITI_OPEN_METEO_NONCOMMERCIAL_ENABLED=true`. It is model output, not station observations. IMD current observation API returned HTTP 401 without credentials, so no IMD access is configured.
-- Traffic, licensed bus stops, bus schedules and live GPS remain unavailable. The community schedule remains unimported because its license metadata is missing.
-
-### 3. Running Backend Automated Tests
-
-In your PowerShell terminal, execute:
-
-```powershell
-.venv\Scripts\pytest -v backend/tests/
-```
-
-**Expected Output:**
 ```text
-204 passed (verified 23 November 2026; includes OSM road import and weather adapter coverage)
+React 19 + TypeScript + Vite (Awadhi Botanical 12-Col UI)
+        │
+        ▼  REST / JSON
+FastAPI Backend (Python)
+  ├── Runtime & Provenance Guard (production vs. development isolation)
+  ├── Fleet & Simulation Engine (RTH-101 .. RTH-105 SIMULATED fleet)
+  ├── GTFS Static Data & Validation Engine (M1 / M2)
+  ├── OSM Pedestrian Walking & Road Network Graph (M3 / M2.1)
+  ├── Proportional Headway Optimizer & ETA Engine
+  └── Partner Telemetry Gateway (Chalo / Provider Trust Registry)
+        │
+        ▼
+SQLite Persistence (Separate dev, testing, production & provider-state DBs)
 ```
 
 ---
 
-### 4. Frontend Setup & Startup (Terminal 2)
+## 🚀 Core Features
 
-1. Open a **second** PowerShell terminal in the project root.
-2. Navigate into the frontend folder:
-   ```powershell
-   cd frontend
-   ```
-
-3. Start the local Vite development server:
-   ```powershell
-   npm run dev
-   ```
-
-4. **Expected Output:**
-   ```text
-     VITE v8.3.5  ready in ... ms
-
-     ➜  Local:   http://localhost:5173/
-   ```
-
-5. Open [http://localhost:5173](http://localhost:5173) in your web browser. You will see:
-   - The **Navy Blue & Royal Yellow** operations dashboard.
-   - The **Interactive Urban Mobility Map** with Leaflet and OpenStreetMap.
-   - Five simulated buses moving along Lucknow corridors (Charbagh, Hazratganj, Gomti Nagar, Alambagh, Munshi Pulia).
-   - **Fleet Optimization Engine** with before/after headway and waiting time comparisons.
-   - **Chalo Transit Integration Adapter** panel with provider selection and telemetry sync.
-   - **Mobility Demand & Environmental Analytics** powered by Recharts.
+| Feature | Description |
+| :--- | :--- |
+| 🗺️ **Interactive GIS Maps** | Leaflet + OpenStreetMap corridor overlays, stop markers, and provenance-tagged vehicle pins |
+| 🧭 **Safar (Passenger App)** | 6-screen commuter suite: Home, Explore, Journey Plan, Live Track, Meri Sawari, Harit Safar |
+| 🖥️ **Sanchaalan (Operator Suite)** | 7-screen operations suite: Overview, Network Map, Live Fleet, Optimisation, Analytics, Sustainability, Data & Sources |
+| ⚡ **Headway Optimizer** | Rule-based proportional headway allocation with transparent explanations and before/after metrics |
+| 🛡️ **Provenance & Trust Layer** | Strict separation between `App Online`, `Live Feed Unavailable`, and `SIMULATED` development data |
+| 🚶 **OSM Walking Network** | Local NetworkX pedestrian graph imported from Lucknow OpenStreetMap data |
+| 📊 **GTFS Static Engine** | Transactional GTFS importer, cross-file validator, and >24:00 overnight schedule support |
+| 🌤️ **Microclimate Advisory** | Optional non-commercial Open-Meteo weather integration for local development |
 
 ---
 
-### 5. Frontend Production Build Check
+## ⚙️ Technology Stack
 
-To verify TypeScript and compilation:
+- **Frontend**: React 19, TypeScript, Vite 8, Leaflet, Recharts, Lucide Icons
+- **Design System**: Awadhi Botanical (`Playfair Display`, `Inter`, `JetBrains Mono`, 12-column responsive grid)
+- **Backend**: Python, FastAPI, Pydantic, SQLAlchemy
+- **Database & GIS**: SQLite, NetworkX, Osmium
+- **Testing**: Pytest (204 backend tests), Node test runner (7 frontend unit tests), TypeScript + Vite production build
+
+---
+
+## 🔄 User Journey
+
+### Passenger Flow (*Safar*)
+`Home (Map & Nearby)` │ ▼ `Explore (Stops & Corridors)` │ ▼ `Journey Plan (5:7 Workspace)` │ ▼ `Live Track (3-Col Split)` │ ▼ `Meri Sawari & Harit Safar`
+
+### Operator Flow (*Sanchaalan*)
+`Overview & KPIs` │ ▼ `Live Fleet & Dispatch` │ ▼ `Run Optimisation` │ ▼ `Route & Demand Analytics` │ ▼ `Verify Data Sources & Provenance`
+
+---
+
+## 🛡️ Safety, Data Provenance & Ethical Guardrails
+
+- **Simulated Data Labeling**: All synthetic fleet units (`RTH-101` to `RTH-105`), coordinates, and green impact estimates are explicitly labelled `SIMULATED` and never presented as live LCTSL buses.
+- **Production Isolation**: When `RATHNITI_ENV` is unset, the backend defaults to `production` (`backend/rathniti-production.db`), returning structured `UNAVAILABLE` states rather than synthetic fixtures.
+- **No Unverified Live Claims**: Live partner feeds (e.g. Chalo / VTS) require authorized credentials and remain gated behind `AUTH_REQUIRED` / provider trust verification.
+- **Advisory Only**: No automated control of real vehicles, no real fare/payment processing, and no camera/audio surveillance.
+
+---
+
+## 💻 Quick Start Guide (Windows PowerShell)
+
+### 1. Start the Backend (Terminal 1)
+
+```powershell
+# Activate virtual environment
+.venv\Scripts\Activate.ps1
+
+# Use development mode to explore the SIMULATED Lucknow fleet (RTH-101..RTH-105)
+# Omit this line to run in safe production mode (live feeds UNAVAILABLE)
+$env:RATHNITI_ENV = "development"
+
+# Start FastAPI server
+.venv\Scripts\python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+```
+
+### 2. Start the Frontend (Terminal 2)
 
 ```powershell
 cd frontend
-npm run build
+npm install
+npm run dev -- --host 127.0.0.1 --port 5173
 ```
 
-**Expected Output:**
-```text
-✓ built in ~500ms
+Open **http://127.0.0.1:5173** in your browser.
+
+### 3. Run Tests & Production Build
+
+```powershell
+# Backend tests (204 tests)
+.venv\Scripts\pytest backend/tests/ -q
+
+# Frontend typecheck, production build & unit tests
+cd frontend
+npm run build
+npm test
 ```
 
 ---
@@ -189,30 +149,26 @@ npm run build
 ## 📁 Repository Structure
 
 ```text
-d:\SaathiRide\Rathniti_Antigravity_Bootstrap\
-├── backend/                    # Python FastAPI application
-│   ├── main.py                 # API entry point & all REST endpoints
-│   ├── models.py               # Pydantic schemas (Vehicle, Route, Demand, Optimization, Chalo)
-│   ├── database.py             # SQLite database & SQLAlchemy ORM persistence
-│   ├── fleet_service.py        # Fleet CRUD & persistence service
-│   ├── demand_service.py       # Corridor routing & passenger demand modeling
-│   ├── optimizer.py            # Transparent fleet allocation & headway optimization solver
-│   ├── chalo_adapter.py        # Modular Chalo integration layer (Mock & Official API placeholder)
-│   ├── simulation_service.py   # Telemetry ticker & coordinate interpolation along corridors
-│   ├── requirements.txt        # Free, lightweight Python dependencies
-│   └── tests/                  # Automated pytest unit and integration tests
-├── frontend/                   # React 19 + TypeScript + Vite web application
+Rathniti_Antigravity_Bootstrap/
+├── backend/
+│   ├── main.py                 # FastAPI app & REST endpoints
+│   ├── runtime_config.py       # development / testing / production isolation
+│   ├── provenance.py           # Freshness & verification metadata
+│   ├── provider_registry.py    # Provider trust & replay protection
+│   ├── fleet_service.py        # Fleet CRUD & simulation state
+│   ├── optimizer.py            # Proportional headway optimization
+│   ├── transit_data/           # M1/M2 GTFS data models & validator
+│   ├── walking/                # M3 OSM pedestrian walking graph
+│   └── tests/                  # Pytest suite (204 tests)
+├── frontend/
 │   ├── src/
+│   │   ├── design/             # Awadhi Botanical tokens & 12-col global CSS
 │   │   ├── components/
-│   │   │   ├── UrbanMap.tsx            # Interactive Leaflet map with OpenStreetMap & bus markers
-│   │   │   ├── OptimizationPanel.tsx   # Fleet optimization engine with before/after comparisons
-│   │   │   ├── DemandAnalytics.tsx     # Recharts demand distribution & emission analytics
-│   │   │   ├── ChaloIntegrationCard.tsx# Chalo adapter status, provider toggle & telemetry sync
-│   │   │   └── FleetManagement.tsx     # Vehicle dispatch, status updates & table
-│   │   ├── App.tsx                     # Main operations dashboard & sidebar navigation
-│   │   ├── App.css                     # Navy Blue & Royal Yellow design system
-│   │   └── types.ts                    # TypeScript data contracts
-│   ├── package.json            # Frontend dependencies (Leaflet, Recharts, React 19)
-│   └── vite.config.ts          # Vite bundler configuration
-└── README.md                   # This documentation guide
+│   │   │   ├── ui/             # LayoutPrimitives & MapPanel
+│   │   │   ├── passenger/      # Safar screens (Home, Explore, Plan, Track, Sawari, Harit)
+│   │   │   └── operator/       # Sanchaalan screens (Overview, LiveFleet, Sustainability, DataSources)
+│   │   └── App.tsx             # Unified shell & state management
+│   └── tests/                  # Data availability & map eligibility tests
+├── docs/                       # Architecture, M1.5, M2.0, M2.1 & onboarding docs
+└── .env.example                # Environment configuration template
 ```
