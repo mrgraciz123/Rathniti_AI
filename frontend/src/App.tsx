@@ -409,12 +409,8 @@ export default function App() {
       {/* Compact Brand & Mode Header */}
       <header className="app-header">
         <div className="brand-mark">
-          <div className="brand-logo" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-              <path d="M5 17L12 6L19 17" stroke="#315B46" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-              <circle cx="12" cy="6" r="2.2" fill="#E58A27" />
-              <line x1="5" y1="20" x2="19" y2="20" stroke="#B69A6A" strokeWidth="1.6" strokeLinecap="round" />
-            </svg>
+          <div className="brand-logo">
+            <img src="/rathniti-logo.jpg" alt="Rathniti AI Logo" className="brand-logo__img" />
           </div>
           <div>
             <h1 className="brand-name">Rathniti AI</h1>
