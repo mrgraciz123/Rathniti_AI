@@ -1,0 +1,13 @@
+horizon,target_column,model,mae,rmse,r2,mean_bias,mean_residual,median_ae,p90_ae,mean_actual,mean_pred,test_rows,provenance
+15m,target_arrivals_15m,mean_baseline,3.9804,5.1348,-0.0124,0.5688,-0.5688,3.8207,7.1793,7.2519,7.8207,8624,SIMULATED
+15m,target_arrivals_15m,persistence_baseline,3.5957,4.9161,0.072,0.0439,-0.0439,3.0,8.0,7.2519,7.2958,8624,SIMULATED
+15m,target_arrivals_15m,prev_day_baseline,3.8612,5.2572,-0.0613,0.0293,-0.0293,3.0,8.0,7.2519,7.2812,8624,SIMULATED
+15m,target_arrivals_15m,random_forest_v2,2.7774,3.6683,0.4833,0.3708,-0.3708,2.1973,5.7928,7.2519,7.6226,8624,SIMULATED
+30m,target_arrivals_30m,mean_baseline,3.9827,5.1398,-0.0117,0.5528,-0.5528,3.7643,7.2357,7.2115,7.7643,8624,SIMULATED
+30m,target_arrivals_30m,persistence_baseline,3.6423,4.9221,0.0722,0.0843,-0.0843,3.0,8.0,7.2115,7.2958,8624,SIMULATED
+30m,target_arrivals_30m,prev_day_baseline,3.9134,5.3244,-0.0857,0.0697,-0.0697,3.0,8.0,7.2115,7.2812,8624,SIMULATED
+30m,target_arrivals_30m,random_forest_v2,2.7804,3.669,0.4845,0.3818,-0.3818,2.215,5.7964,7.2115,7.5933,8624,SIMULATED
+60m,target_arrivals_60m,mean_baseline,3.9591,5.1112,-0.0114,0.5437,-0.5437,3.5986,6.5986,7.055,7.5986,8624,SIMULATED
+60m,target_arrivals_60m,persistence_baseline,3.7768,5.1561,-0.0293,0.2408,-0.2408,3.0,8.0,7.055,7.2958,8624,SIMULATED
+60m,target_arrivals_60m,prev_day_baseline,4.0303,5.4891,-0.1665,0.2262,-0.2262,3.0,9.0,7.055,7.2812,8624,SIMULATED
+60m,target_arrivals_60m,random_forest_v2,2.793,3.6923,0.4722,0.4625,-0.4625,2.2088,5.8587,7.055,7.5175,8624,SIMULATED

@@ -1,0 +1,13 @@
+horizon,demand_quantile,actual_range,model,mae,rmse,r2,mean_bias,mean_residual,median_ae,p90_ae,mean_actual,mean_pred,rows,provenance
+15m,Low demand,"[0, 4]",random_forest_v2,2.7016,3.3532,-7.4957,2.6404,-2.6404,2.3971,5.4057,2.7145,5.3549,2946,SIMULATED
+15m,Moderate demand,"(4, 6]",random_forest_v2,1.9097,2.5083,-24.206,1.0591,-1.0591,1.5003,3.875,5.4804,6.5395,1734,SIMULATED
+15m,High demand,"(6, 10]",random_forest_v2,2.2123,2.8803,-5.9422,-0.2039,0.2039,1.776,4.5599,8.3418,8.1378,2171,SIMULATED
+15m,Very high demand,"(10, 45]",random_forest_v2,4.444,5.5189,-0.4477,-3.3698,3.3698,3.8534,8.5022,15.1889,11.8191,1773,SIMULATED
+30m,Low demand,"[0, 4]",random_forest_v2,2.676,3.3416,-7.3536,2.6069,-2.6069,2.3196,5.3523,2.7019,5.3088,2989,SIMULATED
+30m,Moderate demand,"(4, 6]",random_forest_v2,1.9578,2.5185,-24.423,1.0504,-1.0504,1.6582,3.7061,5.4774,6.5279,1728,SIMULATED
+30m,High demand,"(6, 10]",random_forest_v2,2.2066,2.8885,-5.9851,-0.1775,0.1775,1.7086,4.6616,8.3423,8.1648,2150,SIMULATED
+30m,Very high demand,"(10, 45]",random_forest_v2,4.4693,5.5344,-0.4466,-3.3766,3.3766,3.8265,8.4449,15.2049,11.8283,1757,SIMULATED
+60m,Low demand,"[0, 3]",random_forest_v2,2.8843,3.5092,-13.3876,2.8697,-2.8697,2.5001,5.6972,2.103,4.9727,2195,SIMULATED
+60m,Moderate demand,"(3, 6]",random_forest_v2,2.038,2.7341,-10.3972,1.3225,-1.3225,1.5592,4.2857,4.9585,6.2809,2649,SIMULATED
+60m,High demand,"(6, 9]",random_forest_v2,2.2073,2.9571,-12.4815,0.0506,-0.0506,1.7018,4.5498,7.9401,7.9906,1685,SIMULATED
+60m,Very high demand,"(9, 45]",random_forest_v2,4.123,5.1704,-0.2495,-2.8157,2.8157,3.565,8.0745,14.1823,11.3666,2095,SIMULATED
