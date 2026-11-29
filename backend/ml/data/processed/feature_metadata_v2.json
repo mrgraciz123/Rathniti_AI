@@ -1,0 +1,51 @@
+{
+  "provenance": "SIMULATED",
+  "source_csv": "D:\\SaathiRide\\Rathniti_Antigravity_Bootstrap\\backend\\ml\\data\\synthetic_demand\\synthetic_demand_15min.csv",
+  "split_date": "2026-09-24",
+  "train_date_range": [
+    "2026-09-02",
+    "2026-09-23"
+  ],
+  "test_date_range": [
+    "2026-09-24",
+    "2026-09-30"
+  ],
+  "train_rows": 27104,
+  "test_rows": 8624,
+  "feature_columns": [
+    "hour",
+    "minute",
+    "day_of_week",
+    "is_weekend",
+    "is_peak",
+    "sin_time_of_day",
+    "cos_time_of_day",
+    "scheduled_headway_minutes",
+    "arrivals_t",
+    "boardings_t",
+    "load_t",
+    "arrivals_lag_15m",
+    "arrivals_lag_30m",
+    "arrivals_lag_45m",
+    "arrivals_lag_60m",
+    "rolling_mean_1h",
+    "rolling_std_1h",
+    "arrivals_delta_15m",
+    "arrivals_same_slot_prev_day",
+    "stop_hist_mean_arrivals",
+    "stop_hist_std_arrivals"
+  ],
+  "target_columns": [
+    "target_arrivals_15m",
+    "target_arrivals_30m",
+    "target_arrivals_60m"
+  ],
+  "leakage_controls": [
+    "Chronological split on service_date (no random shuffle)",
+    "Intraday lags and rolling windows computed strictly within (route_id, stop_id, service_date) up to t",
+    "Previous-day same-slot lag shifted strictly by 1 day",
+    "stop_hist_mean_arrivals: point-in-time expanding mean per (route_id, stop_id), strictly prior observations (shift(1) + expanding), computed before boundary filtering",
+    "stop_hist_std_arrivals: point-in-time expanding std (ddof=0) per (route_id, stop_id), strictly prior observations, fill 0.0 on first row"
+  ],
+  "version": "v2"
+}

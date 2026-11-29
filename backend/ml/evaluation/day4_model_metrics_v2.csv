@@ -1,0 +1,13 @@
+horizon,target_column,model,mae,rmse,r2,test_rows,provenance
+15m,target_arrivals_15m,mean_baseline,3.9804,5.1348,-0.0124,8624,SIMULATED
+15m,target_arrivals_15m,persistence_baseline,3.5957,4.9161,0.072,8624,SIMULATED
+15m,target_arrivals_15m,prev_day_baseline,3.8612,5.2572,-0.0613,8624,SIMULATED
+15m,target_arrivals_15m,random_forest,2.7774,3.6683,0.4833,8624,SIMULATED
+30m,target_arrivals_30m,mean_baseline,3.9827,5.1398,-0.0117,8624,SIMULATED
+30m,target_arrivals_30m,persistence_baseline,3.6423,4.9221,0.0722,8624,SIMULATED
+30m,target_arrivals_30m,prev_day_baseline,3.9134,5.3244,-0.0857,8624,SIMULATED
+30m,target_arrivals_30m,random_forest,2.7804,3.669,0.4845,8624,SIMULATED
+60m,target_arrivals_60m,mean_baseline,3.9591,5.1112,-0.0114,8624,SIMULATED
+60m,target_arrivals_60m,persistence_baseline,3.7768,5.1561,-0.0293,8624,SIMULATED
+60m,target_arrivals_60m,prev_day_baseline,4.0303,5.4891,-0.1665,8624,SIMULATED
+60m,target_arrivals_60m,random_forest,2.793,3.6923,0.4722,8624,SIMULATED
