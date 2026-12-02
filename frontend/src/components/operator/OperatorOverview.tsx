@@ -1,6 +1,20 @@
-import { useState } from 'react';
-import { AlertTriangle, Bus, Activity, PauseCircle, Play, RotateCcw, StepForward } from 'lucide-react';
-import type { Route, RouteDemand, ServiceAlert, Vehicle } from '../../types';
+import { useMemo, useState } from 'react';
+import {
+  AlertTriangle,
+  Bus,
+  Activity,
+  Route as RouteIcon,
+  Play,
+  RotateCcw,
+  StepForward,
+  ArrowRight,
+  Clock,
+  Leaf,
+  Gauge,
+  Layers,
+  Map as MapIcon,
+} from 'lucide-react';
+import type { OptimizationResult, Route, RouteDemand, ServiceAlert, Vehicle } from '../../types';
 import {
   PageContainer,
   PageHeader,
@@ -9,7 +23,6 @@ import {
   MetricCard,
   StatusBadge,
   DataTable,
-  EmptyState,
 } from '../ui/LayoutPrimitives';
 import MapPanel from '../ui/MapPanel';
 
@@ -18,6 +31,8 @@ interface OperatorOverviewProps {
   routes: Route[];
   demandList: RouteDemand[];
   alerts: ServiceAlert[];
+  optimizationResult?: OptimizationResult | null;
+  onNavigateTab?: (tab: 'overview' | 'map' | 'fleet' | 'optimization' | 'analytics' | 'sustainability' | 'sources') => void;
   isSimulating: boolean;
   onToggleAutoSim: () => void;
   onStepSimulation: () => void;
@@ -30,6 +45,8 @@ export default function OperatorOverview({
   routes,
   demandList,
   alerts,
+  optimizationResult = null,
+  onNavigateTab,
   isSimulating,
   onToggleAutoSim,
   onStepSimulation,
@@ -37,16 +54,27 @@ export default function OperatorOverview({
   isProduction = false,
 }: OperatorOverviewProps) {
   const [selectedVehicleId, setSelectedVehicleId] = useState<string | null>(null);
+  const [corridorFilter, setCorridorFilter] = useState<string>('ALL');
 
   const inTransit = vehicles.filter((v) => v.status === 'IN_TRANSIT').length;
-  const stopped = vehicles.filter((v) => v.status === 'STOPPED').length;
-  const idle = vehicles.filter((v) => v.status === 'IDLE').length;
+  const visibleRoutes = useMemo(
+    () => (corridorFilter === 'ALL' ? routes : routes.filter((r) => r.route_id === corridorFilter)),
+    [routes, corridorFilter]
+  );
+
+  const avgUtilization = useMemo(() => {
+    if (!optimizationResult?.allocations?.length) return null;
+    const sum = optimizationResult.allocations.reduce((acc, a) => acc + a.expected_utilization_pct, 0);
+    return Math.round(sum / optimizationResult.allocations.length);
+  }, [optimizationResult]);
 
   return (
     <PageContainer>
       <PageHeader
-        title="Sanchaalan — Fleet Overview"
-        subtitle="Operational summary, live corridor map, route performance, and active incidents"
+        title="Sanchaalan —"
+        accentTitle="Fleet Operations"
+        subtitle="Operational summary, live corridor health, and system performance"
+        showArchitecture
         actions={
           !isProduction ? (
             <>
@@ -66,12 +94,12 @@ export default function OperatorOverview({
               </button>
             </>
           ) : (
-            <StatusBadge tone="gold">Live Provider: Unavailable</StatusBadge>
+            <StatusBadge tone="navy">Production Isolation Active</StatusBadge>
           )
         }
       />
 
-      {/* Row 1: Compact KPI Row */}
+      {/* Row 1: 4 Coordinated KPI Cards */}
       <ContentGrid>
         <div className="col-span-3">
           <MetricCard
@@ -79,150 +107,291 @@ export default function OperatorOverview({
             value={isProduction ? '—' : vehicles.length}
             sub={isProduction ? 'Provider disconnected' : 'SIMULATED units'}
             icon={<Bus size={16} />}
+            accentColor="#527D8A"
             mono
           />
         </div>
         <div className="col-span-3">
           <MetricCard
-            label="In Transit"
-            value={isProduction ? '—' : inTransit}
-            sub={isProduction ? 'Unavailable' : 'Active on corridors'}
+            label="Active Routes"
+            value={isProduction ? '—' : routes.length}
+            sub={isProduction ? 'No route service available' : 'Monitored corridors'}
+            icon={<RouteIcon size={16} />}
+            accentColor="#315B46"
+            mono
+          />
+        </div>
+        <div className="col-span-3">
+          <MetricCard
+            label="Network Health"
+            value={isProduction || vehicles.length === 0 ? '—' : `${inTransit}/${vehicles.length}`}
+            sub={isProduction ? 'Status unavailable' : 'Units in transit'}
             icon={<Activity size={16} />}
-            accentColor="var(--nawabi-green)"
+            accentColor="#E58A27"
             mono
           />
         </div>
         <div className="col-span-3">
           <MetricCard
-            label="At Stop"
-            value={isProduction ? '—' : stopped}
-            sub={isProduction ? 'Unavailable' : 'Boarding / alighting'}
-            icon={<PauseCircle size={16} />}
-            accentColor="var(--saffron)"
-            mono
-          />
-        </div>
-        <div className="col-span-3">
-          <MetricCard
-            label="Idle / Depot"
-            value={isProduction ? '—' : idle}
-            sub={isProduction ? 'Unavailable' : 'Reserve capacity'}
-            accentColor="var(--antique-gold)"
+            label="Service Alerts"
+            value={alerts.length}
+            sub={alerts.length > 0 ? alerts[0].corridor : 'No active disruptions'}
+            icon={<AlertTriangle size={16} />}
+            accentColor="#B69A6A"
             mono
           />
         </div>
       </ContentGrid>
 
-      {/* Row 2: Network Map (8 cols) + Fleet Status & Recent Incidents (4 cols) */}
+      {/* Row 2: 8:4 Split — Network Map Card (8 cols) + Operational Insights & Corridor Status (4 cols) */}
       <ContentGrid>
         <div className="col-span-8">
-          <MapPanel
-            routes={routes}
-            vehicles={vehicles}
-            selectedVehicleId={selectedVehicleId}
-            onSelectVehicle={setSelectedVehicleId}
-            allowSimulation={!isProduction}
-            height={440}
-            footerLeft={
-              <span>
-                {routes.length > 0
-                  ? `${routes.length} corridors · ${vehicles.length} vehicles`
-                  : 'Lucknow Geographic Base (verified corridors unavailable)'}
-              </span>
-            }
-            footerRight={
-              <StatusBadge tone={isProduction ? 'gold' : 'saffron'}>
-                {isProduction ? 'UNAVAILABLE' : 'SIMULATED FLEET'}
-              </StatusBadge>
-            }
-          />
-        </div>
-
-        <div className="col-span-4" style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-4)' }}>
-          <div className="ui-card" style={{ height: 'auto' }}>
-            <SectionHeader title="Fleet Status" subtitle="Active telemetry state" />
-            {vehicles.length === 0 ? (
-              <EmptyState
-                title="Telemetry Unavailable"
-                description="Connect an authorized GPS provider or run in development simulation mode."
-              />
-            ) : (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-                {vehicles.map((v) => (
-                  <div
-                    key={v.vehicle_id}
-                    style={{
-                      display: 'flex',
-                      justifyContent: 'space-between',
-                      alignItems: 'center',
-                      padding: '8px 10px',
-                      borderRadius: 'var(--radius-sm)',
-                      background: 'var(--pearl)',
-                      border: '1px solid var(--border-subtle)',
-                      fontSize: '0.8rem',
-                    }}
-                  >
-                    <div>
-                      <strong className="mono">{v.vehicle_id}</strong>
-                      <span style={{ color: 'var(--text-muted)', marginLeft: 8 }}>{v.route_id}</span>
-                    </div>
-                    <StatusBadge
-                      tone={v.status === 'IN_TRANSIT' ? 'green' : v.status === 'STOPPED' ? 'saffron' : 'gold'}
-                    >
-                      {v.status}
-                    </StatusBadge>
-                  </div>
-                ))}
+          <div className="ui-card" style={{ gap: 14 }}>
+            <div className="section-header" style={{ marginBottom: 0 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                <span
+                  style={{
+                    width: 34,
+                    height: 34,
+                    borderRadius: 'var(--radius-md)',
+                    background: 'rgba(23, 43, 64, 0.07)',
+                    color: 'var(--navy)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                  }}
+                >
+                  <MapIcon size={17} />
+                </span>
+                <div>
+                  <h3 className="section-header__title">Network Map</h3>
+                  <p className="section-header__subtitle">
+                    Lucknow transit network and operational coverage
+                  </p>
+                </div>
               </div>
-            )}
-          </div>
 
-          <div className="ui-card" style={{ flex: 1 }}>
-            <SectionHeader
-              title="Recent Incidents"
-              subtitle="Corridor alerts & disruptions"
-              action={<AlertTriangle size={15} style={{ color: 'var(--saffron)' }} />}
-            />
-            {alerts.length === 0 ? (
-              <EmptyState title="No Active Incidents" description="All monitored corridors report normal status." />
-            ) : (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-                {alerts.slice(0, 3).map((al) => (
-                  <div
-                    key={al.alert_id}
-                    className={`alert ${al.severity === 'WARNING' ? 'alert--warning' : 'alert--info'}`}
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                <select
+                  className="ui-select"
+                  style={{ width: 'auto', minWidth: 145, padding: '6px 12px', fontSize: '0.8rem' }}
+                  value={corridorFilter}
+                  onChange={(e) => setCorridorFilter(e.target.value)}
+                  aria-label="Filter map corridors"
+                >
+                  <option value="ALL">All Corridors</option>
+                  {routes.map((r) => (
+                    <option key={r.route_id} value={r.route_id}>
+                      {r.route_id}
+                    </option>
+                  ))}
+                </select>
+                {onNavigateTab && (
+                  <button
+                    type="button"
+                    className="btn btn-secondary btn-sm"
+                    onClick={() => onNavigateTab('map')}
+                    title="Open full Network Map"
                   >
-                    <div>
-                      <strong style={{ display: 'block', fontSize: '0.8rem' }}>{al.title}</strong>
-                      <span style={{ fontSize: '0.75rem' }}>{al.corridor}</span>
-                    </div>
-                  </div>
-                ))}
+                    Expand
+                  </button>
+                )}
               </div>
-            )}
-          </div>
-        </div>
-      </ContentGrid>
+            </div>
 
-      {/* Row 3: Route Performance Summary */}
-      <ContentGrid>
-        <div className="col-span-12">
-          <div className="ui-card">
-            <SectionHeader
-              title="Route Performance Summary"
-              subtitle="Corridor demand, distance, and cycle time"
-              action={
-                <StatusBadge tone={isProduction ? 'gold' : 'teal'}>
-                  {isProduction ? 'UNAVAILABLE' : 'SIMULATED'}
+            <MapPanel
+              routes={visibleRoutes}
+              vehicles={vehicles}
+              selectedVehicleId={selectedVehicleId}
+              onSelectVehicle={setSelectedVehicleId}
+              allowSimulation={!isProduction}
+              height={390}
+              footerLeft={
+                <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                  <StatusBadge tone="navy">Lucknow</StatusBadge>
+                  <span>
+                    {visibleRoutes.length > 0
+                      ? `${visibleRoutes.length} corridors · ${vehicles.length} vehicles`
+                      : 'OpenStreetMap base · Live corridor geometry unavailable'}
+                  </span>
+                </div>
+              }
+              footerRight={
+                <StatusBadge tone={isProduction ? 'gold' : 'saffron'}>
+                  {isProduction ? 'UNAVAILABLE' : 'SIMULATED FLEET'}
                 </StatusBadge>
               }
             />
+          </div>
+        </div>
+
+        {/* Right 4 Columns: Operational Insights + Corridor Status */}
+        <div
+          className="col-span-4"
+          style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-4)' }}
+        >
+          {/* Operational Insights */}
+          <div className="ui-card" style={{ height: 'auto' }}>
+            <SectionHeader
+              title="Operational Insights"
+              subtitle="Key network indicators"
+              action={
+                onNavigateTab && (
+                  <button
+                    type="button"
+                    className="btn btn-ghost btn-sm"
+                    onClick={() => onNavigateTab('optimization')}
+                    aria-label="Go to Optimisation"
+                  >
+                    <ArrowRight size={15} />
+                  </button>
+                )
+              }
+            />
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  padding: '10px 12px',
+                  borderRadius: 'var(--radius-md)',
+                  background: 'var(--pearl)',
+                  border: '1px solid var(--border-subtle)',
+                }}
+              >
+                <span style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.84rem', fontWeight: 500 }}>
+                  <Gauge size={15} style={{ color: 'var(--nawabi-green)' }} /> Fleet Utilisation
+                </span>
+                <strong className="mono" style={{ fontSize: '0.88rem', color: 'var(--navy)' }}>
+                  {!isProduction && avgUtilization !== null ? `${avgUtilization}%` : '—'}
+                </strong>
+              </div>
+
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  padding: '10px 12px',
+                  borderRadius: 'var(--radius-md)',
+                  background: 'var(--pearl)',
+                  border: '1px solid var(--border-subtle)',
+                }}
+              >
+                <span style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.84rem', fontWeight: 500 }}>
+                  <Clock size={15} style={{ color: 'var(--saffron)' }} /> Avg. Waiting Time
+                </span>
+                <strong className="mono" style={{ fontSize: '0.88rem', color: 'var(--navy)' }}>
+                  {!isProduction && optimizationResult
+                    ? `${optimizationResult.after_avg_waiting_time_min} min`
+                    : '—'}
+                </strong>
+              </div>
+
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  padding: '10px 12px',
+                  borderRadius: 'var(--radius-md)',
+                  background: 'var(--pearl)',
+                  border: '1px solid var(--border-subtle)',
+                }}
+              >
+                <span style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.84rem', fontWeight: 500 }}>
+                  <Leaf size={15} style={{ color: 'var(--botanical)' }} /> Est. Emissions (kg CO₂)
+                </span>
+                <strong className="mono" style={{ fontSize: '0.88rem', color: 'var(--navy)' }}>
+                  {!isProduction && optimizationResult
+                    ? `${optimizationResult.total_emissions_saved_kg}`
+                    : '—'}
+                </strong>
+              </div>
+            </div>
+          </div>
+
+          {/* Corridor Status */}
+          <div className="ui-card" style={{ flex: 1 }}>
+            <SectionHeader
+              title="Corridor Status"
+              subtitle="Live and planned corridor health"
+              action={
+                onNavigateTab && (
+                  <button
+                    type="button"
+                    className="btn btn-ghost btn-sm"
+                    onClick={() => onNavigateTab('fleet')}
+                    aria-label="Go to Live Fleet"
+                  >
+                    <ArrowRight size={15} />
+                  </button>
+                )
+              }
+            />
+
             {routes.length === 0 ? (
-              <EmptyState
-                title="Route Performance Unavailable"
-                description="Verified route geometry and demand data are not connected in production mode."
-              />
+              <div className="alert alert--warning" style={{ marginTop: 4 }}>
+                <Layers size={18} style={{ flexShrink: 0, marginTop: 2 }} />
+                <div>
+                  <strong style={{ display: 'block', marginBottom: 2 }}>No operational data</strong>
+                  <span style={{ fontSize: '0.78rem' }}>
+                    Live corridor status will be available after an authorized provider connection.
+                  </span>
+                </div>
+              </div>
             ) : (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                {routes.map((r) => {
+                  const dem = demandList.find((d) => d.route_id === r.route_id);
+                  return (
+                    <div
+                      key={r.route_id}
+                      style={{
+                        display: 'flex',
+                        justifyContent: 'space-between',
+                        alignItems: 'center',
+                        padding: '8px 10px',
+                        borderRadius: 'var(--radius-md)',
+                        background: 'var(--pearl)',
+                        border: '1px solid var(--border-subtle)',
+                        fontSize: '0.8rem',
+                      }}
+                    >
+                      <div style={{ minWidth: 0 }}>
+                        <strong className="mono" style={{ color: 'var(--navy)' }}>{r.route_id}</strong>
+                        <div style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                          {r.origin} ↔ {r.destination}
+                        </div>
+                      </div>
+                      <StatusBadge tone={dem?.overcrowded ? 'saffron' : 'green'}>
+                        {dem ? `${dem.hourly_passenger_demand} pax/h` : 'Active'}
+                      </StatusBadge>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        </div>
+      </ContentGrid>
+
+      {/* Row 3: Route Performance Table when routes are loaded */}
+      {routes.length > 0 && (
+        <ContentGrid>
+          <div className="col-span-12">
+            <div className="ui-card">
+              <SectionHeader
+                title="Route Performance Summary"
+                subtitle="Corridor demand, distance, and cycle time"
+                action={
+                  <StatusBadge tone={isProduction ? 'gold' : 'teal'}>
+                    {isProduction ? 'UNAVAILABLE' : 'SIMULATED'}
+                  </StatusBadge>
+                }
+              />
               <DataTable>
                 <thead>
                   <tr>
@@ -254,11 +423,10 @@ export default function OperatorOverview({
                   })}
                 </tbody>
               </DataTable>
-            )}
+            </div>
           </div>
-        </div>
-      </ContentGrid>
+        </ContentGrid>
+      )}
     </PageContainer>
   );
 }
-

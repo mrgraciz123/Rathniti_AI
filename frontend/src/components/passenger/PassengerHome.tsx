@@ -1,5 +1,13 @@
 import { useState } from 'react';
-import { Bus, Clock, MapPin, Navigation, Search, AlertTriangle } from 'lucide-react';
+import {
+  Bus,
+  Clock,
+  MapPin,
+  Navigation,
+  Search,
+  AlertTriangle,
+  ArrowLeftRight,
+} from 'lucide-react';
 import type { NearbyStop, NearbyBus, ServiceAlert, Route, Vehicle } from '../../types';
 import {
   PageContainer,
@@ -11,6 +19,7 @@ import {
   EmptyState,
 } from '../ui/LayoutPrimitives';
 import MapPanel from '../ui/MapPanel';
+import { LucknowBusStopIllustration } from '../ui/LucknowIllustrations';
 import WeatherPanel from './WeatherPanel';
 
 interface PassengerHomeProps {
@@ -45,26 +54,31 @@ export default function PassengerHome({
     onNavigateTab('plan');
   };
 
+  const handleSwap = () => {
+    const nextSource = destQuery;
+    const nextDest = sourceQuery;
+    setSourceQuery(nextSource);
+    setDestQuery(nextDest);
+  };
+
   const handlePresetSelect = (origin: string, dest: string) => {
     onQuickPlan(origin, dest);
     onNavigateTab('plan');
   };
 
-  const nearestWalkMin = nearbyStops.length > 0 ? Math.min(...nearbyStops.map((s) => s.walking_time_min)) : null;
+  const nearestWalkMin =
+    nearbyStops.length > 0 ? Math.min(...nearbyStops.map((s) => s.walking_time_min)) : null;
 
   return (
     <PageContainer>
       <PageHeader
-        title="Lucknow Transit Home"
+        title="Lucknow"
+        accentTitle="Transit Home"
         subtitle="Plan multimodal journeys across bus, metro, and walking corridors"
-        actions={
-          <StatusBadge tone={isProduction ? 'gold' : 'saffron'} dot>
-            {isProduction ? 'Live Feed: Unavailable' : 'Simulation Active'}
-          </StatusBadge>
-        }
+        showArchitecture
       />
 
-      {/* Row 1: Four Compact Mobility Insights */}
+      {/* Row 1: Four Coordinated Metric Cards with Bottom Wave Accents */}
       <ContentGrid>
         <div className="col-span-3">
           <MetricCard
@@ -72,6 +86,7 @@ export default function PassengerHome({
             value={isProduction ? '—' : nearbyStops.length}
             sub={isProduction ? 'Verified stops unavailable' : 'Walkable within 800 m'}
             icon={<MapPin size={16} />}
+            accentColor="#527D8A"
             mono
           />
         </div>
@@ -81,6 +96,7 @@ export default function PassengerHome({
             value={isProduction ? '—' : nearbyBuses.length}
             sub={isProduction ? 'Live telemetry unavailable' : 'SIMULATED fleet units'}
             icon={<Bus size={16} />}
+            accentColor="#E58A27"
             mono
           />
         </div>
@@ -90,6 +106,7 @@ export default function PassengerHome({
             value={isProduction || nearestWalkMin === null ? '—' : `${nearestWalkMin} min`}
             sub={isProduction ? 'Unavailable' : 'To closest transit stop'}
             icon={<Clock size={16} />}
+            accentColor="#315B46"
             mono
           />
         </div>
@@ -99,28 +116,34 @@ export default function PassengerHome({
             value={alerts.length}
             sub={alerts.length > 0 ? alerts[0].corridor : 'No active disruptions'}
             icon={<AlertTriangle size={16} />}
+            accentColor="#B69A6A"
             mono
           />
         </div>
       </ContentGrid>
 
-      {/* Row 2: Map-First 8:4 Split Layout (~65% Map / ~35% Nearby & Search) */}
+      {/* Row 2: 8:4 Split (Search + Map on Left | Nearby Departures + Stops on Right) */}
       <ContentGrid>
-        {/* Left 8 cols: Search Panel + Interactive Map */}
-        <div className="col-span-8" style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-4)' }}>
-          <div className="ui-card" style={{ height: 'auto' }}>
+        <div
+          className="col-span-8"
+          style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-4)' }}
+        >
+          {/* Layered Glass Journey Planner Card */}
+          <div className="glass-panel" style={{ padding: '18px 20px' }}>
             <form
               onSubmit={handleSearchSubmit}
               style={{
                 display: 'grid',
-                gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr) auto',
-                gap: 'var(--space-3)',
+                gridTemplateColumns: 'minmax(0, 1fr) auto minmax(0, 1fr) auto',
+                gap: 12,
                 alignItems: 'end',
               }}
               className="home-search-grid"
             >
               <div className="field-group">
-                <label className="field-label" htmlFor="home-origin">Origin</label>
+                <label className="field-label" htmlFor="home-origin">
+                  <MapPin size={12} style={{ color: 'var(--navy)' }} /> Origin
+                </label>
                 <input
                   id="home-origin"
                   type="text"
@@ -130,8 +153,28 @@ export default function PassengerHome({
                   onChange={(e) => setSourceQuery(e.target.value)}
                 />
               </div>
+
+              <button
+                type="button"
+                className="btn btn-secondary"
+                onClick={handleSwap}
+                title="Swap origin and destination"
+                aria-label="Swap origin and destination"
+                style={{
+                  width: 38,
+                  height: 40,
+                  padding: 0,
+                  borderRadius: '50%',
+                  borderColor: 'var(--border)',
+                }}
+              >
+                <ArrowLeftRight size={15} />
+              </button>
+
               <div className="field-group">
-                <label className="field-label" htmlFor="home-dest">Destination</label>
+                <label className="field-label" htmlFor="home-dest">
+                  <MapPin size={12} style={{ color: 'var(--saffron)' }} /> Destination
+                </label>
                 <input
                   id="home-dest"
                   type="text"
@@ -141,14 +184,25 @@ export default function PassengerHome({
                   onChange={(e) => setDestQuery(e.target.value)}
                 />
               </div>
-              <button type="submit" className="btn btn-primary" style={{ height: 40 }}>
+
+              <button type="submit" className="btn btn-primary" style={{ height: 40, padding: '0 20px' }}>
                 <Search size={15} />
                 Plan Route
               </button>
             </form>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', marginTop: 12 }}>
-              <span style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-muted)' }}>Quick corridors:</span>
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: 8,
+                flexWrap: 'wrap',
+                marginTop: 14,
+              }}
+            >
+              <span style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-muted)' }}>
+                Quick corridors:
+              </span>
               {[
                 ['Charbagh Station', 'Munshi Pulia'],
                 ['Hazratganj Square', 'Ekana Stadium'],
@@ -166,6 +220,7 @@ export default function PassengerHome({
             </div>
           </div>
 
+          {/* Prominent Rounded Map Frame */}
           <MapPanel
             routes={routes}
             vehicles={vehicles}
@@ -174,13 +229,16 @@ export default function PassengerHome({
               onSelectBus(vid);
               onNavigateTab('track');
             }}
-            height={440}
+            height={410}
             footerLeft={
-              <span>
-                {routes.length > 0
-                  ? `${routes.length} transit corridors · ${vehicles.length} vehicles`
-                  : 'Lucknow Metropolitan Geographic Base (verified live routes unavailable)'}
-              </span>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                <StatusBadge tone="navy">Lucknow</StatusBadge>
+                <span>
+                  {routes.length > 0
+                    ? `${routes.length} transit corridors · ${vehicles.length} vehicles`
+                    : 'Verified live routes unavailable · OpenStreetMap base active'}
+                </span>
+              </div>
             }
             footerRight={
               <button
@@ -188,14 +246,17 @@ export default function PassengerHome({
                 className="btn btn-ghost btn-sm"
                 onClick={() => onNavigateTab('explore')}
               >
-                <Navigation size={13} /> Open Full Explore
+                <Navigation size={13} /> Explore Network
               </button>
             }
           />
         </div>
 
-        {/* Right 4 cols: Nearby Transport & Microclimate */}
-        <div className="col-span-4" style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-4)' }}>
+        {/* Right 4 cols: Dedicated Nearby Departures Panel + Nearest Stops + Weather */}
+        <div
+          className="col-span-4"
+          style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-4)' }}
+        >
           <div className="ui-card" style={{ height: 'auto' }}>
             <SectionHeader
               title="Nearby Departures"
@@ -204,6 +265,7 @@ export default function PassengerHome({
                 <button
                   type="button"
                   className="btn btn-ghost btn-sm"
+                  style={{ color: 'var(--saffron)', fontWeight: 700 }}
                   onClick={() => onNavigateTab('track')}
                 >
                   Live Track →
@@ -235,7 +297,10 @@ export default function PassengerHome({
                   >
                     <div>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                        <span className="mono" style={{ fontWeight: 700, fontSize: '0.84rem', color: 'var(--nawabi-green)' }}>
+                        <span
+                          className="mono"
+                          style={{ fontWeight: 700, fontSize: '0.84rem', color: 'var(--navy)' }}
+                        >
                           {bus.vehicle_id}
                         </span>
                         <StatusBadge tone="gold">SIM</StatusBadge>
@@ -245,7 +310,10 @@ export default function PassengerHome({
                       </div>
                     </div>
                     <div style={{ textAlign: 'right' }}>
-                      <div className="mono" style={{ fontWeight: 800, color: 'var(--saffron)', fontSize: '0.95rem' }}>
+                      <div
+                        className="mono"
+                        style={{ fontWeight: 800, color: 'var(--saffron)', fontSize: '0.95rem' }}
+                      >
                         {bus.eta_min} min
                       </div>
                       <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>
@@ -256,19 +324,18 @@ export default function PassengerHome({
                 ))}
               </div>
             ) : (
-              <EmptyState
-                icon={<Bus size={18} />}
-                title="Departures Unavailable"
-                description="Live bus departures require an authorized transit telemetry feed or active simulation mode."
-              />
+              <div className="state-box" role="status">
+                <LucknowBusStopIllustration />
+                <div className="state-box__title">Departures Unavailable</div>
+                <p className="state-box__desc">
+                  Live bus departures require an authorized transit telemetry feed or active simulation mode.
+                </p>
+              </div>
             )}
           </div>
 
           <div className="ui-card" style={{ height: 'auto' }}>
-            <SectionHeader
-              title="Nearest Stops"
-              subtitle="Walkable boarding points"
-            />
+            <SectionHeader title="Nearest Stops" subtitle="Walkable boarding points" />
             {nearbyStops.length > 0 ? (
               <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                 {nearbyStops.slice(0, 4).map((stop) => (
@@ -286,10 +353,14 @@ export default function PassengerHome({
                   >
                     <div>
                       <div style={{ fontWeight: 600, fontSize: '0.84rem' }}>{stop.name}</div>
-                      <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>{stop.route_id}</div>
+                      <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+                        {stop.route_id}
+                      </div>
                     </div>
                     <div style={{ textAlign: 'right', fontSize: '0.76rem' }}>
-                      <strong style={{ color: 'var(--nawabi-green)' }}>{stop.walking_time_min} min</strong>
+                      <strong style={{ color: 'var(--nawabi-green)' }}>
+                        {stop.walking_time_min} min
+                      </strong>
                       <div style={{ color: 'var(--text-muted)' }}>{stop.distance_m} m</div>
                     </div>
                   </div>
