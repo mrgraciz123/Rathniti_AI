@@ -1,3 +1,4 @@
+import { useState, useEffect } from 'react';
 import {
   BarChart,
   Bar,
@@ -8,7 +9,8 @@ import {
   Legend,
   ResponsiveContainer,
 } from 'recharts';
-import { Users, Bus, Clock, Leaf } from 'lucide-react';
+import { Users, Bus, Clock, Leaf, Sparkles } from 'lucide-react';
+import { API_BASE_URL } from '../apiConfig';
 import type { Vehicle, RouteDemand, OptimizationResult } from '../types';
 import {
   PageContainer,
@@ -27,12 +29,119 @@ interface DemandAnalyticsProps {
   isProduction?: boolean;
 }
 
+interface DemoStopOption {
+  stop_id: string;
+  stop_name: string;
+}
+
+interface DemoRouteOption {
+  route_id: string;
+  stops: DemoStopOption[];
+}
+
+interface DemoCatalogResponse {
+  provenance: string;
+  replay_mode: string;
+  date_range: [string, string];
+  replay_notice: string;
+  routes: DemoRouteOption[];
+  timestamps: string[];
+}
+
+interface DemoForecastResponse {
+  route_id: string;
+  stop_id: string;
+  stop_name: string;
+  prediction_timestamp: string;
+  observed_arrivals_at_t: number;
+  rolling_mean_1h: number;
+  prediction_15m: number;
+  prediction_30m: number;
+  prediction_60m: number;
+  model_version: string;
+  target_interval_semantics: string;
+  source_provenance: string;
+  replay_mode: string;
+}
+
 export default function DemandAnalytics({
   vehicles,
   demandList,
   optimizationResult,
   isProduction = false,
 }: DemandAnalyticsProps) {
+  const [catalog, setCatalog] = useState<DemoCatalogResponse | null>(null);
+  const [selectedRouteId, setSelectedRouteId] = useState<string>('');
+  const [selectedStopId, setSelectedStopId] = useState<string>('');
+  const [selectedTimestamp, setSelectedTimestamp] = useState<string>('');
+  const [forecast, setForecast] = useState<DemoForecastResponse | null>(null);
+  const [forecastError, setForecastError] = useState<string | null>(null);
+  const [isForecasting, setIsForecasting] = useState<boolean>(false);
+
+  useEffect(() => {
+    if (isProduction) return;
+    let active = true;
+    fetch(`${API_BASE_URL}/ml/demo-catalog`)
+      .then((res) => (res.ok ? res.json() : Promise.reject(new Error(`HTTP ${res.status}`))))
+      .then((data: DemoCatalogResponse) => {
+        if (!active) return;
+        setCatalog(data);
+        if (data.routes.length > 0) {
+          setSelectedRouteId(data.routes[0].route_id);
+          if (data.routes[0].stops.length > 0) {
+            setSelectedStopId(data.routes[0].stops[0].stop_id);
+          }
+        }
+        if (data.timestamps.length > 0) {
+          setSelectedTimestamp(data.timestamps[0]);
+        }
+      })
+      .catch(() => {
+        if (active) setCatalog(null);
+      });
+    return () => {
+      active = false;
+    };
+  }, [isProduction]);
+
+  const currentStops =
+    catalog?.routes.find((r) => r.route_id === selectedRouteId)?.stops ?? [];
+
+  const handleRouteChange = (nextRouteId: string) => {
+    setSelectedRouteId(nextRouteId);
+    const nextRoute = catalog?.routes.find((r) => r.route_id === nextRouteId);
+    setSelectedStopId(nextRoute?.stops[0]?.stop_id ?? '');
+    setForecast(null);
+    setForecastError(null);
+  };
+
+  const handleGenerateForecast = async () => {
+    if (!selectedRouteId || !selectedStopId || !selectedTimestamp) return;
+    setIsForecasting(true);
+    setForecastError(null);
+    try {
+      const res = await fetch(`${API_BASE_URL}/ml/demo-forecast`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          route_id: selectedRouteId,
+          stop_id: selectedStopId,
+          timestamp: selectedTimestamp,
+        }),
+      });
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        throw new Error(err.detail || `Forecast failed (HTTP ${res.status})`);
+      }
+      const data: DemoForecastResponse = await res.json();
+      setForecast(data);
+    } catch (e) {
+      setForecastError(e instanceof Error ? e.message : 'Unable to generate forecast');
+    } finally {
+      setIsForecasting(false);
+    }
+  };
+
   const activeDemandList = isProduction ? [] : demandList;
 
   const demandChartData = activeDemandList.map((d) => {
@@ -60,9 +169,170 @@ export default function DemandAnalytics({
     <PageContainer>
       <PageHeader
         title="Route & Demand Analytics"
-        subtitle="Corridor throughput, hourly passenger demand, and headway performance"
+        subtitle="ML passenger demand replay (Random Forest v2) and corridor throughput"
         actions={<StatusBadge tone={isProduction ? 'gold' : 'teal'}>Source: {sourceLabel}</StatusBadge>}
       />
+
+      {/* Interactive ML Demand Forecast (Historical Simulated Replay) */}
+      <ContentGrid>
+        <div className="col-span-12">
+          <div className="ui-card">
+            <SectionHeader
+              title="Stop-Level Demand Forecast (Random Forest v2)"
+              subtitle={
+                catalog?.replay_notice ||
+                'Historical simulated replay (2026-09-24 to 2026-09-30). Server-side 21-feature lookup; not live passenger data.'
+              }
+              action={<StatusBadge tone="gold">SIMULATED · HISTORICAL REPLAY</StatusBadge>}
+            />
+
+            {isProduction || !catalog ? (
+              <EmptyState
+                title={isProduction ? 'ML Replay Disabled in Production Mode' : 'Connecting to ML Forecast Service…'}
+                description={
+                  isProduction
+                    ? 'Simulated demand replay is quarantined when RATHNITI_ENV=production.'
+                    : 'Ensure the backend API is running in demo or development mode.'
+                }
+              />
+            ) : (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+                <div
+                  style={{
+                    display: 'grid',
+                    gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))',
+                    gap: 12,
+                    alignItems: 'end',
+                  }}
+                >
+                  <div>
+                    <label style={{ display: 'block', fontSize: 12, opacity: 0.78, marginBottom: 4 }}>
+                      Simulated Transport Route
+                    </label>
+                    <select
+                      className="ui-input"
+                      value={selectedRouteId}
+                      onChange={(e) => handleRouteChange(e.target.value)}
+                      style={{ width: '100%', padding: '8px 10px', borderRadius: 8 }}
+                    >
+                      {catalog.routes.map((r) => (
+                        <option key={r.route_id} value={r.route_id}>
+                          {r.route_id}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label style={{ display: 'block', fontSize: 12, opacity: 0.78, marginBottom: 4 }}>
+                      Bus Stop
+                    </label>
+                    <select
+                      className="ui-input"
+                      value={selectedStopId}
+                      onChange={(e) => {
+                        setSelectedStopId(e.target.value);
+                        setForecast(null);
+                      }}
+                      style={{ width: '100%', padding: '8px 10px', borderRadius: 8 }}
+                    >
+                      {currentStops.map((s) => (
+                        <option key={s.stop_id} value={s.stop_id}>
+                          {s.stop_name} ({s.stop_id})
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label style={{ display: 'block', fontSize: 12, opacity: 0.78, marginBottom: 4 }}>
+                      Historical Simulation Timestamp
+                    </label>
+                    <select
+                      className="ui-input"
+                      value={selectedTimestamp}
+                      onChange={(e) => {
+                        setSelectedTimestamp(e.target.value);
+                        setForecast(null);
+                      }}
+                      style={{ width: '100%', padding: '8px 10px', borderRadius: 8 }}
+                    >
+                      {catalog.timestamps.map((ts) => (
+                        <option key={ts} value={ts}>
+                          {ts.replace('T', ' ')}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
+                    <button
+                      type="button"
+                      className="btn btn-primary"
+                      onClick={handleGenerateForecast}
+                      disabled={isForecasting || !selectedRouteId || !selectedStopId || !selectedTimestamp}
+                      style={{ width: '100%', display: 'inline-flex', justifyContent: 'center', gap: 6 }}
+                    >
+                      <Sparkles size={15} />
+                      {isForecasting ? 'Forecasting…' : 'Generate Demand Forecast'}
+                    </button>
+                  </div>
+                </div>
+
+                {forecastError && (
+                  <div style={{ color: '#e05252', fontSize: 13 }}>{forecastError}</div>
+                )}
+
+                {forecast && (
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+                    <div
+                      style={{
+                        display: 'grid',
+                        gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
+                        gap: 12,
+                      }}
+                    >
+                      <MetricCard
+                        label="t + 15 min Forecast"
+                        value={`${forecast.prediction_15m.toFixed(1)} pax`}
+                        sub="Single 15-min interval · SIMULATED"
+                        accentColor="var(--saffron)"
+                        mono
+                      />
+                      <MetricCard
+                        label="t + 30 min Forecast"
+                        value={`${forecast.prediction_30m.toFixed(1)} pax`}
+                        sub="Single 15-min interval · SIMULATED"
+                        accentColor="var(--muted-teal)"
+                        mono
+                      />
+                      <MetricCard
+                        label="t + 60 min Forecast"
+                        value={`${forecast.prediction_60m.toFixed(1)} pax`}
+                        sub="Single 15-min interval · SIMULATED"
+                        accentColor="var(--nawabi-green)"
+                        mono
+                      />
+                      <MetricCard
+                        label="Observed at Origin (t)"
+                        value={`${forecast.observed_arrivals_at_t} pax`}
+                        sub={`1h rolling mean: ${forecast.rolling_mean_1h}`}
+                        accentColor="var(--antique-gold)"
+                        mono
+                      />
+                    </div>
+                    <div style={{ fontSize: 12, opacity: 0.78 }}>
+                      <strong>Model:</strong> {forecast.model_version} · <strong>Provenance:</strong>{' '}
+                      {forecast.source_provenance} ({forecast.replay_mode}) ·{' '}
+                      {forecast.target_interval_semantics}
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        </div>
+      </ContentGrid>
 
       {/* Row 1: 4 MetricCards */}
       <ContentGrid>

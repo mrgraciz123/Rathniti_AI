@@ -1,0 +1,13 @@
+# Minimal runtime + ML inference dependencies for Render deployment
+# Verified against Python 3.12.10 in local .venv (excludes dev/training-only tools)
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+httpx==0.28.1
+pydantic==2.14.1
+sqlalchemy==2.1.9
+networkx==3.7
+numpy==2.5.5
+scipy==1.18.1
+pandas==3.1.1
+scikit-learn==1.9.1
+joblib==1.6.0

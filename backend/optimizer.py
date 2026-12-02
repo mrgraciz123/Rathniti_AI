@@ -69,10 +69,11 @@ class FleetOptimizer:
             allocations: list[AllocationPlan] = []
             after_waits = []
             explanations: list[str] = [
+                "PROTOTYPE HEURISTIC: Rule-based allocation using fixed corridor assignments (OR-Tools solver not yet integrated).",
                 "MEASURED BASELINE: Verified active operational fleet of 5 vehicles across 3 Lucknow corridors.",
                 "CONSTRAINTS ENFORCED: Corridor 101 cycle time 45m; Corridor 204 cycle time 40m; Corridor 308 cycle time 60m.",
                 "PROJECTED ALLOCATION: Redeployed idle reserve unit RTH-104 to Corridor 101 to relieve peak crowding (projected headway 22.5m -> 15.0m).",
-                "VALIDATION ADVISORY: Reported 32.8% improvement is a mathematical projection under simulated peak load. Empirical validation with LCTSL dispatch required before field claims.",
+                "VALIDATION ADVISORY: Reported improvement is a mathematical projection under simulated load. Empirical validation with LCTSL dispatch required before field claims.",
             ]
 
             for r in routes:

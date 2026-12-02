@@ -1,0 +1,5 @@
+route_id,agency_id,route_short_name,route_long_name,route_type
+ROUTE-LKO-101,RATHNITI_SIMULATED,LKO-101,Corridor 1: Charbagh to Munshi Pulia [SIMULATED_DEV_FIXTURE],3
+ROUTE-LKO-204,RATHNITI_SIMULATED,LKO-204,Corridor 2: Hazratganj to Gomti Nagar Ext [SIMULATED_DEV_FIXTURE],3
+ROUTE-LKO-308,RATHNITI_SIMULATED,LKO-308,Corridor 3: Alambagh to Engineering College [SIMULATED_DEV_FIXTURE],3
+LCTSL-101,RATHNITI_SIMULATED,LCTSL-101,LCTSL Route 101: Charbagh to Dayal Institute / BBD [SIMULATED_DEV_FIXTURE],3

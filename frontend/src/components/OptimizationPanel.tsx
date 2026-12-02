@@ -55,7 +55,7 @@ export default function OptimizationPanel({
     <PageContainer>
       <PageHeader
         title="Fleet Optimisation"
-        subtitle="Advisory proportional-headway allocation and demand balancing"
+        subtitle="Prototype heuristic allocation (rule-based baseline · OR-Tools not yet integrated)"
         actions={
           !isProduction ? (
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>

@@ -1,0 +1,1 @@
+event_id,session_id,source_namespace,source_stop_id,source_route_id,raw_direction_id,trip_id,vehicle_id,arrival_timestamp,departure_timestamp,boardings,alightings,onboard_load_before,onboard_load_after,measurement_method,provenance

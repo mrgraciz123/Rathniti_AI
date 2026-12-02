@@ -32,9 +32,14 @@ import {
   BarChart3,
   Database,
   Monitor,
+  Bell,
+  Menu,
+  X,
+  HelpCircle,
 } from 'lucide-react';
 import { PageContainer, PageHeader, StatusBadge } from './components/ui/LayoutPrimitives';
 import MapPanel from './components/ui/MapPanel';
+import { RumiDarwazaGoldIcon, SidebarGoldenSkyline } from './components/ui/LucknowIllustrations';
 
 // Passenger Screens
 import PassengerHome from './components/passenger/PassengerHome';
@@ -51,6 +56,7 @@ import OptimizationPanel from './components/OptimizationPanel';
 import DemandAnalytics from './components/DemandAnalytics';
 import Sustainability from './components/operator/Sustainability';
 import DataSources from './components/operator/DataSources';
+import HowItWorks from './components/operator/HowItWorks';
 import type { SyncNotification } from './components/ChaloIntegrationCard';
 
 type AppRole = 'passenger' | 'operator';
@@ -61,7 +67,8 @@ type OperatorTab =
   | 'optimization'
   | 'analytics'
   | 'sustainability'
-  | 'sources';
+  | 'sources'
+  | 'how-it-works';
 type PassengerTab = 'home' | 'explore' | 'plan' | 'track' | 'mobility' | 'harit';
 type ConnectionState = 'checking' | 'connected' | 'disconnected';
 
@@ -78,8 +85,9 @@ export default function App() {
   const [appRole, setAppRole] = useState<AppRole>('passenger');
   const [operatorTab, setOperatorTab] = useState<OperatorTab>('overview');
   const [passengerTab, setPassengerTab] = useState<PassengerTab>('home');
+  const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
 
-  // System & Data Availability State (explicitly separated)
+  // System & Data Availability State
   const [connectionState, setConnectionState] = useState<ConnectionState>('checking');
   const [healthData, setHealthData] = useState<HealthResponse | null>(null);
   const [lastChecked, setLastChecked] = useState<string>('Never');
@@ -404,363 +412,426 @@ export default function App() {
   const productionView = !healthData || healthData.mode === 'production';
   const simulationAvailable = Boolean(healthData && healthData.mode !== 'production' && !vehiclesUnavailable);
 
+  const passengerNavItems = [
+    { key: 'home', label: 'Home', icon: <Home size={17} /> },
+    { key: 'explore', label: 'Explore', icon: <Compass size={17} /> },
+    { key: 'plan', label: 'Journey Plan', icon: <RouteIcon size={17} /> },
+    { key: 'track', label: 'Live Track', icon: <Radio size={17} /> },
+    {
+      key: 'mobility',
+      label: 'Meri Sawari',
+      icon: <User size={17} />,
+      badge: savedData.savedRoutes.length,
+    },
+    { key: 'harit', label: 'Harit Safar', icon: <Leaf size={17} /> },
+  ] as const;
+
+  const operatorNavItems = [
+    { key: 'overview', label: 'Overview', icon: <LayoutDashboard size={17} /> },
+    { key: 'map', label: 'Network Map', icon: <MapIcon size={17} /> },
+    { key: 'fleet', label: 'Live Fleet', icon: <Bus size={17} /> },
+    { key: 'optimization', label: 'Optimisation', icon: <Zap size={17} /> },
+    { key: 'analytics', label: 'Route Analytics', icon: <BarChart3 size={17} /> },
+    { key: 'sustainability', label: 'Sustainability', icon: <Leaf size={17} /> },
+    { key: 'sources', label: 'Data & Sources', icon: <Database size={17} /> },
+    { key: 'how-it-works', label: 'How It Works', icon: <HelpCircle size={17} /> },
+  ] as const;
+
   return (
-    <div className="app-container">
-      {/* Compact Brand & Mode Header */}
-      <header className="app-header">
-        <div className="brand-mark">
-          <div className="brand-logo">
-            <img src="/rathniti-logo.jpg" alt="Rathniti AI Logo" className="brand-logo__img" />
-          </div>
-          <div>
-            <h1 className="brand-name">Rathniti AI</h1>
-            <p className="brand-tagline">Tehzeeb in Every Journey</p>
-          </div>
-        </div>
-
-        <div className="role-switcher" role="tablist" aria-label="Application mode">
-          <button
-            type="button"
-            role="tab"
-            aria-selected={appRole === 'passenger'}
-            className={`role-btn ${appRole === 'passenger' ? 'active' : ''}`}
-            onClick={() => setAppRole('passenger')}
-          >
-            <User size={14} /> Safar
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={appRole === 'operator'}
-            className={`role-btn ${appRole === 'operator' ? 'active' : ''}`}
-            onClick={() => setAppRole('operator')}
-          >
-            <Monitor size={14} /> Sanchaalan
-          </button>
-        </div>
-
-        <div className="header-right">
-          <StatusBadge
-            tone={
-              connectionState === 'connected'
-                ? 'green'
-                : connectionState === 'disconnected'
-                ? 'error'
-                : 'gold'
-            }
-            dot
-          >
-            App: {connectionState === 'connected' ? 'Online' : connectionState === 'disconnected' ? 'Offline' : 'Checking'}
-          </StatusBadge>
-        </div>
-      </header>
-
-      {/* Compact Data & Simulation Status Strip (no raw 503 banners) */}
-      <div className="status-strip" role="status">
-        <div className="status-strip__left">
-          <StatusBadge tone={healthData?.provider_connected ? 'green' : 'neutral'}>
-            Live Feed: {healthData?.provider_connected ? 'Connected' : 'Unavailable'}
-          </StatusBadge>
-          <StatusBadge tone={simulationAvailable ? 'gold' : 'neutral'}>
-            Simulation: {simulationAvailable ? 'Available (SIMULATED)' : 'Disabled in Production'}
-          </StatusBadge>
-          <span>
-            {productionView
-              ? 'No authorized live transport provider is connected; synthetic data is isolated.'
-              : 'Development mode active: vehicle positions and ETAs are SIMULATED.'}
-          </span>
-        </div>
-        <span className="mono" style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
-          Checked {lastChecked}
-        </span>
-      </div>
+    <div className="app-shell">
+      {/* Mobile Drawer Backdrop */}
+      <div
+        className={`drawer-backdrop ${mobileMenuOpen ? 'is-open' : ''}`}
+        onClick={() => setMobileMenuOpen(false)}
+      />
 
       {/* =====================================================================
-          PASSENGER EXPERIENCE — SAFAR
+          PERMANENT LEFT SIDEBAR (Deep Midnight Navy — #172B40)
           ===================================================================== */}
-      {appRole === 'passenger' && (
-        <div className="passenger-shell">
-          <nav className="passenger-top-nav" aria-label="Passenger navigation">
-            {(
-              [
-                { key: 'home', label: 'Home', icon: <Home size={15} /> },
-                { key: 'explore', label: 'Explore', icon: <Compass size={15} /> },
-                { key: 'plan', label: 'Journey Plan', icon: <RouteIcon size={15} /> },
-                { key: 'track', label: 'Live Track', icon: <Radio size={15} /> },
-                {
-                  key: 'mobility',
-                  label: 'Meri Sawari',
-                  icon: <User size={15} />,
-                  badge: savedData.savedRoutes.length,
-                },
-                { key: 'harit', label: 'Harit Safar', icon: <Leaf size={15} /> },
-              ] as const
-            ).map((item) => (
-              <button
-                key={item.key}
-                type="button"
-                className={`p-nav-btn ${passengerTab === item.key ? 'active' : ''}`}
-                onClick={() => setPassengerTab(item.key)}
-              >
-                {item.icon}
-                <span>{item.label}</span>
-                {'badge' in item && item.badge > 0 && (
-                  <span className="badge-count">{item.badge}</span>
-                )}
-              </button>
-            ))}
-          </nav>
+      <aside className={`nawabi-sidebar ${mobileMenuOpen ? 'is-open' : ''}`} aria-label="Main navigation">
+        {/* Sweeping Golden Decorative Ribbon */}
+        <svg className="nawabi-sidebar__curve" viewBox="0 0 280 36" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="sidebarGoldCurve" x1="0" y1="0" x2="280" y2="0" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#FBE5B2" stopOpacity="0.95" />
+              <stop offset="55%" stopColor="#E58A27" stopOpacity="0.85" />
+              <stop offset="100%" stopColor="#B69A6A" stopOpacity="0.2" />
+            </linearGradient>
+          </defs>
+          <path d="M0 28 Q95 4 280 18 L280 24 Q95 10 0 33 Z" fill="url(#sidebarGoldCurve)" opacity="0.22" />
+          <path d="M0 28 Q95 4 280 18" stroke="url(#sidebarGoldCurve)" strokeWidth="2" fill="none" />
+        </svg>
 
-          <main className="passenger-main">
-            {passengerTab === 'home' && (
-              <PassengerHome
-                nearbyStops={nearbyStops}
-                nearbyBuses={nearbyBuses}
-                alerts={alerts}
-                routes={routes}
-                vehicles={vehicles}
-                onSelectBus={(vid) => {
-                  setSelectedVehicleId(vid);
-                  setPassengerTab('track');
-                }}
-                onNavigateTab={setPassengerTab}
-                onQuickPlan={(orig, dest) => {
-                  setPlannerOrigin(orig);
-                  setPlannerDestination(dest);
-                  setPassengerTab('plan');
-                }}
-                isProduction={productionView}
-              />
-            )}
-
-            {passengerTab === 'explore' && (
-              <Explore
-                nearbyStops={nearbyStops}
-                routes={routes}
-                vehicles={vehicles}
-                isProduction={productionView}
-                onPlanToStop={(stopName) => {
-                  setPlannerDestination(stopName);
-                  setPassengerTab('plan');
-                }}
-              />
-            )}
-
-            {passengerTab === 'plan' && (
-              <JourneyPlanner
-                initialOrigin={plannerOrigin}
-                initialDestination={plannerDestination}
-                routes={routes}
-                onTrackBus={(rId) => {
-                  const bus = vehicles.find((v) => v.route_id === rId);
-                  if (bus) setSelectedVehicleId(bus.vehicle_id);
-                  setPassengerTab('track');
-                }}
-                onSaveRoute={toggleSaveRoute}
-                isRouteSaved={isRouteSaved}
-                isProduction={productionView}
-              />
-            )}
-
-            {passengerTab === 'track' && (
-              <LiveBusTracking
-                vehicles={vehicles}
-                routes={routes}
-                selectedVehicleId={selectedVehicleId}
-                onSelectVehicle={setSelectedVehicleId}
-                onSaveRoute={toggleSaveRoute}
-                isRouteSaved={isRouteSaved}
-                isProduction={productionView}
-                lastUpdated={lastChecked}
-                vehiclesUnavailable={vehiclesUnavailable}
-              />
-            )}
-
-            {passengerTab === 'mobility' && (
-              <MyMobility
-                savedData={savedData}
-                onUpdateSavedData={handleUpdateSavedData}
-                routes={routes}
-                alerts={alerts}
-                onTrackRoute={(rId) => {
-                  const bus = vehicles.find((v) => v.route_id === rId);
-                  if (bus) setSelectedVehicleId(bus.vehicle_id);
-                  setPassengerTab('track');
-                }}
-              />
-            )}
-
-            {passengerTab === 'harit' && <HaritSafar />}
-          </main>
-
-          <nav className="mobile-bottom-bar" aria-label="Mobile passenger navigation">
-            {(
-              [
-                { key: 'home', label: 'Home', icon: <Home size={18} /> },
-                { key: 'explore', label: 'Explore', icon: <Compass size={18} /> },
-                { key: 'plan', label: 'Plan', icon: <RouteIcon size={18} /> },
-                { key: 'track', label: 'Track', icon: <Radio size={18} /> },
-                { key: 'mobility', label: 'Sawari', icon: <User size={18} /> },
-                { key: 'harit', label: 'Harit', icon: <Leaf size={18} /> },
-              ] as const
-            ).map((item) => (
-              <button
-                key={item.key}
-                type="button"
-                className={`mob-btn ${passengerTab === item.key ? 'active' : ''}`}
-                onClick={() => setPassengerTab(item.key)}
-              >
-                {item.icon}
-                <span>{item.label}</span>
-              </button>
-            ))}
-          </nav>
-        </div>
-      )}
-
-      {/* =====================================================================
-          OPERATOR EXPERIENCE — SANCHAALAN
-          ===================================================================== */}
-      {appRole === 'operator' && (
-        <div className="operator-shell">
-          <aside className="operator-sidebar">
-            <div className="op-sidebar-label">Sanchaalan Suite</div>
-            <nav className="op-sidebar-nav" aria-label="Operator navigation">
-              {(
-                [
-                  { key: 'overview', label: 'Overview', icon: <LayoutDashboard size={16} /> },
-                  { key: 'map', label: 'Network Map', icon: <MapIcon size={16} /> },
-                  { key: 'fleet', label: 'Live Fleet', icon: <Bus size={16} /> },
-                  { key: 'optimization', label: 'Optimisation', icon: <Zap size={16} /> },
-                  { key: 'analytics', label: 'Route Analytics', icon: <BarChart3 size={16} /> },
-                  { key: 'sustainability', label: 'Sustainability', icon: <Leaf size={16} /> },
-                  { key: 'sources', label: 'Data & Sources', icon: <Database size={16} /> },
-                ] as const
-              ).map((item) => (
-                <button
-                  key={item.key}
-                  type="button"
-                  className={`op-nav-item ${operatorTab === item.key ? 'active' : ''}`}
-                  onClick={() => setOperatorTab(item.key)}
-                >
-                  {item.icon}
-                  <span>{item.label}</span>
-                </button>
-              ))}
-            </nav>
-
-            <div className="op-sidebar-footer">
-              <strong style={{ color: 'var(--deep-slate)' }}>System Runtime</strong>
-              <span>Mode: {healthData?.mode || 'production'}</span>
-              <span>DB: SQLite ({healthData?.persistence || 'Local'})</span>
-              <span>Corridors: {routes.length}</span>
+        <div className="nawabi-sidebar__top">
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+            <div className="sidebar-brand">
+              <div className="sidebar-brand__logo">
+                <img src="/rathniti-logo.jpg" alt="Rathniti AI Logo" />
+              </div>
+              <div>
+                <h1 className="sidebar-brand__name">Rathniti AI</h1>
+                <p className="sidebar-brand__tagline">Tehzeeb in Every Journey</p>
+              </div>
             </div>
-          </aside>
-
-          <main className="operator-main">
-            {operatorTab === 'overview' && (
-              <OperatorOverview
-                vehicles={vehicles}
-                routes={routes}
-                demandList={demandList}
-                alerts={alerts}
-                isSimulating={isSimulating}
-                onToggleAutoSim={() => setIsSimulating(!isSimulating)}
-                onStepSimulation={handleStepSimulation}
-                onResetFleet={handleResetFleet}
-                isProduction={productionView}
-              />
+            {mobileMenuOpen && (
+              <button
+                type="button"
+                className="btn-ghost"
+                style={{ color: '#fff', padding: 6 }}
+                onClick={() => setMobileMenuOpen(false)}
+                aria-label="Close navigation menu"
+              >
+                <X size={18} />
+              </button>
             )}
+          </div>
 
-            {operatorTab === 'map' && (
-              <PageContainer>
-                <PageHeader
-                  title="Lucknow Network Map"
-                  subtitle="Corridor geometry, boarding stops, and vehicle positions"
-                />
-                <MapPanel
+          <nav className="sidebar-nav-list">
+            {appRole === 'passenger'
+              ? passengerNavItems.map((item) => (
+                  <button
+                    key={item.key}
+                    type="button"
+                    className={`sidebar-nav-btn ${passengerTab === item.key ? 'active' : ''}`}
+                    onClick={() => {
+                      setPassengerTab(item.key);
+                      setMobileMenuOpen(false);
+                    }}
+                  >
+                    <span className="sidebar-nav-btn__left">
+                      {item.icon}
+                      <span>{item.label}</span>
+                    </span>
+                    {'badge' in item && item.badge > 0 && (
+                      <span className="sidebar-nav-badge">{item.badge}</span>
+                    )}
+                  </button>
+                ))
+              : operatorNavItems.map((item) => (
+                  <button
+                    key={item.key}
+                    type="button"
+                    className={`sidebar-nav-btn ${operatorTab === item.key ? 'active' : ''}`}
+                    onClick={() => {
+                      setOperatorTab(item.key);
+                      setMobileMenuOpen(false);
+                    }}
+                  >
+                    <span className="sidebar-nav-btn__left">
+                      {item.icon}
+                      <span>{item.label}</span>
+                    </span>
+                  </button>
+                ))}
+          </nav>
+        </div>
+
+        {/* Bottom Lucknow Transit Network Identity + Golden Skyline */}
+        <div className="sidebar-identity">
+          <div className="sidebar-identity__card">
+            <RumiDarwazaGoldIcon />
+            <div>
+              <div className="sidebar-identity__title">Lucknow Transit Network</div>
+              <p className="sidebar-identity__meta">
+                Bus • Metro • Walk<br />
+                Multimodal Mobility
+              </p>
+            </div>
+          </div>
+          <div className="sidebar-skyline-wrap">
+            <SidebarGoldenSkyline />
+          </div>
+        </div>
+      </aside>
+
+      {/* =====================================================================
+          RIGHT WORKSPACE COLUMN
+          ===================================================================== */}
+      <div className="workspace-column">
+        {/* Top Utility Bar */}
+        <div className="top-utility-bar">
+          <div className="top-utility-bar__left">
+            <button
+              type="button"
+              className="mobile-menu-btn"
+              onClick={() => setMobileMenuOpen(true)}
+              aria-label="Open navigation drawer"
+            >
+              <Menu size={18} />
+            </button>
+          </div>
+
+          <div className="role-switcher" role="tablist" aria-label="Application mode">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={appRole === 'passenger'}
+              className={`role-btn ${appRole === 'passenger' ? 'active' : ''}`}
+              onClick={() => setAppRole('passenger')}
+            >
+              <User size={14} /> Safar
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={appRole === 'operator'}
+              className={`role-btn ${appRole === 'operator' ? 'active--navy' : ''}`}
+              onClick={() => setAppRole('operator')}
+            >
+              <Monitor size={14} /> Sanchaalan
+            </button>
+          </div>
+
+          <div className="top-utility-bar__right">
+            <button
+              type="button"
+              className="notif-btn"
+              onClick={() => {
+                if (appRole === 'passenger') setPassengerTab('mobility');
+                else setOperatorTab('overview');
+              }}
+              aria-label="Service alerts"
+              title="View service alerts"
+            >
+              <Bell size={16} />
+              {alerts.length > 0 && <span className="notif-btn__dot" />}
+            </button>
+
+            <StatusBadge
+              tone={
+                connectionState === 'connected'
+                  ? 'green'
+                  : connectionState === 'disconnected'
+                  ? 'error'
+                  : 'gold'
+              }
+              dot
+            >
+              App: {connectionState === 'connected' ? 'Online' : connectionState === 'disconnected' ? 'Offline' : 'Checking'}
+            </StatusBadge>
+          </div>
+        </div>
+
+        {/* Workspace Main Screens */}
+        <main className="workspace-main">
+          {/* Compact Glass System Status Strip */}
+          <div style={{ paddingTop: 12 }}>
+            <div className="status-strip" role="status">
+              <div className="status-strip__left">
+                <StatusBadge tone={healthData?.provider_connected ? 'green' : 'saffron'}>
+                  Live Feed: {healthData?.provider_connected ? 'Connected' : 'Unavailable'}
+                </StatusBadge>
+                <StatusBadge tone={simulationAvailable ? 'gold' : 'navy'}>
+                  Simulation: {simulationAvailable ? 'Available (SIMULATED)' : 'Disabled in Production'}
+                </StatusBadge>
+                <span>
+                  {productionView
+                    ? 'No authorized live transport provider is connected; synthetic data is isolated.'
+                    : 'Development mode active: vehicle positions and ETAs are SIMULATED.'}
+                </span>
+              </div>
+              <span className="mono" style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+                Checked {lastChecked}
+              </span>
+            </div>
+          </div>
+
+          {appRole === 'passenger' && (
+            <>
+              {passengerTab === 'home' && (
+                <PassengerHome
+                  nearbyStops={nearbyStops}
+                  nearbyBuses={nearbyBuses}
+                  alerts={alerts}
                   routes={routes}
                   vehicles={vehicles}
-                  allowSimulation={!productionView}
-                  height={580}
-                  footerLeft={
-                    <span>
-                      {routes.length} corridors · {vehicles.length} vehicles
-                    </span>
-                  }
-                  footerRight={
-                    <StatusBadge tone={productionView ? 'gold' : 'saffron'}>
-                      {productionView ? 'LIVE FEED UNAVAILABLE' : 'SIMULATED'}
-                    </StatusBadge>
-                  }
+                  onSelectBus={(vid) => {
+                    setSelectedVehicleId(vid);
+                    setPassengerTab('track');
+                  }}
+                  onNavigateTab={setPassengerTab}
+                  onQuickPlan={(orig, dest) => {
+                    setPlannerOrigin(orig);
+                    setPlannerDestination(dest);
+                    setPassengerTab('plan');
+                  }}
+                  isProduction={productionView}
                 />
-              </PageContainer>
-            )}
+              )}
 
-            {operatorTab === 'fleet' && (
-              <LiveFleet
-                vehicles={vehicles}
-                routes={routes}
-                onUpdateVehicle={handleUpdateVehicle}
-                onRefresh={fetchVehicles}
-                isLoading={isFleetLoading}
-                isProduction={productionView}
-              />
-            )}
+              {passengerTab === 'explore' && (
+                <Explore
+                  nearbyStops={nearbyStops}
+                  routes={routes}
+                  vehicles={vehicles}
+                  isProduction={productionView}
+                  onPlanToStop={(stopName) => {
+                    setPlannerDestination(stopName);
+                    setPassengerTab('plan');
+                  }}
+                />
+              )}
 
-            {operatorTab === 'optimization' && (
-              <OptimizationPanel
-                optimizationResult={optimizationResult}
-                onRunOptimization={handleRunOptimization}
-                onApplyPlan={handleApplyPlan}
-                isOptimizing={isOptimizing}
-                isApplying={isApplying}
-                isPeak={isPeak}
-                onTogglePeak={(peak) => {
-                  setIsPeak(peak);
-                  fetchDemand(peak);
-                  handleRunOptimization(peak);
-                }}
-                applySuccessMessage={applySuccessMessage}
-                isProduction={productionView}
-              />
-            )}
+              {passengerTab === 'plan' && (
+                <JourneyPlanner
+                  initialOrigin={plannerOrigin}
+                  initialDestination={plannerDestination}
+                  routes={routes}
+                  onTrackBus={(rId) => {
+                    const bus = vehicles.find((v) => v.route_id === rId);
+                    if (bus) setSelectedVehicleId(bus.vehicle_id);
+                    setPassengerTab('track');
+                  }}
+                  onSaveRoute={toggleSaveRoute}
+                  isRouteSaved={isRouteSaved}
+                  isProduction={productionView}
+                />
+              )}
 
-            {operatorTab === 'analytics' && (
-              <DemandAnalytics
-                vehicles={vehicles}
-                demandList={demandList}
-                optimizationResult={optimizationResult}
-                isProduction={productionView}
-              />
-            )}
+              {passengerTab === 'track' && (
+                <LiveBusTracking
+                  vehicles={vehicles}
+                  routes={routes}
+                  selectedVehicleId={selectedVehicleId}
+                  onSelectVehicle={setSelectedVehicleId}
+                  onSaveRoute={toggleSaveRoute}
+                  isRouteSaved={isRouteSaved}
+                  isProduction={productionView}
+                  lastUpdated={lastChecked}
+                  vehiclesUnavailable={vehiclesUnavailable}
+                />
+              )}
 
-            {operatorTab === 'sustainability' && (
-              <Sustainability
-                optimizationResult={optimizationResult}
-                vehicles={vehicles}
-                isProduction={productionView}
-              />
-            )}
+              {passengerTab === 'mobility' && (
+                <MyMobility
+                  savedData={savedData}
+                  onUpdateSavedData={handleUpdateSavedData}
+                  routes={routes}
+                  alerts={alerts}
+                  onTrackRoute={(rId) => {
+                    const bus = vehicles.find((v) => v.route_id === rId);
+                    if (bus) setSelectedVehicleId(bus.vehicle_id);
+                    setPassengerTab('track');
+                  }}
+                />
+              )}
 
-            {operatorTab === 'sources' && (
-              <DataSources
-                chaloStatus={chaloStatus}
-                onSetProvider={handleSetChaloProvider}
-                onSyncTelemetry={handleSyncChalo}
-                isSyncing={isSyncing}
-                syncNotification={syncNotification}
-                isProduction={productionView}
-              />
-            )}
-          </main>
-        </div>
-      )}
+              {passengerTab === 'harit' && <HaritSafar />}
+            </>
+          )}
 
-      <footer className="app-footer">
-        <span>Rathniti AI — Lucknow Urban Mobility Intelligence</span>
-        <span>Map data &copy; OpenStreetMap contributors · Simulated data explicitly labelled</span>
-      </footer>
+          {appRole === 'operator' && (
+            <>
+              {operatorTab === 'overview' && (
+                <OperatorOverview
+                  vehicles={vehicles}
+                  routes={routes}
+                  demandList={demandList}
+                  alerts={alerts}
+                  optimizationResult={optimizationResult}
+                  onNavigateTab={setOperatorTab}
+                  isSimulating={isSimulating}
+                  onToggleAutoSim={() => setIsSimulating(!isSimulating)}
+                  onStepSimulation={handleStepSimulation}
+                  onResetFleet={handleResetFleet}
+                  isProduction={productionView}
+                />
+              )}
+
+              {operatorTab === 'map' && (
+                <PageContainer>
+                  <PageHeader
+                    title="Lucknow"
+                    accentTitle="Network Map"
+                    subtitle="Corridor geometry, boarding stops, and vehicle positions"
+                    showArchitecture
+                  />
+                  <MapPanel
+                    routes={routes}
+                    vehicles={vehicles}
+                    allowSimulation={!productionView}
+                    height={560}
+                    footerLeft={
+                      <span>
+                        {routes.length} corridors · {vehicles.length} vehicles
+                      </span>
+                    }
+                    footerRight={
+                      <StatusBadge tone={productionView ? 'gold' : 'saffron'}>
+                        {productionView ? 'LIVE FEED UNAVAILABLE' : 'SIMULATED'}
+                      </StatusBadge>
+                    }
+                  />
+                </PageContainer>
+              )}
+
+              {operatorTab === 'fleet' && (
+                <LiveFleet
+                  vehicles={vehicles}
+                  routes={routes}
+                  onUpdateVehicle={handleUpdateVehicle}
+                  onRefresh={fetchVehicles}
+                  isLoading={isFleetLoading}
+                  isProduction={productionView}
+                />
+              )}
+
+              {operatorTab === 'optimization' && (
+                <OptimizationPanel
+                  optimizationResult={optimizationResult}
+                  onRunOptimization={handleRunOptimization}
+                  onApplyPlan={handleApplyPlan}
+                  isOptimizing={isOptimizing}
+                  isApplying={isApplying}
+                  isPeak={isPeak}
+                  onTogglePeak={(peak) => {
+                    setIsPeak(peak);
+                    fetchDemand(peak);
+                    handleRunOptimization(peak);
+                  }}
+                  applySuccessMessage={applySuccessMessage}
+                  isProduction={productionView}
+                />
+              )}
+
+              {operatorTab === 'analytics' && (
+                <DemandAnalytics
+                  vehicles={vehicles}
+                  demandList={demandList}
+                  optimizationResult={optimizationResult}
+                  isProduction={productionView}
+                />
+              )}
+
+              {operatorTab === 'sustainability' && (
+                <Sustainability
+                  optimizationResult={optimizationResult}
+                  vehicles={vehicles}
+                  isProduction={productionView}
+                />
+              )}
+
+              {operatorTab === 'sources' && (
+                <DataSources
+                  chaloStatus={chaloStatus}
+                  onSetProvider={handleSetChaloProvider}
+                  onSyncTelemetry={handleSyncChalo}
+                  isSyncing={isSyncing}
+                  syncNotification={syncNotification}
+                  isProduction={productionView}
+                />
+              )}
+
+              {operatorTab === 'how-it-works' && <HowItWorks />}
+            </>
+          )}
+        </main>
+
+        <footer className="app-footer">
+          <span>Rathniti AI — Nawabi Modernism Urban Mobility Interface</span>
+          <span>Map data &copy; OpenStreetMap contributors · Simulated data explicitly labelled</span>
+        </footer>
+      </div>
     </div>
   );
 }

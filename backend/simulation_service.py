@@ -6,6 +6,7 @@ Updates vehicle positions incrementally along their assigned Lucknow corridors.
 import math
 from backend.database import SessionLocal, VehicleDB, RouteDB, StopDB, get_current_iso_time
 from backend.models import FleetResponse, Vehicle
+from backend.runtime_config import is_demo
 
 
 class SimulationService:
@@ -23,11 +24,27 @@ class SimulationService:
                 stops_by_route.setdefault(s.route_id, []).append(s)
 
             self._step_counter += 1
+            demo_mode = is_demo()
+            simulated_vehicles: list[Vehicle] = []
 
             for v in vehicles:
                 if v.status == "IDLE":
                     # Keep idle buses parked with 0 speed
-                    v.speed_kmph = 0.0
+                    if not demo_mode:
+                        v.speed_kmph = 0.0
+                    simulated_vehicles.append(
+                        Vehicle(
+                            vehicle_id=v.vehicle_id,
+                            route_id=v.route_id,
+                            status=v.status,
+                            latitude=v.latitude,
+                            longitude=v.longitude,
+                            speed_kmph=0.0,
+                            capacity=v.capacity,
+                            data_source="SIMULATED",
+                            last_updated=v.last_updated,
+                        )
+                    )
                     continue
 
                 stops = stops_by_route.get(v.route_id, [])
@@ -36,7 +53,6 @@ class SimulationService:
 
                 # Compute cyclic position along stops
                 num_stops = len(stops)
-                # Offset each bus slightly based on its vehicle_id hash
                 bus_num = int(v.vehicle_id.split("-")[-1])
                 phase = (self._step_counter + bus_num * 2) % (num_stops * 10)
                 seg_idx = (phase // 10) % num_stops
@@ -48,37 +64,38 @@ class SimulationService:
 
                 new_lat = round(s1.latitude + frac * (s2.latitude - s1.latitude), 5)
                 new_lon = round(s1.longitude + frac * (s2.longitude - s1.longitude), 5)
-
-                # Simulated speed varies between 20 and 42 km/h
                 new_speed = round(22.0 + 15.0 * math.sin((phase / 10.0) * math.pi), 1)
+                new_status = "IN_TRANSIT" if new_speed > 5.0 else "STOPPED"
+                new_ts = get_current_iso_time()
 
-                v.latitude = new_lat
-                v.longitude = new_lon
-                v.speed_kmph = new_speed
-                v.status = "IN_TRANSIT" if new_speed > 5.0 else "STOPPED"
-                v.last_updated = get_current_iso_time()
+                if not demo_mode:
+                    v.latitude = new_lat
+                    v.longitude = new_lon
+                    v.speed_kmph = new_speed
+                    v.status = new_status
+                    v.last_updated = new_ts
 
-            session.commit()
-
-            updated = [
-                Vehicle(
-                    vehicle_id=row.vehicle_id,
-                    route_id=row.route_id,
-                    status=row.status,
-                    latitude=row.latitude,
-                    longitude=row.longitude,
-                    speed_kmph=row.speed_kmph,
-                    capacity=row.capacity,
-                    data_source="SIMULATED",
-                    last_updated=row.last_updated,
+                simulated_vehicles.append(
+                    Vehicle(
+                        vehicle_id=v.vehicle_id,
+                        route_id=v.route_id,
+                        status=new_status,
+                        latitude=new_lat,
+                        longitude=new_lon,
+                        speed_kmph=new_speed,
+                        capacity=v.capacity,
+                        data_source="SIMULATED",
+                        last_updated=new_ts,
+                    )
                 )
-                for row in vehicles
-            ]
+
+            if not demo_mode:
+                session.commit()
 
             return FleetResponse(
-                total=len(updated),
+                total=len(simulated_vehicles),
                 data_source="SIMULATED",
-                vehicles=updated,
+                vehicles=simulated_vehicles,
             )
         finally:
             session.close()

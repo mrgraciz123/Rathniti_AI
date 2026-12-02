@@ -1,0 +1,23 @@
+stop_id,stop_name,stop_lat,stop_lon
+LCTSL-101-1,Charbagh Bus Station,26.8324,80.922
+LCTSL-101-2,Hussainganj Chauraha,26.842,80.933
+LCTSL-101-3,Balu Adda,26.8475,80.942
+LCTSL-101-4,Hazratganj Chauraha,26.853,80.945
+LCTSL-101-5,Lohia Hospital,26.852,80.978
+LCTSL-101-6,Patrakar Puram,26.85,81.0
+LCTSL-101-7,Manoj Pandey Chauraha,26.855,81.015
+LCTSL-101-8,Dayal Institute / BBD,26.885,81.058
+ST-101-1,Charbagh Station,26.8324,80.922
+ST-101-2,Hussainganj,26.842,80.933
+ST-101-3,Hazratganj Metro,26.853,80.945
+ST-101-4,IT Chauraha,26.871,80.946
+ST-101-5,Badshahnagar,26.878,80.968
+ST-101-6,Munshi Pulia,26.889,80.998
+ST-204-1,Hazratganj Square,26.85,80.948
+ST-204-2,Lohia Hospital,26.852,80.978
+ST-204-3,Patrakarpuram,26.85,81.0
+ST-204-4,Ekana Stadium,26.809,81.015
+ST-308-1,Alambagh Terminal,26.815,80.9
+ST-308-2,Mawaiya,26.828,80.91
+ST-308-3,Polytechnic Chauraha,26.874,80.985
+ST-308-4,Engineering College,26.915,80.942

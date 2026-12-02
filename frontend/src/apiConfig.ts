@@ -1,5 +1,6 @@
 // Centralized API base configuration.
-// Uses VITE_API_BASE_URL when configured, otherwise defaults to local FastAPI server.
+// Vite embeds VITE_API_BASE_URL at build time. Production builds never fall back to localhost.
+const configuredApiBase = (import.meta.env.VITE_API_BASE_URL || '').trim().replace(/\/+$/, '');
 export const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000';
+  configuredApiBase || (import.meta.env.DEV ? 'http://127.0.0.1:8000' : '');
 

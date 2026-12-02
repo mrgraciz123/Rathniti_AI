@@ -1,0 +1,1 @@
+observation_id,session_id,source_namespace,source_stop_id,interval_start,interval_end,queue_start,passenger_arrivals,boardings_total,passenger_departures_from_queue,queue_end,measurement_method,provenance

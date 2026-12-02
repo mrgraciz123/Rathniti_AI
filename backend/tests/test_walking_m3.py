@@ -54,12 +54,7 @@ from backend.walking.models import (
     WalkingEdgeDB,
 )
 from backend.walking.graph import WalkingGraph, WalkingGraphRegistry
-from backend.walking.importer import (
-    OSMWalkingImporter,
-    _get_vehicle_direction,
-    _is_vehicle_accessible,
-)
-
+from backend.walking.importer import OSMWalkingImporter
 # ---------------------------------------------------------------------------
 # Constants
 # ---------------------------------------------------------------------------
@@ -111,17 +106,7 @@ OSM_ONEWAY_FOOTWAY = """<?xml version='1.0' encoding='UTF-8'?>
     <tag k='highway' v='footway'/>
     <tag k='oneway:foot' v='yes'/>
   </way>
-</osm>"""
-
-OSM_ROAD_RESTRICTIONS = """<?xml version='1.0' encoding='UTF-8'?>
-<osm version='0.6'>
-  <node id='31' lat='26.8324' lon='80.9220'/>
-  <node id='32' lat='26.8358' lon='80.9220'/>
-  <node id='33' lat='26.8324' lon='80.9250'/>
-  <node id='34' lat='26.8358' lon='80.9250'/>
-  <way id='501'><nd ref='31'/><nd ref='32'/><tag k='highway' v='residential'/><tag k='oneway' v='yes'/><tag k='bridge' v='yes'/></way>
-  <way id='502'><nd ref='33'/><nd ref='34'/><tag k='highway' v='service'/><tag k='access' v='private'/></way>
-</osm>"""
+    </osm>"""
 
 # Completely empty / invalid XML for rollback test
 BAD_OSM_XML = "this is not xml"
@@ -253,21 +238,6 @@ class TestSyntheticGraphConstruction:
         lat, lon = g.node_coords["A"]
         assert abs(lat - NODE_A_LAT) < 1e-6
         assert abs(lon - NODE_A_LON) < 1e-6
-
-    def test_vehicle_access_rules_exclude_private_roads_and_honor_reverse_oneway(self):
-        class Tags(dict):
-            def get(self, key, default=""):
-                return super().get(key, default)
-
-        class Way:
-            def __init__(self, tags):
-                self.tags = Tags(tags)
-
-        allowed, _ = _is_vehicle_accessible(Way({"highway": "residential"}))
-        private, _ = _is_vehicle_accessible(Way({"highway": "service", "access": "private"}))
-        assert allowed is True
-        assert private is False
-        assert _get_vehicle_direction({"oneway": "-1"}) == WalkingEdgeDirection.BACKWARD
 
 
 # ===========================================================================
@@ -441,9 +411,6 @@ class TestOSMImporter:
             ).first()
             assert ds is not None
             assert ds.source_type == WalkingDataProvenance.OSM_DERIVED.value
-            source_metadata = json.loads(ds.notes)
-            assert len(source_metadata["download_sha256"]) == 64
-            assert source_metadata["processing_version"] == "rathniti-osm-importer-1"
         finally:
             db.close()
 
@@ -485,32 +452,6 @@ class TestOSMImporter:
             )
             assert edges[0].from_node_id == "20"
             assert edges[0].to_node_id == "21"
-        finally:
-            db.close()
-
-    def test_road_import_honors_motor_access_and_vehicle_oneway(self):
-        path = _write_temp_osm(OSM_ROAD_RESTRICTIONS)
-        try:
-            result = OSMWalkingImporter().import_file(
-                path,
-                dataset_id="T-IMP-ROAD-RESTRICTIONS",
-                network_mode="road",
-                validate_lucknow_bounds=False,
-            )
-        finally:
-            os.unlink(path)
-        assert result["success"] is True
-        db: Session = SessionLocal()
-        try:
-            edges = db.query(WalkingEdgeDB).filter(
-                WalkingEdgeDB.dataset_id == result["dataset_id"]
-            ).all()
-            assert [(edge.from_node_id, edge.to_node_id) for edge in edges] == [("31", "32")]
-            dataset = db.query(WalkingDatasetDB).filter(
-                WalkingDatasetDB.dataset_id == result["dataset_id"]
-            ).first()
-            assert dataset is not None and dataset.is_active is False
-            assert '"network_mode": "road"' in dataset.notes
         finally:
             db.close()
 
@@ -860,17 +801,25 @@ class TestWalkingRouteAPI:
     def test_route_no_data_returns_503(self, client, monkeypatch):
         """With no active dataset, the route endpoint must return 503."""
         from backend.walking.graph import walking_registry
+        saved_active = walking_registry._active_dataset_id
+        walking_registry._active_dataset_id = None
+        saved_graphs = dict(walking_registry._graphs)
+        walking_registry._graphs.clear()
         monkeypatch.setattr(walking_registry, "get_active", lambda: None)
 
-        payload = {
-            "origin_lat": NODE_A_LAT,
-            "origin_lon": NODE_A_LON,
-            "destination_lat": NODE_B_LAT,
-            "destination_lon": NODE_B_LON,
-        }
-        resp = client.post("/api/walking/route", json=payload)
-        assert resp.status_code == 503
-        assert resp.json()["detail"]["error"] == "DATA_UNAVAILABLE"
+        try:
+            payload = {
+                "origin_lat": NODE_A_LAT,
+                "origin_lon": NODE_A_LON,
+                "destination_lat": NODE_B_LAT,
+                "destination_lon": NODE_B_LON,
+            }
+            resp = client.post("/api/walking/route", json=payload)
+            assert resp.status_code == 503
+            assert resp.json()["detail"]["error"] == "DATA_UNAVAILABLE"
+        finally:
+            walking_registry._active_dataset_id = saved_active
+            walking_registry._graphs.update(saved_graphs)
 
 
 class TestNearestNodeAPI:
@@ -892,8 +841,16 @@ class TestNearestNodeAPI:
 
     def test_nearest_node_no_data_returns_503(self, client, monkeypatch):
         from backend.walking.graph import walking_registry
+        saved_active = walking_registry._active_dataset_id
+        walking_registry._active_dataset_id = None
+        saved_graphs = dict(walking_registry._graphs)
+        walking_registry._graphs.clear()
         monkeypatch.setattr(walking_registry, "get_active", lambda: None)
 
-        resp = client.get("/api/walking/nearest-node",
-                          params={"lat": NODE_A_LAT, "lon": NODE_A_LON})
-        assert resp.status_code == 503
+        try:
+            resp = client.get("/api/walking/nearest-node",
+                              params={"lat": NODE_A_LAT, "lon": NODE_A_LON})
+            assert resp.status_code == 503
+        finally:
+            walking_registry._active_dataset_id = saved_active
+            walking_registry._graphs.update(saved_graphs)

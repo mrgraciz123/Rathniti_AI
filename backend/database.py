@@ -17,6 +17,7 @@ _RUNTIME_ENV = get_runtime_environment()
 _DEFAULT_DATABASES = {
     "development": f"sqlite:///{_BACKEND_DIR / 'rathniti.db'}",
     "testing": f"sqlite:///{_BACKEND_DIR / 'rathniti-test.db'}",
+    "demo": f"sqlite:///{_BACKEND_DIR / 'rathniti-demo.db'}",
     "production": f"sqlite:///{_BACKEND_DIR / 'rathniti-production.db'}",
 }
 DATABASE_URL = os.getenv("RATHNITI_DATABASE_URL", _DEFAULT_DATABASES[_RUNTIME_ENV])

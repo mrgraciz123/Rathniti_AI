@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0.0",
+  "timezone": "Asia/Kolkata",
+  "interval_boundary_semantics": "start-inclusive, end-exclusive [interval_start, interval_end), exact duration 15 minutes",
+  "provenance_values": [
+    "MANUAL_VERIFIED",
+    "SIMULATED",
+    "UNVERIFIED"
+  ],
+  "observation_status_values": [
+    "ACCEPTED",
+    "DRAFT",
+    "REJECTED",
+    "SUBMITTED",
+    "UNDER_REVIEW"
+  ],
+  "entities": {
+    "observation_sessions": {
+      "columns": [
+        "session_id",
+        "observation_date",
+        "session_start",
+        "session_end",
+        "observer_code",
+        "collection_method",
+        "protocol_version",
+        "observation_status",
+        "provenance"
+      ]
+    },
+    "stop_interval_observations": {
+      "columns": [
+        "observation_id",
+        "session_id",
+        "source_namespace",
+        "source_stop_id",
+        "interval_start",
+        "interval_end",
+        "queue_start",
+        "passenger_arrivals",
+        "boardings_total",
+        "passenger_departures_from_queue",
+        "queue_end",
+        "measurement_method",
+        "provenance"
+      ]
+    },
+    "vehicle_stop_events": {
+      "columns": [
+        "event_id",
+        "session_id",
+        "source_namespace",
+        "source_stop_id",
+        "source_route_id",
+        "raw_direction_id",
+        "trip_id",
+        "vehicle_id",
+        "arrival_timestamp",
+        "departure_timestamp",
+        "boardings",
+        "alightings",
+        "onboard_load_before",
+        "onboard_load_after",
+        "measurement_method",
+        "provenance"
+      ],
+      "nullable_columns": [
+        "trip_id",
+        "vehicle_id",
+        "onboard_load_before",
+        "onboard_load_after"
+      ]
+    }
+  },
+  "privacy_policy": "Aggregate counts only; pseudonymous observer_code (OBS-*); no passenger PII, phone, ticket, photo, or video."
+}

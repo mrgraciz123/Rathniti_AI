@@ -7,6 +7,8 @@ Phase 8 (M3): Pedestrian Walking Network — OSM-derived graph routing.
 
 import os
 import json
+import logging
+from contextlib import asynccontextmanager
 from datetime import datetime, timezone
 from typing import Literal, Optional
 from fastapi import FastAPI, HTTPException, Query, Header, Depends, Request
@@ -49,7 +51,7 @@ from backend.eta_engine import real_eta_engine
 from backend.demand_provenance import demand_provenance_service
 from backend.eta_validator import eta_validator
 from backend.database import SessionLocal, ChaloVehicleMappingDB
-from backend.runtime_config import get_runtime_environment, is_production
+from backend.runtime_config import get_runtime_environment, is_demo, is_production
 from backend.data_availability import Availability
 from backend.security import (
     verify_admin_key,
@@ -63,21 +65,43 @@ from backend.provider_registry import (
     verify_provider_admin_key,
 )
 from backend.weather_service import WeatherUnavailableError, open_meteo_adapter
+from backend.ml.models.demand_predictor import ModelLoadError, ml_demand_predictor
+from backend.ml.models.router import ml_router
+
+logger = logging.getLogger(__name__)
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    """Load v2 ML demand models once during application startup (inference-only)."""
+    try:
+        ml_demand_predictor.load_models()
+    except ModelLoadError as exc:
+        logger.warning("ML v2 demand models not loaded at startup: %s", exc)
+    yield
+
 
 # Initialize FastAPI application
 app = FastAPI(
     title="Rathniti AI — Unified Urban Mobility Platform API",
     description="Real-world urban mobility intelligence platform for Lucknow, India (LCTSL Integration)",
     version="1.2.0",
+    lifespan=lifespan,
 )
+app.include_router(ml_router)
 
-# CORS configuration: configurable via CORS_ORIGINS, defaulting to local frontend ports
+# CORS configuration: configurable via CORS_ORIGINS, defaulting to local frontend ports.
+# Wildcard '*' is explicitly disallowed because allow_credentials=True.
 cors_env = os.getenv("CORS_ORIGINS")
-allowed_origins = [o.strip() for o in cors_env.split(",") if o.strip()] if cors_env else [
-    "http://localhost:5173",
-    "http://127.0.0.1:5173",
-    "http://localhost:3000",
-]
+allowed_origins = (
+    [o.strip() for o in cors_env.split(",") if o.strip() and o.strip() != "*"]
+    if cors_env
+    else [
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+        "http://localhost:3000",
+    ]
+)
 
 app.add_middleware(
     CORSMiddleware,
@@ -123,6 +147,71 @@ async def prevent_unverified_production_responses(request: Request, call_next):
             response.headers["Access-Control-Allow-Credentials"] = "true"
             response.headers["Vary"] = "Origin"
         return response
+    if is_demo() and request.method != "OPTIONS":
+        allowed_demo_gets = {
+            "/health",
+            "/api/health",
+            "/docs",
+            "/docs/oauth2-redirect",
+            "/redoc",
+            "/openapi.json",
+            "/routes",
+            "/api/routes",
+            "/routes/101/timetable",
+            "/api/routes/101/timetable",
+            "/demand",
+            "/api/demand",
+            "/vehicles",
+            "/api/vehicles",
+            "/ml/demo-catalog",
+            "/passenger/routes",
+            "/api/passenger/routes",
+            "/passenger/stops",
+            "/api/passenger/stops",
+            "/passenger/nearby",
+            "/api/passenger/nearby",
+            "/passenger/alerts",
+            "/api/passenger/alerts",
+            "/passenger/occupancy",
+            "/api/passenger/occupancy",
+            "/passenger/journey-plan",
+            "/api/passenger/journey-plan",
+            "/api/walking/data-status",
+            "/api/road/data-status",
+            "/api/provenance/audit",
+        }
+        allowed_demo_get_prefixes = (
+            "/vehicles/",
+            "/api/vehicles/",
+            "/passenger/bus/",
+            "/api/passenger/bus/",
+        )
+        allowed_demo_posts = {
+            "/ml/demo-forecast",
+            "/optimize",
+            "/api/optimize",
+            "/simulation/tick",
+            "/api/simulation/tick",
+        }
+        path = request.url.path
+        is_allowed = (
+            (request.method in {"GET", "HEAD"} and (path in allowed_demo_gets or path.startswith(allowed_demo_get_prefixes)))
+            or (request.method == "POST" and path in allowed_demo_posts)
+        )
+        if not is_allowed:
+            resp = JSONResponse(
+                status_code=403,
+                content={
+                    "error": "DEMO_READ_ONLY",
+                    "message": "Endpoint is disabled in isolated reviewer demo mode.",
+                },
+            )
+            origin = request.headers.get("origin")
+            if origin in allowed_origins:
+                resp.headers["Access-Control-Allow-Origin"] = origin
+                resp.headers["Access-Control-Allow-Credentials"] = "true"
+                resp.headers["Vary"] = "Origin"
+            return resp
     return await call_next(request)
 
 
