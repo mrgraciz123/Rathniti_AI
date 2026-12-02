@@ -728,7 +728,6 @@ export default function App() {
                   routes={routes}
                   demandList={demandList}
                   alerts={alerts}
-                  onNavigateTab={setOperatorTab}
                   isSimulating={isSimulating}
                   onToggleAutoSim={() => setIsSimulating(!isSimulating)}
                   onStepSimulation={handleStepSimulation}
