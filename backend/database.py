@@ -20,26 +20,26 @@ _DEFAULT_DATABASES = {
     "demo": f"sqlite:///{_BACKEND_DIR / 'rathniti-demo.db'}",
     "production": f"sqlite:///{_BACKEND_DIR / 'rathniti-production.db'}",
 }
-DATABASE_URL = os.getenv("RATHNITI_DATABASE_URL", _DEFAULT_DATABASES[_RUNTIME_ENV])
-_DATABASE_URL_OBJECT = make_url(DATABASE_URL)
-if _RUNTIME_ENV == "production" and _DATABASE_URL_OBJECT.get_backend_name() == "sqlite":
-    _production_db = Path(_DATABASE_URL_OBJECT.database or "").resolve()
+DB_CONNECTION_URI = os.getenv("RATHNITI_DATABASE_URL", _DEFAULT_DATABASES[_RUNTIME_ENV])
+_DB_URI_OBJECT = make_url(DB_CONNECTION_URI)
+if _RUNTIME_ENV == "production" and _DB_URI_OBJECT.get_backend_name() == "sqlite":
+    _production_db = Path(_DB_URI_OBJECT.database or "").resolve()
     _demo_db = (_BACKEND_DIR / "rathniti.db").resolve()
     if _production_db == _demo_db:
         raise RuntimeError("Production database must not use the development/demo SQLite file.")
 
 DB_PATH = (
-    Path(_DATABASE_URL_OBJECT.database).resolve()
-    if _DATABASE_URL_OBJECT.get_backend_name() == "sqlite" and _DATABASE_URL_OBJECT.database
+    Path(_DB_URI_OBJECT.database).resolve()
+    if _DB_URI_OBJECT.get_backend_name() == "sqlite" and _DB_URI_OBJECT.database
     else None
 )
 _ENGINE_OPTIONS = {}
-if _DATABASE_URL_OBJECT.get_backend_name() == "sqlite":
+if _DB_URI_OBJECT.get_backend_name() == "sqlite":
     _ENGINE_OPTIONS["connect_args"] = {"check_same_thread": False}
-if _RUNTIME_ENV == "testing" and _DATABASE_URL_OBJECT.database in (None, "", ":memory:"):
+if _RUNTIME_ENV == "testing" and _DB_URI_OBJECT.database in (None, "", ":memory:"):
     _ENGINE_OPTIONS["poolclass"] = StaticPool
 
-engine = create_engine(DATABASE_URL, **_ENGINE_OPTIONS)
+engine = create_engine(DB_CONNECTION_URI, **_ENGINE_OPTIONS)
 
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 Base = declarative_base()

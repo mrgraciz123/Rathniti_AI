@@ -176,7 +176,7 @@ def test_default_production_database_is_not_the_development_database():
     env["RATHNITI_ENV"] = "production"
     env.pop("RATHNITI_DATABASE_URL", None)
     result = subprocess.run(
-        [sys.executable, "-c", "from backend.database import DATABASE_URL; print(DATABASE_URL)"],
+        [sys.executable, "-c", "from backend.database import DB_CONNECTION_URI; print(DB_CONNECTION_URI)"],
         cwd=Path(__file__).resolve().parents[2],
         env=env,
         capture_output=True,
