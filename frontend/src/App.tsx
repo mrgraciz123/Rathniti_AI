@@ -621,7 +621,7 @@ export default function App() {
                 <StatusBadge tone={healthData?.provider_connected ? 'green' : 'saffron'}>
                   Live Feed: {healthData?.provider_connected ? 'Connected' : 'Unavailable'}
                 </StatusBadge>
-                <StatusBadge tone={simulationAvailable ? 'gold' : 'navy'}>
+                <StatusBadge tone={simulationAvailable ? 'gold' : 'neutral'}>
                   Simulation: {simulationAvailable ? 'Available (SIMULATED)' : 'Disabled in Production'}
                 </StatusBadge>
                 <span>
@@ -728,7 +728,6 @@ export default function App() {
                   routes={routes}
                   demandList={demandList}
                   alerts={alerts}
-                  optimizationResult={optimizationResult}
                   onNavigateTab={setOperatorTab}
                   isSimulating={isSimulating}
                   onToggleAutoSim={() => setIsSimulating(!isSimulating)}
@@ -741,10 +740,8 @@ export default function App() {
               {operatorTab === 'map' && (
                 <PageContainer>
                   <PageHeader
-                    title="Lucknow"
-                    accentTitle="Network Map"
+                    title="Lucknow Network Map"
                     subtitle="Corridor geometry, boarding stops, and vehicle positions"
-                    showArchitecture
                   />
                   <MapPanel
                     routes={routes}
