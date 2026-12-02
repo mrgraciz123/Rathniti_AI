@@ -151,10 +151,10 @@ def test_missing_environment_configuration_defaults_to_production(monkeypatch):
 
 def test_production_database_is_separate_and_starts_without_seeded_records():
     with tempfile.TemporaryDirectory(prefix="rathniti-prod-test-") as folder:
-        database_url = f"sqlite:///{Path(folder) / 'production.db'}"
+        db_uri = f"sqlite:///{Path(folder) / 'production.db'}"
         env = os.environ.copy()
         env["RATHNITI_ENV"] = "production"
-        env["RATHNITI_DATABASE_URL"] = database_url
+        env["RATHNITI_DB_CONNECTION_URI"] = db_uri
         code = (
             "from backend.database import init_db, SessionLocal, VehicleDB, RouteDB, DemandDB; "
             "init_db(); db=SessionLocal(); "
@@ -174,7 +174,7 @@ def test_production_database_is_separate_and_starts_without_seeded_records():
 def test_default_production_database_is_not_the_development_database():
     env = os.environ.copy()
     env["RATHNITI_ENV"] = "production"
-    env.pop("RATHNITI_DATABASE_URL", None)
+    env.pop("RATHNITI_DB_CONNECTION_URI", None)
     result = subprocess.run(
         [sys.executable, "-c", "from backend.database import DB_CONNECTION_URI; print(DB_CONNECTION_URI)"],
         cwd=Path(__file__).resolve().parents[2],

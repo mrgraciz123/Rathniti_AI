@@ -144,7 +144,7 @@ def test_clean_demo_database_startup_without_existing_file(tmp_path: Path):
     code = (
         "import os; "
         f"os.environ['RATHNITI_ENV']='demo'; "
-        f"os.environ['RATHNITI_DATABASE_URL']='sqlite:///{db_file.as_posix()}'; "
+        f"os.environ['RATHNITI_DB_CONNECTION_URI']='sqlite:///{db_file.as_posix()}'; "
         "from fastapi.testclient import TestClient; "
         "from backend.main import app; "
         "c = TestClient(app); "

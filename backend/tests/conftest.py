@@ -5,7 +5,7 @@ import json
 
 # Set before test modules import backend.main/database (both create global objects).
 os.environ["RATHNITI_ENV"] = "testing"
-os.environ["RATHNITI_DATABASE_URL"] = "sqlite://"
+os.environ["RATHNITI_DB_CONNECTION_URI"] = "sqlite://"
 os.environ["RATHNITI_PROVIDER_STATE_DB"] = ":memory:"
 os.environ["RATHNITI_PROVIDER_ADMIN_KEY"] = "test-only-registry-admin"
 os.environ["TEST_GPS_API_KEY"] = "test-only-gps-api-key"

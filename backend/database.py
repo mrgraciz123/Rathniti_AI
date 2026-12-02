@@ -20,7 +20,7 @@ _DEFAULT_DATABASES = {
     "demo": f"sqlite:///{_BACKEND_DIR / 'rathniti-demo.db'}",
     "production": f"sqlite:///{_BACKEND_DIR / 'rathniti-production.db'}",
 }
-DB_CONNECTION_URI = os.getenv("RATHNITI_DATABASE_URL", _DEFAULT_DATABASES[_RUNTIME_ENV])
+DB_CONNECTION_URI = os.getenv("RATHNITI_DB_CONNECTION_URI", _DEFAULT_DATABASES[_RUNTIME_ENV])
 _DB_URI_OBJECT = make_url(DB_CONNECTION_URI)
 if _RUNTIME_ENV == "production" and _DB_URI_OBJECT.get_backend_name() == "sqlite":
     _production_db = Path(_DB_URI_OBJECT.database or "").resolve()
