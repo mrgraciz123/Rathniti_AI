@@ -1,10 +1,6 @@
 <div align="center">
 
-<img src="docs/assets/rathniti-hero-banner.jpg" alt="Rathniti AI — Awadhi Botanical Mobility Banner" width="100%" />
-
-<br /><br />
-
-<img src="docs/assets/rathniti-logo.jpg" alt="Rathniti AI Logo" width="88" />
+<img src="docs/assets/rathniti-logo.jpg" alt="Rathniti AI Logo" width="84" />
 
 # Rathniti AI
 
