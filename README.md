@@ -17,7 +17,8 @@
 </p>
 
 <p>
-  <a href="#-the-vision">Vision</a> •
+  <a href="#-project-overview--the-problem">Overview</a> •
+  <a href="#-the-solution">Solution</a> •
   <a href="#-product-showcase">Showcase</a> •
   <a href="#%EF%B8%8F-platform-architecture">Architecture</a> •
   <a href="#-core-features">Features</a> •
@@ -29,14 +30,66 @@
 
 ---
 
-## 🌍 The Vision
+## 🌍 Project Overview & The Problem
 
-> **Static timetables** organize schedules.  
-> **ML demand forecasting & RAPTOR routing** turn schedules into decisions.
-> **Rathniti AI** unifies the journey — with strict, fail-closed data provenance.
+**Rathniti AI** is a local-first, simulation-first urban mobility intelligence platform focused on **Lucknow, Uttar Pradesh** (`LCTSL` city buses, **Lucknow Metro**, and pedestrian access). Built with the **Awadhi Botanical / Nawabi Modernism** design system, it pairs a **Passenger App (*Safar*)** and an **Operator Suite (*Sanchaalan*)** over a transparent FastAPI + SQLite backend.
 
-**Rathniti AI** is a simulation-first urban mobility decision-support platform focused on **Lucknow, Uttar Pradesh**.
-Built with the **Awadhi Botanical / Nawabi Modernism** design system, it pairs a **Passenger App (*Safar*)** and an **Operator Suite (*Sanchaalan*)** over a transparent SQLite + FastAPI backend, separating `SIMULATED`, `OFFICIAL_STATIC`, `AUTHORIZED_LIVE`, `MANUAL_VERIFIED`, `UNVERIFIED`, and `UNAVAILABLE` data at every layer.
+### ❌ The Problem in Urban Transit Planning
+
+```mermaid
+flowchart LR
+    P1["🚌 Siloed Bus & Metro<br/>No unified Bus + Metro + Walk routing"] --> GAP["⚠️ Commuter & Operator Blind Spots"]
+    P2["📋 Static Timetables<br/>Cannot react to peak surges or fleet shortages"] --> GAP
+    P3["🎭 Opaque Mockups<br/>Simulated pins often disguised as live feeds"] --> GAP
+```
+
+---
+
+## 💡 The Solution
+
+> **Static timetables** organize schedules. **ML demand forecasting & RAPTOR routing** turn schedules into decisions. **Rathniti AI** unifies the journey — with strict, fail-closed data provenance.
+
+<table>
+<tr>
+<th width="50%" align="left">❌ Urban Transit Pain Point</th>
+<th width="50%" align="left">✅ Rathniti AI Solution</th>
+</tr>
+<tr>
+<td valign="top"><strong>Fragmented Multimodal Trips</strong><br/>Passengers must check buses, metro lines, and walking links separately.</td>
+<td valign="top"><strong>Custom Python RAPTOR + Opportunistic Routing</strong><br/>Computes round-based <code>BUS</code> + <code>METRO</code> + <code>WALK</code> itineraries with transfer rules, alternative boarding, and immutable-snapshot replanning.</td>
+</tr>
+<tr>
+<td valign="top"><strong>Reactive Fleet Allocation</strong><br/>Fixed dispatch leaves high-demand corridors underserved while idle units sit unused.</td>
+<td valign="top"><strong>Random Forest v2 + Capacity-Aware FleetOptimizer</strong><br/>Replays 15m/30m/60m demand forecasts and runs deterministic allocation that explicitly surfaces <code>INFEASIBLE_CAPACITY</code> and unserved demand.</td>
+</tr>
+<tr>
+<td valign="top"><strong>Misleading "Live" Demos</strong><br/>Prototypes often present synthetic GPS coordinates or fake tokens as real-world feeds.</td>
+<td valign="top"><strong>Fail-Closed Provenance Governance</strong><br/>Tags every record as <code>SIMULATED</code>, <code>OFFICIAL_STATIC</code>, <code>AUTHORIZED_LIVE</code>, <code>MANUAL_VERIFIED</code>, <code>UNVERIFIED</code>, or <code>UNAVAILABLE</code> — returning <code>503</code> in unconfigured production.</td>
+</tr>
+</table>
+
+```mermaid
+flowchart LR
+    subgraph Inputs["1. Verified & Labeled Inputs"]
+        I1["Official LCTSL Static<br/>(OFFICIAL_STATIC)"]
+        I2["Dev Bus & Metro Fixtures<br/>(SIMULATED)"]
+        I3["OSM Walking Graph<br/>(OSM_DERIVED / Approx.)"]
+    end
+
+    subgraph Engine["2. Rathniti Intelligence & Guardrails"]
+        E1["RAPTOR & Opportunistic<br/>Multimodal Router"]
+        E2["Random Forest v2<br/>Demand Replay"]
+        E3["Deterministic<br/>FleetOptimizer"]
+        E4["Provenance & Auth Gate<br/>(prod 503 · demo 403)"]
+    end
+
+    subgraph Apps["3. Two Synchronized Experiences"]
+        A1["🧭 Safar (Passenger)<br/>Plan · Track · Harit Safar"]
+        A2["🖥️ Sanchaalan (Operator)<br/>Fleet · Optimise · Sources"]
+    end
+
+    Inputs --> Engine --> Apps
+```
 
 ---
 
