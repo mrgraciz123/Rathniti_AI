@@ -39,29 +39,29 @@ export default function LiveBusTracking({
   const [isLoadingDetails, setIsLoadingDetails] = useState(false);
 
   const activeVehicle = vehicles.find((v) => v.vehicle_id === selectedVehicleId) || null;
+  const activeBusDetails = selectedVehicleId && !isProduction ? busDetails : null;
 
   useEffect(() => {
     if (!selectedVehicleId || isProduction) {
-      setBusDetails(null);
       return;
     }
 
     let mounted = true;
-    setIsLoadingDetails(true);
-    fetch(`${API_BASE_URL}/api/passenger/bus/${encodeURIComponent(selectedVehicleId)}`)
-      .then((res) => {
+    void (async () => {
+      await Promise.resolve();
+      if (!mounted) return;
+      setIsLoadingDetails(true);
+      try {
+        const res = await fetch(`${API_BASE_URL}/api/passenger/bus/${encodeURIComponent(selectedVehicleId)}`);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        return res.json();
-      })
-      .then((data: BusDetailResponse) => {
+        const data: BusDetailResponse = await res.json();
         if (mounted) setBusDetails(data);
-      })
-      .catch(() => {
+      } catch {
         if (mounted) setBusDetails(null);
-      })
-      .finally(() => {
+      } finally {
         if (mounted) setIsLoadingDetails(false);
-      });
+      }
+    })();
 
     return () => {
       mounted = false;
@@ -256,7 +256,7 @@ export default function LiveBusTracking({
                 </div>
               </div>
 
-              {busDetails && (
+              {activeBusDetails && (
                 <>
                   <div
                     style={{
@@ -266,25 +266,31 @@ export default function LiveBusTracking({
                       padding: 10,
                     }}
                   >
-                    <div style={{ fontSize: '0.7rem', fontWeight: 700, color: 'var(--text-muted)' }}>NEXT STOP</div>
-                    <div style={{ fontWeight: 700, fontSize: '0.9rem' }}>{busDetails.next_stop}</div>
+                    <div style={{ fontSize: '0.7rem', fontWeight: 700, color: 'var(--text-muted)' }}>
+                      NEXT STOP ({activeBusDetails.data_source || 'SIMULATED'})
+                    </div>
+                    <div style={{ fontWeight: 700, fontSize: '0.9rem' }}>{activeBusDetails.next_stop}</div>
                     <div className="mono" style={{ fontSize: '0.78rem', color: 'var(--saffron)', fontWeight: 700 }}>
-                      ETA ~{busDetails.next_stop_eta_min} min
+                      {activeBusDetails.next_stop_eta_min > 0
+                        ? `Estimated ETA ~${activeBusDetails.next_stop_eta_min} min (${activeBusDetails.data_source || 'SIMULATED'})`
+                        : 'Stationary — live arrival ETA unavailable'}
                     </div>
                   </div>
 
                   <div>
                     <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.76rem', marginBottom: 4 }}>
-                      <span style={{ color: 'var(--text-secondary)' }}>Occupancy</span>
+                      <span style={{ color: 'var(--text-secondary)' }}>
+                        Simulated Occupancy ({activeBusDetails.data_source || 'SIMULATED'})
+                      </span>
                       <span className="mono">
-                        {busDetails.current_occupancy}/{busDetails.capacity}
+                        {activeBusDetails.current_occupancy}/{activeBusDetails.capacity}
                       </span>
                     </div>
                     <div className="progress-bar">
                       <div
                         className="progress-bar__fill"
                         style={{
-                          width: `${Math.min(100, Math.round((busDetails.current_occupancy / busDetails.capacity) * 100))}%`,
+                          width: `${Math.min(100, Math.round((activeBusDetails.current_occupancy / activeBusDetails.capacity) * 100))}%`,
                         }}
                       />
                     </div>

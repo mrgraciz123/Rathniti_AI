@@ -1,0 +1,3 @@
+service_id,active_days_per_week,start_date,end_date,calendar_dates_present,referencing_trips,audit_finding,notes
+WK,7,20261102,20271102,False,444,SINGLE_MONDAY_SWEEP_EXTRAPOLATED_TO_DAILY_YEAR,"calendar.txt marks all 7 days active for 20261102-20271102, but feed_info/README documents trips came from 48 half-hourly sweeps of ONE Monday (Nov 2026). Do NOT infer genuine 7-day weekly service without multi-day verification."
+NOTIME,0,20261102,20271102,False,0,ZERO_OPERATING_DAYS_DEFINED,service_id defines 0 active weekdays; any referencing trips have no valid operating days.

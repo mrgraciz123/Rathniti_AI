@@ -1,0 +1,222 @@
+{
+  "provenance": "SIMULATED",
+  "warning": "Synthetic demand generated from assumed commute profiles; NOT observed LCTSL data.",
+  "gtfs_source_dir": "D:\\SaathiRide\\Rathniti_Antigravity_Bootstrap\\backend\\ml\\data\\gtfs_dev_fixture",
+  "config": {
+    "start_date": "2026-09-01",
+    "num_days": 30,
+    "start_hour": 6,
+    "end_hour": 21,
+    "seed": 42,
+    "weekend_multiplier": 0.72,
+    "holiday_multiplier": 0.55,
+    "holiday_dates": [
+      "2026-09-14",
+      "2026-09-25"
+    ],
+    "special_event_dates": [
+      "2026-09-19"
+    ],
+    "special_event_multiplier": 1.6
+  },
+  "stop_profiles": {
+    "LCTSL-101-1": {
+      "stop_id": "LCTSL-101-1",
+      "stop_name": "Charbagh Bus Station",
+      "archetype": "HUB",
+      "base_rate_15m": 7.5,
+      "morning_boarding_bias": 1.15,
+      "evening_alighting_bias": 1.15,
+      "alighting_fraction": 0.35
+    },
+    "LCTSL-101-2": {
+      "stop_id": "LCTSL-101-2",
+      "stop_name": "Hussainganj Chauraha",
+      "archetype": "COMMERCIAL",
+      "base_rate_15m": 5.0,
+      "morning_boarding_bias": 0.9,
+      "evening_alighting_bias": 0.95,
+      "alighting_fraction": 0.45
+    },
+    "LCTSL-101-3": {
+      "stop_id": "LCTSL-101-3",
+      "stop_name": "Balu Adda",
+      "archetype": "RESIDENTIAL",
+      "base_rate_15m": 3.4,
+      "morning_boarding_bias": 1.25,
+      "evening_alighting_bias": 1.2,
+      "alighting_fraction": 0.3
+    },
+    "LCTSL-101-4": {
+      "stop_id": "LCTSL-101-4",
+      "stop_name": "Hazratganj Chauraha",
+      "archetype": "HUB",
+      "base_rate_15m": 7.5,
+      "morning_boarding_bias": 1.15,
+      "evening_alighting_bias": 1.15,
+      "alighting_fraction": 0.35
+    },
+    "LCTSL-101-5": {
+      "stop_id": "LCTSL-101-5",
+      "stop_name": "Lohia Hospital",
+      "archetype": "COMMERCIAL",
+      "base_rate_15m": 5.0,
+      "morning_boarding_bias": 0.9,
+      "evening_alighting_bias": 0.95,
+      "alighting_fraction": 0.45
+    },
+    "LCTSL-101-6": {
+      "stop_id": "LCTSL-101-6",
+      "stop_name": "Patrakar Puram",
+      "archetype": "RESIDENTIAL",
+      "base_rate_15m": 3.4,
+      "morning_boarding_bias": 1.25,
+      "evening_alighting_bias": 1.2,
+      "alighting_fraction": 0.3
+    },
+    "LCTSL-101-7": {
+      "stop_id": "LCTSL-101-7",
+      "stop_name": "Manoj Pandey Chauraha",
+      "archetype": "COMMERCIAL",
+      "base_rate_15m": 5.0,
+      "morning_boarding_bias": 0.9,
+      "evening_alighting_bias": 0.95,
+      "alighting_fraction": 0.45
+    },
+    "LCTSL-101-8": {
+      "stop_id": "LCTSL-101-8",
+      "stop_name": "Dayal Institute / BBD",
+      "archetype": "RESIDENTIAL",
+      "base_rate_15m": 3.4,
+      "morning_boarding_bias": 1.25,
+      "evening_alighting_bias": 1.2,
+      "alighting_fraction": 0.3
+    },
+    "ST-101-1": {
+      "stop_id": "ST-101-1",
+      "stop_name": "Charbagh Station",
+      "archetype": "HUB",
+      "base_rate_15m": 7.5,
+      "morning_boarding_bias": 1.15,
+      "evening_alighting_bias": 1.15,
+      "alighting_fraction": 0.35
+    },
+    "ST-101-2": {
+      "stop_id": "ST-101-2",
+      "stop_name": "Hussainganj",
+      "archetype": "RESIDENTIAL",
+      "base_rate_15m": 3.4,
+      "morning_boarding_bias": 1.25,
+      "evening_alighting_bias": 1.2,
+      "alighting_fraction": 0.3
+    },
+    "ST-101-3": {
+      "stop_id": "ST-101-3",
+      "stop_name": "Hazratganj Metro",
+      "archetype": "HUB",
+      "base_rate_15m": 7.5,
+      "morning_boarding_bias": 1.15,
+      "evening_alighting_bias": 1.15,
+      "alighting_fraction": 0.35
+    },
+    "ST-101-4": {
+      "stop_id": "ST-101-4",
+      "stop_name": "IT Chauraha",
+      "archetype": "COMMERCIAL",
+      "base_rate_15m": 5.0,
+      "morning_boarding_bias": 0.9,
+      "evening_alighting_bias": 0.95,
+      "alighting_fraction": 0.45
+    },
+    "ST-101-5": {
+      "stop_id": "ST-101-5",
+      "stop_name": "Badshahnagar",
+      "archetype": "RESIDENTIAL",
+      "base_rate_15m": 3.4,
+      "morning_boarding_bias": 1.25,
+      "evening_alighting_bias": 1.2,
+      "alighting_fraction": 0.3
+    },
+    "ST-101-6": {
+      "stop_id": "ST-101-6",
+      "stop_name": "Munshi Pulia",
+      "archetype": "HUB",
+      "base_rate_15m": 7.5,
+      "morning_boarding_bias": 1.15,
+      "evening_alighting_bias": 1.15,
+      "alighting_fraction": 0.35
+    },
+    "ST-204-1": {
+      "stop_id": "ST-204-1",
+      "stop_name": "Hazratganj Square",
+      "archetype": "HUB",
+      "base_rate_15m": 7.5,
+      "morning_boarding_bias": 1.15,
+      "evening_alighting_bias": 1.15,
+      "alighting_fraction": 0.35
+    },
+    "ST-204-2": {
+      "stop_id": "ST-204-2",
+      "stop_name": "Lohia Hospital",
+      "archetype": "COMMERCIAL",
+      "base_rate_15m": 5.0,
+      "morning_boarding_bias": 0.9,
+      "evening_alighting_bias": 0.95,
+      "alighting_fraction": 0.45
+    },
+    "ST-204-3": {
+      "stop_id": "ST-204-3",
+      "stop_name": "Patrakarpuram",
+      "archetype": "RESIDENTIAL",
+      "base_rate_15m": 3.4,
+      "morning_boarding_bias": 1.25,
+      "evening_alighting_bias": 1.2,
+      "alighting_fraction": 0.3
+    },
+    "ST-204-4": {
+      "stop_id": "ST-204-4",
+      "stop_name": "Ekana Stadium",
+      "archetype": "COMMERCIAL",
+      "base_rate_15m": 5.0,
+      "morning_boarding_bias": 0.9,
+      "evening_alighting_bias": 0.95,
+      "alighting_fraction": 0.45
+    },
+    "ST-308-1": {
+      "stop_id": "ST-308-1",
+      "stop_name": "Alambagh Terminal",
+      "archetype": "HUB",
+      "base_rate_15m": 7.5,
+      "morning_boarding_bias": 1.15,
+      "evening_alighting_bias": 1.15,
+      "alighting_fraction": 0.35
+    },
+    "ST-308-2": {
+      "stop_id": "ST-308-2",
+      "stop_name": "Mawaiya",
+      "archetype": "RESIDENTIAL",
+      "base_rate_15m": 3.4,
+      "morning_boarding_bias": 1.25,
+      "evening_alighting_bias": 1.2,
+      "alighting_fraction": 0.3
+    },
+    "ST-308-3": {
+      "stop_id": "ST-308-3",
+      "stop_name": "Polytechnic Chauraha",
+      "archetype": "COMMERCIAL",
+      "base_rate_15m": 5.0,
+      "morning_boarding_bias": 0.9,
+      "evening_alighting_bias": 0.95,
+      "alighting_fraction": 0.45
+    },
+    "ST-308-4": {
+      "stop_id": "ST-308-4",
+      "stop_name": "Engineering College",
+      "archetype": "COMMERCIAL",
+      "base_rate_15m": 5.0,
+      "morning_boarding_bias": 0.9,
+      "evening_alighting_bias": 0.95,
+      "alighting_fraction": 0.45
+    }
+  }
+}

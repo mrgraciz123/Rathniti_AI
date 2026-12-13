@@ -244,8 +244,11 @@ def test_8_historical_gps_retrieval():
     assert "recorded_at" in first
 
 
-def test_9_chalo_connector_health_and_credentials():
+def test_9_chalo_connector_health_and_credentials(monkeypatch):
     """9. Test Chalo connector health report and authentication gating."""
+    monkeypatch.setenv("ADMIN_API_KEY", "test-admin-key-gps")
+    admin_headers = {"X-Admin-Key": "test-admin-key-gps"}
+
     # Health check
     health_res = client.get("/api/chalo/health")
     assert health_res.status_code == 200
@@ -253,29 +256,39 @@ def test_9_chalo_connector_health_and_credentials():
     assert health["provider"] == "OFFICIAL_API"
     assert health["pilot_route_id"] == "LCTSL-101"
 
-    # Configure credentials
-    cred_res = client.post("/api/chalo/credentials", json={
-        "client_id": "LCTSL_PILOT_CLIENT_01",
-        "client_secret": "pilot_secret_key_lucknow",
-        "api_key": "chalo_partner_token_101",
-    })
+    # Configure credentials without a live token_url: must NOT fabricate authentication success
+    cred_res = client.post(
+        "/api/chalo/credentials",
+        headers=admin_headers,
+        json={
+            "client_id": "LCTSL_PILOT_CLIENT_01",
+            "client_secret": "pilot_secret_key_lucknow",
+            "api_key": "chalo_partner_token_101",
+        },
+    )
     assert cred_res.status_code == 200
     assert cred_res.json()["configured"] is True
-    assert cred_res.json()["auth_result"]["authenticated"] is True
+    assert cred_res.json()["auth_result"]["authenticated"] is False
+    assert cred_res.json()["auth_result"]["status"] == "UNAVAILABLE"
 
     # Reset credentials so downstream test suites remain cleanly isolated
-    reset_res = client.post("/api/chalo/credentials", json={
-        "client_id": None,
-        "client_secret": None,
-        "api_key": None,
-    })
+    reset_res = client.post(
+        "/api/chalo/credentials",
+        headers=admin_headers,
+        json={
+            "client_id": None,
+            "client_secret": None,
+            "api_key": None,
+        },
+    )
     assert reset_res.status_code == 200
     assert reset_res.json()["configured"] is False
+    assert reset_res.json()["auth_result"]["status"] == "NOT_CONFIGURED"
     client.post("/api/chalo/provider?provider=MOCK")
 
 
 def test_10_eta_quality_report_and_sample_gating():
-    """10. Test ETA quality framework and sample size threshold gating."""
+    """10. Test ETA quality framework: simulated sample observations cannot upgrade to VALIDATED_EMPIRICAL."""
     # Initial evaluation
     report_res = client.get("/api/eta/quality-report")
     assert report_res.status_code == 200
@@ -284,13 +297,14 @@ def test_10_eta_quality_report_and_sample_gating():
     assert "median_absolute_error_minutes" in report
     assert "prediction_coverage_pct" in report
 
-    # Seed 35 sample observations to satisfy N >= 30 empirical threshold
+    # Seed 35 simulated sample observations: must stay SIMULATED and insufficient_data=True
     seed_res = client.post("/api/eta/seed-observations?count=35")
     assert seed_res.status_code == 200
 
     # Re-evaluate
     post_report = client.get("/api/eta/quality-report").json()
     assert post_report["total_observations"] >= 30
-    assert post_report["insufficient_data"] is False
-    assert post_report["accuracy_status"] == "VALIDATED_EMPIRICAL"
+    assert post_report["insufficient_data"] is True
+    assert post_report["accuracy_status"] == "SIMULATED_ONLY_NO_EMPIRICAL_DATA"
+    assert post_report["data_source"] == "SIMULATED"
     assert post_report["mean_absolute_error_minutes"] > 0.0

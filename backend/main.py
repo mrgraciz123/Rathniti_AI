@@ -53,6 +53,17 @@ from backend.eta_validator import eta_validator
 from backend.database import SessionLocal, ChaloVehicleMappingDB
 from backend.runtime_config import get_runtime_environment, is_demo, is_production
 from backend.data_availability import Availability
+from backend.routing.models import (
+    RecalculateJourneyRequest,
+    RecalculateJourneyResponse,
+    RecommendJourneyRequest,
+    RecommendJourneyResponse,
+    VehicleTrajectoryResponse,
+)
+from backend.routing.network_loader import load_transit_network
+from backend.routing.opportunistic import opportunistic_engine
+from backend.routing.trajectory import trajectory_predictor
+from backend.sustainability_service import compute_network_sustainability_overview
 from backend.security import (
     verify_admin_key,
     check_rate_limit,
@@ -179,12 +190,18 @@ async def prevent_unverified_production_responses(request: Request, call_next):
             "/api/walking/data-status",
             "/api/road/data-status",
             "/api/provenance/audit",
+            "/network/multimodal",
+            "/api/network/multimodal",
+            "/sustainability/overview",
+            "/api/sustainability/overview",
         }
         allowed_demo_get_prefixes = (
             "/vehicles/",
             "/api/vehicles/",
             "/passenger/bus/",
             "/api/passenger/bus/",
+            "/journeys/",
+            "/api/journeys/",
         )
         allowed_demo_posts = {
             "/ml/demo-forecast",
@@ -192,6 +209,10 @@ async def prevent_unverified_production_responses(request: Request, call_next):
             "/api/optimize",
             "/simulation/tick",
             "/api/simulation/tick",
+            "/journeys/recommend",
+            "/api/journeys/recommend",
+            "/journeys/recalculate",
+            "/api/journeys/recalculate",
         }
         path = request.url.path
         is_allowed = (
@@ -744,8 +765,138 @@ def passenger_occupancy() -> OccupancyResponse:
 @app.get("/api/passenger/alerts", response_model=AlertsResponse)
 @app.get("/passenger/alerts", response_model=AlertsResponse)
 def passenger_alerts() -> AlertsResponse:
-    """Returns live commuter service announcements and corridor advisories."""
+    """Returns simulated commuter service announcements and corridor advisories."""
     return passenger_service.get_service_alerts()
+
+
+# ================= MULTIMODAL NETWORK & SUSTAINABILITY ENDPOINTS =================
+
+@app.get("/network/multimodal")
+@app.get("/api/network/multimodal")
+def get_multimodal_network():
+    """Exposes Bus + Metro routes, stations, and walking graph status with strict provenance."""
+    net = load_transit_network()
+    if not net.is_available:
+        return {
+            "availability": "UNAVAILABLE",
+            "provenance": "UNAVAILABLE",
+            "walking_graph_imported": net.walking_graph_imported,
+            "missing_dependencies": net.missing_dependencies,
+            "routes": [],
+            "stops": [],
+        }
+
+    route_stop_map: dict[str, list[dict]] = {}
+    for rid, trips in net.route_trips.items():
+        if not trips:
+            continue
+        first_trip = trips[0]
+        seq_stops = []
+        for sid, _, _, seq in first_trip.stop_times:
+            node = net.stops.get(sid)
+            if node:
+                seq_stops.append({
+                    "stop_id": node.stop_id,
+                    "name": node.stop_name,
+                    "latitude": node.latitude,
+                    "longitude": node.longitude,
+                    "sequence": seq,
+                    "wheelchair_accessible": node.wheelchair_accessible,
+                    "provenance": node.provenance,
+                })
+        route_stop_map[rid] = seq_stops
+
+    routes_out = [
+        {
+            "route_id": r.route_id,
+            "name": r.route_name,
+            "mode": r.mode,
+            "provenance": r.provenance,
+            "stops": route_stop_map.get(r.route_id, []),
+        }
+        for r in net.routes.values()
+    ]
+    stops_out = [
+        {
+            "stop_id": s.stop_id,
+            "name": s.stop_name,
+            "latitude": s.latitude,
+            "longitude": s.longitude,
+            "wheelchair_accessible": s.wheelchair_accessible,
+            "provenance": s.provenance,
+            "modes": sorted({net.routes[rid].mode for rid in net.routes_at_stop.get(s.stop_id, []) if rid in net.routes}),
+        }
+        for s in net.stops.values()
+    ]
+    return {
+        "availability": "AVAILABLE",
+        "provenance": net.provenance,
+        "walking_graph_imported": net.walking_graph_imported,
+        "missing_dependencies": net.missing_dependencies,
+        "routes": routes_out,
+        "stops": stops_out,
+    }
+
+
+@app.get("/sustainability/overview")
+@app.get("/api/sustainability/overview")
+def get_sustainability_overview(is_peak: bool = Query(default=True)):
+    """Returns estimated multimodal CO2e, mode split, and private-vehicle trips potentially avoided."""
+    return compute_network_sustainability_overview(is_peak=is_peak).model_dump()
+
+
+# ================= TRAJECTORY & OPPORTUNISTIC MULTIMODAL ROUTING =================
+
+@app.get("/vehicles/{vehicle_id}/predicted-route", response_model=VehicleTrajectoryResponse)
+@app.get("/api/vehicles/{vehicle_id}/predicted-route", response_model=VehicleTrajectoryResponse)
+def get_vehicle_predicted_route(vehicle_id: str) -> VehicleTrajectoryResponse:
+    """Predicts upcoming stop sequence and arrival ETAs for a vehicle."""
+    result = trajectory_predictor.predict_vehicle_route(vehicle_id)
+    if not result:
+        raise HTTPException(status_code=404, detail=f"Vehicle {vehicle_id} not found or unavailable.")
+    return result
+
+
+@app.post("/journeys/recommend", response_model=RecommendJourneyResponse)
+@app.post("/api/journeys/recommend", response_model=RecommendJourneyResponse)
+def recommend_multimodal_journeys(payload: RecommendJourneyRequest) -> RecommendJourneyResponse:
+    """Computes multimodal RAPTOR & opportunistic alternative journeys."""
+    return opportunistic_engine.recommend(payload)
+
+
+@app.post("/journeys/recalculate", response_model=RecalculateJourneyResponse)
+@app.post("/api/journeys/recalculate", response_model=RecalculateJourneyResponse)
+def recalculate_multimodal_journey(payload: RecalculateJourneyRequest) -> RecalculateJourneyResponse:
+    """Dynamically recalculates an active journey under updated availability/preferences."""
+    res = opportunistic_engine.recalculate(payload)
+    if not res:
+        raise HTTPException(status_code=404, detail=f"Journey session {payload.journey_id} not found.")
+    return res
+
+
+@app.get("/journeys/{journey_id}", response_model=RecommendJourneyResponse)
+@app.get("/api/journeys/{journey_id}", response_model=RecommendJourneyResponse)
+def get_multimodal_journey(journey_id: str) -> RecommendJourneyResponse:
+    """Retrieves a previously computed journey recommendation session."""
+    res = opportunistic_engine.get_journey(journey_id)
+    if not res:
+        raise HTTPException(status_code=404, detail=f"Journey session {journey_id} not found.")
+    return res
+
+
+@app.get("/journeys/{journey_id}/alternatives")
+@app.get("/api/journeys/{journey_id}/alternatives")
+def get_multimodal_journey_alternatives(journey_id: str) -> dict:
+    """Lists alternative itineraries for a computed journey session."""
+    res = opportunistic_engine.get_journey(journey_id)
+    if not res:
+        raise HTTPException(status_code=404, detail=f"Journey session {journey_id} not found.")
+    return {
+        "journey_id": journey_id,
+        "provenance": res.provenance,
+        "availability": res.availability,
+        "alternatives": [a.model_dump() for a in res.alternatives],
+    }
 
 
 # =============================================================================

@@ -1,6 +1,9 @@
 """
 Day 4 Explainability & Visualization Script.
 Generates:
+- backend/ml/evaluation/day4_horizon_comparison.png
+- backend/ml/evaluation/day4_feature_importance.png
+- backend/ml/evaluation/day4_actual_vs_predicted.png
 - backend/ml/evaluation/day4_horizon_comparison.png       (v1)
 - backend/ml/evaluation/day4_feature_importance.png       (v1)
 - backend/ml/evaluation/day4_actual_vs_predicted.png      (v1)
@@ -47,6 +50,9 @@ def main() -> None:
     use_v2 = "--v2" in sys.argv
 
     EVAL_DIR.mkdir(parents=True, exist_ok=True)
+    meta = json.loads(METADATA_JSON.read_text(encoding="utf-8"))
+    test_df = pd.read_csv(TEST_CSV)
+    metrics_df = pd.read_csv(EVAL_DIR / "day4_model_metrics.csv")
 
     if use_v2:
         meta = json.loads(METADATA_JSON_V2.read_text(encoding="utf-8"))
@@ -70,18 +76,21 @@ def main() -> None:
     colors = ["#B69A6A", "#527D8A", "#E58A27", "#315B46"]
 
     mae_piv.plot(kind="bar", ax=axes[0], color=colors)
+    axes[0].set_title("Test MAE by Horizon (SIMULATED)")
     axes[0].set_title(f"Test MAE by Horizon [{label}] (SIMULATED)")
     axes[0].set_ylabel("MAE (passengers)")
     axes[0].set_xlabel("Horizon")
     axes[0].grid(axis="y", alpha=0.3)
 
     rmse_piv.plot(kind="bar", ax=axes[1], color=colors)
+    axes[1].set_title("Test RMSE by Horizon (SIMULATED)")
     axes[1].set_title(f"Test RMSE by Horizon [{label}] (SIMULATED)")
     axes[1].set_ylabel("RMSE (passengers)")
     axes[1].set_xlabel("Horizon")
     axes[1].grid(axis="y", alpha=0.3)
 
     plt.tight_layout()
+    comp_path = EVAL_DIR / "day4_horizon_comparison.png"
     comp_path = EVAL_DIR / f"day4_horizon_comparison{suffix}.png"
     plt.savefig(comp_path, dpi=150)
     plt.close(fig)
@@ -89,16 +98,19 @@ def main() -> None:
     # 2. Random Forest Feature Importances (top 10 across 15m, 30m, 60m)
     imp_df = pd.DataFrame(index=meta["feature_columns"])
     for h in ("15m", "30m", "60m"):
+        bundle = load_saved_model(h)
         bundle = load_saved_model(h, version=model_ver)
         imp_df[h] = bundle["model"].feature_importances_
     top_idx = imp_df.mean(axis=1).sort_values(ascending=True).tail(10).index
 
     fig, ax = plt.subplots(figsize=(10, 5.5))
     imp_df.loc[top_idx].plot(kind="barh", ax=ax, color=["#315B46", "#527D8A", "#E58A27"])
+    ax.set_title("Random Forest Top 10 Feature Importances (SIMULATED)")
     ax.set_title(f"Random Forest Top 10 Feature Importances [{label}] (SIMULATED)")
     ax.set_xlabel("Gini Importance")
     ax.grid(axis="x", alpha=0.3)
     plt.tight_layout()
+    imp_path = EVAL_DIR / "day4_feature_importance.png"
     imp_path = EVAL_DIR / f"day4_feature_importance{suffix}.png"
     plt.savefig(imp_path, dpi=150)
     plt.close(fig)
@@ -106,6 +118,7 @@ def main() -> None:
     # 3. Actual vs Predicted + Residual Distribution for all 3 horizons
     fig, axes = plt.subplots(2, 3, figsize=(14.5, 8.2))
     for col_idx, (h, target_col) in enumerate(HORIZONS.items()):
+        bundle = load_saved_model(h)
         bundle = load_saved_model(h, version=model_ver)
         y_true = test_df[target_col].to_numpy()
         y_pred = predict_with_bundle(bundle, test_df)
@@ -116,6 +129,7 @@ def main() -> None:
         ax_sc.scatter(y_true, y_pred, alpha=0.22, s=10, color="#315B46")
         lim = max(float(y_true.max()), float(y_pred.max()), 1.0)
         ax_sc.plot([0, lim], [0, lim], "--", color="#E58A27", linewidth=1.5)
+        ax_sc.set_title(f"Actual vs Predicted ({h}) [SIMULATED]")
         ax_sc.set_title(f"Actual vs Predicted ({h}) [{label}]")
         ax_sc.set_xlabel("Actual Arrivals")
         ax_sc.set_ylabel("Predicted Arrivals")
@@ -131,6 +145,7 @@ def main() -> None:
         ax_res.grid(alpha=0.3)
 
     plt.tight_layout()
+    avp_path = EVAL_DIR / "day4_actual_vs_predicted.png"
     avp_path = EVAL_DIR / f"day4_actual_vs_predicted{suffix}.png"
     plt.savefig(avp_path, dpi=150)
     plt.close(fig)

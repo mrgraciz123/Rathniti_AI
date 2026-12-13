@@ -1,0 +1,709 @@
+source,stop_id,stop_name,reason
+SIMULATED_DEV_FIXTURE,LCTSL-101-1,Charbagh Bus Station,No exact normalized stop_name match in community GTFS
+SIMULATED_DEV_FIXTURE,LCTSL-101-4,Hazratganj Chauraha,No exact normalized stop_name match in community GTFS
+SIMULATED_DEV_FIXTURE,LCTSL-101-5,Lohia Hospital,No exact normalized stop_name match in community GTFS
+SIMULATED_DEV_FIXTURE,LCTSL-101-6,Patrakar Puram,No exact normalized stop_name match in community GTFS
+SIMULATED_DEV_FIXTURE,LCTSL-101-8,Dayal Institute / BBD,No exact normalized stop_name match in community GTFS
+SIMULATED_DEV_FIXTURE,ST-101-1,Charbagh Station,No exact normalized stop_name match in community GTFS
+SIMULATED_DEV_FIXTURE,ST-101-2,Hussainganj,No exact normalized stop_name match in community GTFS
+SIMULATED_DEV_FIXTURE,ST-101-3,Hazratganj Metro,No exact normalized stop_name match in community GTFS
+SIMULATED_DEV_FIXTURE,ST-101-4,IT Chauraha,No exact normalized stop_name match in community GTFS
+SIMULATED_DEV_FIXTURE,ST-101-5,Badshahnagar,No exact normalized stop_name match in community GTFS
+SIMULATED_DEV_FIXTURE,ST-101-6,Munshi Pulia,No exact normalized stop_name match in community GTFS
+SIMULATED_DEV_FIXTURE,ST-204-1,Hazratganj Square,No exact normalized stop_name match in community GTFS
+SIMULATED_DEV_FIXTURE,ST-204-2,Lohia Hospital,No exact normalized stop_name match in community GTFS
+SIMULATED_DEV_FIXTURE,ST-204-3,Patrakarpuram,No exact normalized stop_name match in community GTFS
+SIMULATED_DEV_FIXTURE,ST-204-4,Ekana Stadium,No exact normalized stop_name match in community GTFS
+SIMULATED_DEV_FIXTURE,ST-308-1,Alambagh Terminal,No exact normalized stop_name match in community GTFS
+SIMULATED_DEV_FIXTURE,ST-308-3,Polytechnic Chauraha,No exact normalized stop_name match in community GTFS
+UNVERIFIED_COMMUNITY_GTFS,lucknow-103,Moti Neem Chauraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-160,Chappan Chauraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-170,Mohan Turn,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-178,Junab Gangj,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-239,Banthra Tiraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-240,Daroga Kheda,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-266,Kati Bagiya,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-300,1090 Chauraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-353,Sadar Turn,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-356,Gola Kuwa,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-40,Lal Kurti,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-452,Kkc,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-453,Kkc,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-454,Kkc,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-94,Mahmood Nagar Dhal,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-ABAmmwxm,Matiyari Chauraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-ABSNypMV,Skarpio Club,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-AFWenpIC,Suda Office,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-AKClySnI,Awadh Hospital,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-AOkZmvZp,Integral University,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-ARhUxmmG,Fhul Tara Chowk,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-ATZkXymG,Bharawan Chawraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-AYoKXEfq,Nagar Nigam,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-AgoSXlwb,Mill Area Police Chowki,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-AjAaiNrJ,Saint Marry,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-AnNANBMQ,Pt Deen Dayal Upadhyaya,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-ApqNrDMa,Vishwanath Mahavidyalaya Newada,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-AuSkdQhl,Tiloyian Kala Petrol Pump,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-AvRPzMed,Balamau,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-BFEBaSYk,Kalli Petrol Pump,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-BMXttrbH,Barethi,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-BSexhQwz,Lekhraj,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-BSzVdimp,Dubagga Bus Depot,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-BWcHRObp,Chattur Khera,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-BXCicANH,Gokhale Marg,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-BaHIvcTV,Awadh College Gate,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-BiIvgilK,Sharda Nahar,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-BjKWqRkk,Ayushman Hospital Or Maharishi Vidya Mandir,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-BrHWtnIt,Kathauta Chauraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-BsQcEeAc,Vivekanand Hospital,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-BtcQBWHg,Jehta,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-BwkmYPbQ,HIgh Court Or Surendra Nagar,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-ByRXGSFq,Burlington Chauraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-ByUipKCa,Gauriya,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-CBiIoOnp,Saitha Chowk,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-CFMwnBkd,Utharatia,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-CGCvJjPa,Azad Vihar,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-CMKlVEyN,Aravali Turn,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-COqolnWS,Rahimabad,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-CQgFVusm,Tahsinganj,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-CUBxpyEJ,Ruchi Khand,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-CXbIjSRh,Kalli Bazaar,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-CZbMEqdF,Kalli Petrol Pump,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-Cfhmhgzn,Home Guard Office,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-CmddgqQu,Balamau,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-CmswdEav,Sikandarbagh Chauraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-CrZLWHBG,Delhi Public School 2,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-CsMbWfHH,Sector C,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-CxkRLPlt,Dubagga Chauraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-CylxVnXS,1090 Chauraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-DTwUdtmS,M C Saxena College,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-DcsuzDUm,Awadh Hospital,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-ECTYRjjo,Chandra Sweet House,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-ECbSIGBA,Brindavan Vihar Turn,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-EErOLZRO,I T Chauraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-EWiunmuI,Mahmood Nagar,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-EodjzEZJ,Dubagga Bus Station,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-EqlMQnaq,Singar Nagar,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-EvqHhxNH,Gokhale Marg,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-ExnTWqic,Lohia Nagar Chauraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-FAObqJZX,Kamta Tiraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-FBURNGLB,Gola Kuwa,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-FDGnKMzg,Wireless Chauraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-FNPsIVYA,Bagia No 3,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-FOTeLFoG,Jalamau,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-FOWhFrEB,Dr Kheda,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-FRECZSZt,Banthra Chauraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-FSLoAWwD,Nizam Pur,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-FgilIYoQ,Amethi,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-FhbPkSnI,Akanksha Parishar,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-FkAwmabH,Barethi,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-GFgpePfH,Lekhraj,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-GHglbqdr,G P O,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-GMjYIGQz,Gopramau Chauraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-GQSOzrzy,Sachivalaya Colony,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-GjxnldHy,Pnb Turn,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-GvRQHfLm,Shankar Chauraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-HETwiXxG,Heinemann Chauraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-HPMKJelm,M I S Chauraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-HRYudcDX,Rahim Nagar,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-HfctHFcb,Mulayam Chauraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-HlVtXotr,E R A Hospital,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-HtRiIJkb,Bagia No 2,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-IBiqTgUb,Sardar Patel Hospital,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-IHsUftMR,Burgavan,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-IJZsSmnm,Sarsawan,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-ILjdgZgM,Bangla Bazar Pul,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-IOMRyymP,Eldeco Chauraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-IPjKXvSu,Rajpal Bhawan,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-IVJwiHAb,Ismail Ganj,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-IWvTnpBc,Awadh College Gate,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-IYPjyDEc,Amity University Gate,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-IheBnpqQ,Siphaiya,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-InzDEtqy,Kamta Bus Station,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-IowAWtXm,Bima Hospital,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-IowaRXff,Meenapur Tiraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-ItTxEfcn,M C Saxena,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-IzPuluEt,Pursani Turn,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-JAEFtQWQ,Burgavan,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-JANTCbJX,Indira Pratishthan,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-JBjNIZRP,Awadh Shilp Gram 2,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-JHBFAFiK,Matiyari Chauraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-JHWrelXp,Dilkusha Colony Chowk,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-JJQWfHpS,Tedhi Puliya,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-JOKqOAqL,Bhatoiya,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-JUVKddTV,Amar Vihar,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-JaFDvJtH,Heinemann Chauraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-JepclTuo,Fhul Tara Chowk,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-JlHGgNlh,Tiraona,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-JmRRDkBc,Transport Nagar,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-JnXMpauc,Faridipur Chowki,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-JtQIcPtJ,M M Malviya Turn,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-JvHgyWNz,Gomti Nagar Vistar,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-JvniCDWn,Meenapur Tiraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-JvpsWIiN,Krishna Nagar Police Station,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-JyDcgyXY,Bapu Bhawan,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-JzkOtqZu,Mati,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-KACiDUON,IIM Bhitauli Crossing,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-KBnkTVxK,Atari,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-KCOyWtCp,Tiloyian,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-KCZMvXQg,Sahara City,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-KGnsBChq,Singar Nagar,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-KHjQeeSz,Green Eco Park,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-KKIKoDzO,Rahiso,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-KMkcNAzS,Sector 8,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-KNNQoPGO,Mishra Khera,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-KPCBbwzl,Ram Swaroop University,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-KTcxbdAm,Sector 25,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-KYzeBvcU,Andhe Ki Chowki,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-KaTQrRUU,Vikram Nagar Crossing,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-KltrSskv,Ram Ram Bank,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-KpTuuNUK,Koneshwar Chauraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-KpzilhXa,Bangla Bazar Pul,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-LFeGcHPQ,Chinhat Petrol Pump,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-LGXrExZo,Faridipur Chowki,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-LGizdOpJ,B B D,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-LIijCWTY,Rajman Bazar Chowki,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-LMMbUTVL,Hydel Colony,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-LMhiPpWi,Ghatghata,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-LOnzlzth,Sector  Q,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-LRcqPVQz,Dainik Jagran Chauraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-LUwsxFDf,Kathauta Chauraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-LZKFwPaJ,Karehta,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-LbzcNGvc,High Court Or Kamta Tiraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-LikTAWvu,Sardar Patel Hospital,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-LjOcVNxj,Patrakapuram,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-LmZsGPAU,Vipul Khand,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-LvEszWTd,Awadh Shilp Gram 2,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-MAGNWJQe,Jawahar Bhawan,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-MEEkfPuO,Batkharava,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-MMkKgtOi,Sachivalaya Colony,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-MNGNXXeu,Utharatia,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-MOjedHHK,Chandaura,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-MSBXozXm,Home Guard Office,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-MSDzXFkM,Dilkusha Colony Chowk,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-MXSjDKUE,CHC Chinhat,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-MYVvHudb,Lal Kurti,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-MZSYvdMQ,Transport Nagar,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-MaMZxHBS,Carrier Medical College,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-MkQSdZbF,Gol Market,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-MoskbVMc,Iim Turn,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-MqPGQWFO,CHC Sandila,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-MqrLyqyo,Dubagga Chauraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-NBeAeupO,Surya Public School,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-NCBDqXzM,Rajni Khand Turn,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-NCQlAxCG,Radha Swami,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-NDZxspin,Newada Tiraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-NKSTKPKD,Green Eco Park,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-NPhCJgfv,K K Place,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-NRUJToFZ,Gwari Chauraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-NXQfvdhq,Umri,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-NdGXSbwa,Sharda Nahar Baitha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-NhIMteni,Pachikohar,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-NhQzRRSa,Awadh Bus Station,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-NjIyuONN,Lohia Park Turn,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-NpfFcsvF,Vrindavan Yojna,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-OQfMpowP,B B D Academy,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-OQztyJWI,Sai Nagar,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-OSJhgZua,Pnb Turn,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-OYQnPjAH,M I S Chauraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-ObkKYYCX,Purani Chungi,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-OcxecOgp,Malik Timber,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-OkhmNJRP,Dayial Regidencey,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-Opgypgnx,CMS,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-OwQCoKsW,Gomtinagar Bus Station,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-OxyYIQMO,Rajendra Public Inter College,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-OzbGpXXV,Saraiya,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-PGMwjmfo,Gurguj,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-PQcKcwgw,Mutakkipur,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-PSVFxuuQ,Prem Plaza,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-PSZccCfH,Polytechnic,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-PVHFvgRY,Bandariya Bagh Chauraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-PVzpGCfX,Scooter India,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-PXanqUCz,Khadri,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-PZTvKiBy,Tindola Crossing,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-PekNYmbt,Sector C,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-PiIaVRzC,Pharpur Tiraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-PjvHzEuW,Mulayam Chauraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-PnfVTtGv,Narayanpur,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-PsIliYiw,Nadar Ganj,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-PsYGqKIc,Newada Tiraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-Psxfxzzr,Banjaran Kheda,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-PvQYrZqI,Ram Nagar,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-QBzthYeR,Mill Area Police Chowki,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-QDndQZyM,Ajanta Hospital,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-QMamEFne,Chakhaar Chauraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-QSkiGEiE,Ganga Ganj,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-QTMCnHjN,Fun Mall,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-QZEYtREU,Banjaran Kheda,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-QgrvqyJQ,Rahimabad,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-QknbusUh,Purania,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-QnuLRivf,Tata Moters,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-QnyDXDQF,Vrindavan Yojna,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-QuADpkdm,M M Malviya Turn,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-QuYyupZQ,Chinhat Turn,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-QznECIaB,Deva Sharif Mazar,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-REgcWLms,Shani Dev Temple,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-RGBhcxSk,Lucknow University,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-RHfKehlI,Bapu Bhawan,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-ROSNzUEW,Ahimamau,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-RRxtlRUy,Matsh Vibhag Bhawan,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-RTnoGTmR,Malik Timber,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-RWLJJKAN,Khadri,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-RYtVYTUy,High Court Or Kamta Tiraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-RiVebUTQ,Police Station Alambagh,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-Riicoodw,CNG Feeling Station,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-RwCzEsyj,Dubagga Bus Station,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-RzwhsYMm,Utharatia,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-SDJpaUpa,Privartan Park,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-SGzucCeu,Arjunganj,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-SHrwEnpz,P And T Colony,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-SIsTbXgk,Gol Market,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-SJrqYSmK,Samata Mulak Chauraha Or Uptron,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-SLXJbgXi,Awadh Hospital,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-STrxtbeq,H A L,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-SYZZPTQZ,Lekhraj Panna,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-SYlSUtqa,Sabji Mandi Dubagga,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-SdStMhet,Bhagauli,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-SeNJquOM,Bhawani Chauraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-SjvYePEU,CHC Sandila,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-SomEAEor,Shakti Nagar Dhal,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-SrLzFPkD,Matiyari Flyover,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-StKehYFd,Dubagga Chauraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-SxxgeYWM,Tedhi Puliya,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-TDWmVilo,Vikash Nagar,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-TJeiftmy,Daroga Kheda,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-TKSetdMV,Kapoorthala,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-TPzXTKiA,Ram Nagar,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-TWqwMniJ,South City,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-TalBysRz,Bhusha Mandi,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-ThFsJjFp,Bharawan Chawraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-ToLhYgUL,Malihabad,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-ToXwhFka,Bhagauli,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-TqNPxkMC,Sector 25,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-TrtYBMHF,Mahanagar Boys,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-TtFOgNOT,Arjunganj,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-TusYCDWz,Aamrapaali Water Park,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-TwvTVtNS,Vikas Deep,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-UAhTDxOS,Tiloyian,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-UJGVXaII,Buddeswar Chauraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-UKuZXtjP,Buddeswar Chauraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-UOlzIIkr,Paper Mill Colony,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-UPxqSatE,City Mall,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-UfTZjHzN,Rajman Bazar Chowki,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-UiicndNz,Azad Vihar,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-UmBGKMrt,Chinhat Turn,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-UtNukBGz,Rama Hospital Laulai,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-VCIDuipr,Badshah Nagar,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-VLKZAnbN,Sandila,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-VMlinduX,Chinhat Turn,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-VQibJDnY,Sainik School,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-VYniYzif,Jagrani Hospital,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-VgzkHopr,Almbagh Chauraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-ViEbSNzr,Ram Swaroop University,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-VmdJduoc,Aayakar Bhawan,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-VpJfwVcO,C M Chauraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-WDbhKlVr,Alambagh Chauraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-WPjNbZQQ,Delhi Public School,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-WQShyMtc,Surya Tower,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-WUUPbNvC,Sainik School,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-WVZuKeDe,Police Station Madiyanva,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-WZSgkcXw,Sadar Turn,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-WeZEIeVy,Maal Thana,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-WiwlAXdY,Thakurganj,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-WvHkllcL,Lohia Nagar Chauraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-XEJuWqSs,H A L,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-XFhDBYFf,Vikash Nagar,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-XGGOqoad,Privartan Park,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-XIsGUBdM,C M Chauraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-XLMsCxUE,Vp Inter College,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-XMcJqAbK,Police Station Alambagh,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-XNkyHLrl,D R M Office,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-XVSQmkxJ,Pasi Kila Chauraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-XYAkAQQU,Amethi,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-XbVZYlbr,Ind Area,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-XbWvrNZM,Amity University Gate,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-XcBgTYOg,Meena Bakery,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-XpFWfJFi,Puran Nagar,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-XrDjYVAf,Kaiserbagh Bus Stand,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-XsvfWYgG,Kabir Pur,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-YPKUldxu,Jalamau,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-YTkBeYCo,Brindavan Vihar Turn,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-YXVPTnsI,Matiyari Flyover,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-YYBlPoCi,Kamta Tiraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-Ybwakraf,Awadh Hospital,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-YduaZyQh,Maal Thana,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-YeKyDPrf,Burlington Chauraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-YpQTclZJ,Amity University,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-Yqmtmdki,Atari,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-YxbaQdxh,Laulahi Tiraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-ZBweAzWR,Rajajipuram Bus Terminal,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-ZDadTCha,Sector C,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-ZFHZUFZR,Sahara City,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-ZMbWBovN,Hind Nagar,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-ZNGEGiUM,Kabir Pur,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-ZPeOeCZk,Hydel Colony,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-ZWgFdlxB,Mutakkipur,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-ZWhVBqNF,Tindola Crossing,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-ZZVOkYYz,Ambedkar Smarak Park,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-ZmCETuDN,Delhi Public School 2,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-ZrcrPOFn,Jagrani Hospital,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-ZtFpHNWQ,Matsh Vibhag Bhawan,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-ZvNGiydE,Balaji Khetui,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-ZvrDaSez,Airport,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-aDrbTgQL,Chinhat Petrol Pump,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-aHSPaBvg,Gauri Vihar,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-aSRsvlMP,Goverment Press,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-aUxosGSm,Saint Marry,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-aVLqcXLV,S G P G I,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-aVhMyOhk,Unity Turn,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-aXIAOytn,Kila Gao Chauraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-aaOzJUuc,Chinhat Turn,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-afSHjBbT,Nadar Ganj,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-afWBPWfK,Harkans Garhi Pul,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-bIjiVWAT,Cms,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-bJBKFuQs,Bsnl Training Centre,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-bJxvCNbH,Industrial Area,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-bKKPDkrj,Tikuniya Park,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-bMGjadyh,Ahimamau,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-bMNewznF,Gayatri Temple,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-bUQwnuAS,Purani Chungi,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-bWmsvZpT,Kakrabad,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-baYkUjBm,Rto Or Transport Nagar,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-bbxlgfRo,Ahimamau,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-bcmGcXix,Shubham South City,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-bertsEGS,Bhawani Chauraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-bjLmmdIa,Beligarad Chauraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-bjnrlRSJ,Pursani Turn,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-blVJTYWr,Bagia No 3,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-bzezBmIR,Viraj Khand Bus Terminus,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-cFnlEJXC,Gomtinagar Bus Station,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-cKwFHgkJ,Purvi Kheda Or Tikonia,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-cLhyfAjh,Ahimamau,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-cObPGAqc,Rajni Khand,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-cQUUcvgl,Sitapur Bypass,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-cRNCirVd,Bhootnath,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-cTPOQlNz,Tikuniya Park,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-carhKzkM,Judicial Training Institute,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-catkohvJ,Bhusha Mandi,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-cfSUuAJb,Ismail Ganj,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-cgHhfoIa,Dayal Paradise,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-cjXJUasn,Vipul Khand,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-clNMlJxy,Vishwanath Mahavidyalaya Newada,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-coAcMQjz,Krishna Vihar Colony,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-craEbBiE,Khurram Nagar,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-cuKStZDj,Samparn Hospital,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-cwcbZdvu,Sikandarbagh Chauraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-cybGIxFI,Thana Jankipuram,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-dApfQooK,Gwari Chauraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-dBijigIp,Kapoorthala,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-dFLnVZIu,Chattur Khera,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-dHbpSoYN,Umri,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-dIsAKBKb,Chandra Sweet House,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-dLzzdDDs,Begamganj,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-dSChtVsV,Sitapur Bypass,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-dTZEngRi,Ashiyana Police Station,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-dVPeaCyV,Siddhartha Public School,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-dWIGIBnI,Shakti Bhawan,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-dXhMOvBJ,Shakti Nagar Dhal,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-dYWvRUMd,Pt Deen Dayal Upadhyaya,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-ddcLcGSm,CHC Chinhat,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-dfTmAAZJ,Parivartan Chowk,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-dflndxFC,I T Chauraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-djHfePgx,Urdu Farsi University,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-dnWrgEBm,Khasraul Nahar,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-doVVTRfl,Anchalik Vigyan Kendra,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-dtIKFkVi,Shivpuri,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-dtNvzrsp,Jansatta,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-dxWmERdk,Badi Tiloiyan,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-eDfpLBxe,Adaora,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-eEeQxQtT,Loreto Convent School,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-ePHzEBlt,G P O,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-ePHzrUlC,Deva Sharif Nahar,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-ePeLSibZ,Banthra Chauraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-eQDEYkLj,Adaora,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-eTrndFkw,Ram Ram Bank,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-eTuKKhEs,Police Station Gudamba,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-eUmQxZdP,Shani Dev Temple,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-eVbqoxcF,B B D Academy,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-eVuaPHDa,Siphaiya,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-eWlVhhOv,Kati Bagiya,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-ebHaYTwR,Rajpal Bhawan,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-efnxelKQ,P And T Colony,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-egCzbQEF,Husariya Chauraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-egzvDtSe,Tedhi Puliya,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-eiDdXSdE,Ayushman Hospital Or Maharishi Vidya Mandir,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-enTTdnHh,Ashiyana Police Station,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-epWgOFSW,Rajchandra Hospital,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-eqFpQPjh,Meena Bakery,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-eqnxxvSN,Tahsinganj,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-esUoJkvn,Vijaipur,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-etXYOOEk,Kakori Turn,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-ewBbhVqh,Parivartan Chowk,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-exRsaOkD,Barabirwa,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-fBKwPtiR,Kakori Turn,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-fEWGFegT,Goverment Press,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-fFyhDGWJ,Kendriya Bagwani,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-feoNJlTe,Huseriya,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-fnEBNXkr,A K T University,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-foVtHjoF,Pakri Pul Or Barigha Eat,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-fsmYxfps,Lekhraj Panna,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-fvfJOYTz,City Convent School,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-fxJscclo,Chakhaar Chauraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-gECQeKZS,Hanuman Mandir,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-gEakvkFt,Saheed Smarak,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-gGTbsgmz,Deva Sharif Nahar,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-gHpYIhhw,Bagia No 2,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-gRWiMMMA,Malhaur Railway Station,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-geYlaNfp,Fun Mall,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-gfNMhvzc,Atal Chowk,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-gjLuVrFb,Tedi Puliya,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-gmfsBBGK,Mohanlalganj Bus Stand,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-gnKjntEh,Badshah Nagar,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-gpHQMKHU,Sitapur Bypass,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-gpbHrpLV,Samata Mulak Chauraha Or Uptron,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-guHGoqmh,Mahanagar Boys,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-gvCIJDEB,Kamta Bus Station,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-gvDWAwud,Police Station Gudamba,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-gwGsaFhH,Mahanagar Boys,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-hQQlfJNv,Rama Bai Maidan Or Ambedakar University Turn,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-hSiQZZrL,Integral University,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-hUIBeYXW,Gopramau Chauraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-hWOAcUnI,Rahim Nagar,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-hZbYgAWb,Shakti Bhawan,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-hawCCgds,Baheriya,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-hfzYLWsR,Airport,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-hgCPlKsD,Kalli Bazaar,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-hjgmswZB,Munshipuliya,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-hoAXJTTf,Aamrapaali Water Park,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-hotbWasn,Shanti Nagar,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-hoxWaNQs,Saitha Chowk,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-hrqyyXaz,Beligarad Chauraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-htmasKZe,Rajchandra Hospital,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-hwVqCRyV,Rahiso,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-iFibKPNN,Purvi Kheda Or Tikonia,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-iIvtooJH,South City,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-iPXnMWoT,Ajanta Hospital,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-iQighlee,Amar Vihar,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-ichrBBPx,G P O,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-idmLYqJe,Ruchi Khand,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-ieXMyvkF,Nishatganj,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-ijmTFRBt,Telibagh Nahariya,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-ilqbZvps,Thakurganj,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-iodgZMSb,Industrial Area,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-iqGDgxQI,Badshah Nagar,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-isIhvMPy,Shanti Nagar,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-itcaGGEs,Kashiram Yojana,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-iylItyir,Puran Nagar,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-iyrdpcmo,Neelgiri,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-izeeUUnl,Mohanlalganj Railway Station,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-jCxokeWC,Jehta,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-jJwpbeYk,Buddeswar Chauraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-jNEqoUYT,Pakri Pul Or Barigha Eat,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-jNSGjPuD,Lohia Park Turn,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-jShgWxeV,Awadh Shilp Gram,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-jUTHjxns,Malihabad,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-jVKfgqhd,Aashiyana Chauraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-jZIpIcly,Gol Market,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-jgBVZgQp,Katai Pul,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-jiDRGrRn,Sandila,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-jicSfGdw,Narayanpur,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-jrjhALyQ,Neelgiri,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-kCmHhqNO,D R M Office,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-kFNHctSb,Scooter India,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-kFaMuLab,Khurram Nagar,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-kKsPeadB,Yadav Chauraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-kLelWONm,Nagar Nigam,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-kbfPGKwn,Burlington Chauraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-kkhVpVLg,Moti Neem,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-kkpruABB,Sikandarbagh Chauraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-kmiePYFf,Rajendra Public Inter College,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-koXughot,Chand Saray Mod,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-kqQpvAQF,Prem Plaza,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-kxJwWVuj,Amity University,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-kzHSMBiH,Nizam Pur,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-kzQyIKIT,Utharatia,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-lCwuNLZq,Bandariya Bagh Chauraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-lESKmzfn,Tedi Puliya,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-lGAoFexu,Unity Turn,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-lLWQGnTP,Urdu Farsi University,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-lMukmkTw,Skarpio Club,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-lOsePyfg,Hind Nagar,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-lPQtSGTi,Paikaramau,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-lPiUkjyt,Kila Gao Chauraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-lUvYXfvU,Behta,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-lXbnSdkT,Bargadiya,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-lZcIqYaY,Atrauli,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-leFSuyrU,Katai Pul,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-leRAwanH,Rama Bai Maidan Or Ambedakar University Turn,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-lfjCOVPn,Goshai Ganj,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-lfpaCvSZ,M C Saxena,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-lyjebAkq,CMS,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-lyyTMmDi,Delhi Public School,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-mDbEVuoB,Gondwa Chauraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-mUtVTCNR,Ambedkar Smarak Park,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-mbseIDrT,G P O,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-moquVlkD,Husariya Chauraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-mvGFvhIA,Malihabad,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-mzXVeAGS,Paikaramau,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-nCWmfIyf,Purania,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-nCqbPwtB,Laulahi Tiraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-nDsFMtkd,Karehta,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-nEepypaj,Police Station Madiyanva,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-nTeqXCZL,Picup Bhawan Or Lohia Hospital,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-nUFxTvOM,Nishatganj,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-naPmzLye,Batkharava,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-njNRwZXd,Shankar Chauraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-nnSLxtBh,Sai Nagar,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-nrhnUEsT,Atal Chowk,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-oCCMpTbw,H C L,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-oFacrunw,Wireless Chauraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-oGfpKPjI,Cms,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-oIcgNhNO,Auragnabaad,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-oPFbQLce,Bargadiya,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-oZTuBDjb,H C L,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-oagCTesA,Surya Tower,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-obErRbtG,Para Police Station,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-ocVEWihl,Junab Gangj,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-ocYAESUM,Yadav Chauraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-occaTcbR,Sector 8,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-oczsdnRU,Jawahar Bhawan,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-ogbUyvLF,Khurdhai Bazar,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-ollVVYPp,Akanksha Parishar,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-onWaFCVX,Banthra Tiraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-ooILjAMR,Krishna Vihar Colony,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-oqRGmmRr,M C Saxena College,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-otctgCQM,Lohia Park Turn,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-owLbgOoq,Channi Lal Chauraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-oxgHHgHV,Carrier Medical College,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-oxyGHYkc,Aashiyana Chauraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-oyQxmIDc,Gayatri Temple,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-pHbfLVOB,Eveready Chauraha Or Malviya Nagar,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-pJgUlsWl,Bhayara Turn,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-pNYQOaBy,Narayanpur,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-pOlzqtXI,Shiv Mandir,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-pOstlNXJ,Paper Mill Colony,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-pYScdcPZ,Vikas Deep,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-pkYqNKfZ,Bhootnath,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-pnotNvDX,Kkc,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-pwvoxVpY,Bima Hospital,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-pxIjMbOg,Harkans Garhi Pul,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-qAUtUhst,Almbagh Bus Station,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-qCsNjQOc,Badi Tiloiyan,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-qDhwmcPh,Kendriya Bagwani,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-qDjgBvqs,Parag Terminal,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-qDlBMprh,Picup Bhawan Or Lohia Hospital,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-qIUAGFBO,Begamganj,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-qJamAqFl,Vivekanand Hospital,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-qMUXHjoM,Lohia Park Turn,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-qNivONip,Atrauli,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-qQisDVWL,Charbagh,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-qUNegEeW,Tedhi Puliya,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-qbOSQLlG,Sikandarbagh Chauraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-qnxWDZMr,Charbagh,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-qoeAJaYk,Kamta Tiraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-qrpHBFYu,Gauri Vihar,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-qsKXdXDT,Rto Or Transport Nagar,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-rDVpOWst,Eveready Chauraha Or Malviya Nagar,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-rGIxFSYb,Krishna Nagar Police Station,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-rJVqZShY,Rajni Khand Turn,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-rMPGGEUV,Mohanlalganj Railway Station,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-rNLpWkge,Khurdhai Bazar,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-rOixQUCo,Thana Jankipuram,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-rPwEZUyB,Chandaura,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-rYKNqkZL,Mall,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-rZpxtKPi,Khasraul Nahar,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-raMMGVxL,Deva Sharif Mazar,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-raMMmyxw,Anchalik Vigyan Kendra,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-rbviuPuG,Polytechnic,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-riFRjFIk,Siddhartha Public School,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-rjCSzAXd,Shubham South City,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-rpAYERcR,Sitapur Bypass,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-rtBzSDHe,Iim Turn,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-ryGWKtGc,Baheriya,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-sGdpFHJi,Burlington Chauraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-sLgBZStU,Bhatoiya,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-sULlJNLZ,Dr Kheda,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-sbMWieWy,Balaganj Chauraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-shMfnvRA,Dainik Jagran Chauraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-tBsKLovZ,Vijaipur,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-tOHEvnRt,Sabji Mandi Dubagga,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-tTlBItAh,Radha Swami,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-tTpUOXqV,Pasi Kila Chauraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-tUnUHbuZ,Andhe Ki Chowki,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-tXceDDaF,Balaganj Chauraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-tYBsLour,Munshipuliya,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-tYbVXOnq,Huseriya,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-tZpxDEXu,Sharda Nahar Baitha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-tbuGLxyf,Ghantaghar,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-tedtmmXl,Gol Market,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-tmTMLlRq,Dubagga Chauraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-tuOpOibS,Ghatghata,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-tyoIvkkK,K K Place,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-uEYxpxMH,Channi Lal Chauraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-uIcIQmjv,S G P G I,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-uMLSzawb,Surya Public School,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-uSEwuuTW,Mishra Khera,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-uTAHAWYD,Guru Govind Sports College,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-uUNlEJQy,Saheed Smarak,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-uWoKRUMz,Loreto Convent School,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-uelGmGOI,Judicial Training Institute,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-ugqEXBme,Kakrabad,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-uyjBceLh,Sector  Q,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-uylEPmNu,Malhaur Railway Station,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-vAJJHOTb,Bulbul Khera,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-vDVndbme,Sarsawan,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-vLMjkmEd,Vp Inter College,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-vRQFPjVW,E R A Hospital,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-vRcxkfcR,Barabirwa,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-vSrzbfOQ,Koneshwar Chauraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-vXmVKGvd,Awadh Shilp Gram,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-veHFyPzr,Lucknow New Stadium,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-vhupPAeh,Lucknow New Stadium,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-vjldWyoP,Tiloyian Kala Petrol Pump,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-vmkOUyXR,Almbagh Bus Station,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-vpfZQdeH,Auragnabaad,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-vtlSMLXC,Telibagh Nahariya,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-wEbexeAS,Patrakapuram,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-wRXtbvIB,Goshai Ganj,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-wTwlLCoM,Indira Pratishthan,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-waOtKphV,Dayal Paradise,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-wjNPKYLz,CNG Feeling Station,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-wotBdMeM,Pachikohar,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-xPTDWcvF,Dayial Regidencey,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-xaOhsvrI,Chand Saray Mod,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-xhbbhnRS,Gol Market,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-xiKqKxUB,Vikram Nagar Crossing,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-xiVxYmvr,Narayanpur,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-xkgAyuUn,Rama Hospital Laulai,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-xoFZJRdk,High Court Or Surendra Nagar,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-xqvaqlCV,Mahanagar Boys,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-xtpejbJF,Bulbul Khera,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-xuexpXyo,Para Police Station,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-xxWuUPCc,Hanuman Mandir,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-yCqKAxeq,Ind Area,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-yKLbabOO,Shivpuri,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-yNVfrrUC,Eldeco Chauraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-yOoBNqel,Katauli,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-yRMIdWcd,Gomti Nagar Vistar,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-yRtYvUzX,Sharda Nahar,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-ydtfcqRi,Bani,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-yipqfpcT,Polytechnic,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-ykiISAXU,Telibagh Nahariya,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-ynpZKUWO,Saraiya,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-yqXtEcMK,City Convent School,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-ytEZzWYU,Tiraona,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-ywPRYrzr,Gauriya,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-zAhmowtJ,Tata Moters,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-zRGWmJLw,Lucknow University,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-zTUCNqvt,Aravali Turn,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-zVOMGQFk,Bsnl Training Centre,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-zabZIhHO,Aayakar Bhawan,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-zgEhqIQQ,Jansatta,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-zguSCnWz,Mall,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-zhzhdcTl,IIM Bhitauli Crossing,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-zntzMxCw,Pharpur Tiraha,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-zpGsLkwu,Katauli,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-zuIgprrG,Guru Govind Sports College,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-zuiOgFSh,Gurguj,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-zyQpWWih,City Mall,Community GTFS stop not matched to 22-stop dev fixture
+UNVERIFIED_COMMUNITY_GTFS,lucknow-zzmHUewu,Suda Office,Community GTFS stop not matched to 22-stop dev fixture

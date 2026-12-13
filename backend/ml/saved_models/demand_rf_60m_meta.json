@@ -1,0 +1,41 @@
+{
+  "model_version": "rf_demand_v1.0",
+  "training_date_range": [
+    "2026-09-02",
+    "2026-09-23"
+  ],
+  "feature_columns": [
+    "hour",
+    "minute",
+    "day_of_week",
+    "is_weekend",
+    "is_peak",
+    "sin_time_of_day",
+    "cos_time_of_day",
+    "scheduled_headway_minutes",
+    "arrivals_t",
+    "boardings_t",
+    "load_t",
+    "arrivals_lag_15m",
+    "arrivals_lag_30m",
+    "arrivals_lag_45m",
+    "arrivals_lag_60m",
+    "rolling_mean_1h",
+    "rolling_std_1h",
+    "arrivals_delta_15m",
+    "arrivals_same_slot_prev_day",
+    "stop_hist_mean_arrivals",
+    "stop_hist_std_arrivals"
+  ],
+  "prediction_horizon": "60m",
+  "target_column": "target_arrivals_60m",
+  "random_seed": 42,
+  "provenance": "SIMULATED",
+  "rf_params": {
+    "n_estimators": 100,
+    "max_depth": 12,
+    "min_samples_leaf": 2,
+    "random_state": 42,
+    "n_jobs": -1
+  }
+}

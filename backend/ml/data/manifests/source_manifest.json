@@ -1,0 +1,47 @@
+{
+  "milestone": "Day 8 - Real Static Transport Data Integration",
+  "generated_at_utc": "2026-11-29T16:46:32.202224+00:00",
+  "sources": {
+    "retrieved_at_utc": "2026-11-29T16:46:30.094854+00:00",
+    "official_timetable": {
+      "url": "https://citybus.upgov.net/time-table",
+      "local_path": "D:\\SaathiRide\\Rathniti_Antigravity_Bootstrap\\backend\\ml\\data\\raw\\official_timetable\\lctsl_timetable.html",
+      "sha256": "11669f72d98ee79c3983cc1c78678178c15bf7c278fdb2d59f0a1d41f23ffda8",
+      "size_bytes": 23388,
+      "provenance": "OFFICIAL_STATIC"
+    },
+    "community_gtfs": {
+      "zip_url": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/uttar-pradesh/lucknow/bus.zip",
+      "routes_without_timetable_url": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/main/uttar-pradesh/lucknow/bus.routes_without_timetable.csv",
+      "local_zip_path": "D:\\SaathiRide\\Rathniti_Antigravity_Bootstrap\\backend\\ml\\data\\raw\\community_gtfs\\lucknow\\bus.zip",
+      "extracted_dir": "D:\\SaathiRide\\Rathniti_Antigravity_Bootstrap\\backend\\ml\\data\\raw\\community_gtfs\\lucknow\\extracted",
+      "sha256": "f74c0d8082f9ef0207002ccc2dbeae29fcf686d859b7b8c7bcf315978eb2336c",
+      "expected_readme_sha256": "f74c0d8082f9ef0207002ccc2dbeae29fcf686d859b7b8c7bcf315978eb2336c",
+      "sha256_matches_readme": true,
+      "size_bytes": 186931,
+      "license": "None stated by source (Chalo public scheduler via reclaimchennai/India_GTFS)",
+      "service_validity": "2026-11-02 to 2027-11-02",
+      "provenance": "UNVERIFIED"
+    }
+  },
+  "normalized_outputs": {
+    "official_timetable_routes": "D:\\SaathiRide\\Rathniti_Antigravity_Bootstrap\\backend\\ml\\data\\normalized\\official_timetable_routes.csv",
+    "community_gtfs_routes": "D:\\SaathiRide\\Rathniti_Antigravity_Bootstrap\\backend\\ml\\data\\normalized\\community_gtfs_routes.csv",
+    "community_gtfs_stops": "D:\\SaathiRide\\Rathniti_Antigravity_Bootstrap\\backend\\ml\\data\\normalized\\community_gtfs_stops.csv",
+    "route_crosswalk": "D:\\SaathiRide\\Rathniti_Antigravity_Bootstrap\\backend\\ml\\data\\normalized\\route_crosswalk.csv",
+    "stop_crosswalk": "D:\\SaathiRide\\Rathniti_Antigravity_Bootstrap\\backend\\ml\\data\\normalized\\stop_crosswalk.csv",
+    "unmatched_routes_report": "D:\\SaathiRide\\Rathniti_Antigravity_Bootstrap\\backend\\ml\\data\\normalized\\unmatched_routes_report.csv",
+    "unmatched_stops_report": "D:\\SaathiRide\\Rathniti_Antigravity_Bootstrap\\backend\\ml\\data\\normalized\\unmatched_stops_report.csv",
+    "duplicate_ambiguity_report": "D:\\SaathiRide\\Rathniti_Antigravity_Bootstrap\\backend\\ml\\data\\normalized\\duplicate_ambiguity_report.csv"
+  },
+  "counts": {
+    "official_timetable_routes": 22,
+    "community_gtfs_routes": 32,
+    "community_gtfs_stops": 707,
+    "route_crosswalk_rows": 12,
+    "unmatched_routes_rows": 36,
+    "stop_crosswalk_rows": 16,
+    "unmatched_stops_rows": 708,
+    "ambiguity_rows": 322
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "provenance_separation_note": "Readiness tiers classify operational network fitness separately from DataProvenance (OFFICIAL_STATIC, UNVERIFIED, SIMULATED). DataProvenance enum was NOT modified.",
+  "classification_counts": {
+    "routes": {
+      "VERIFIED_STATIC": 0,
+      "PROVISIONAL_STATIC": 28,
+      "UNVERIFIED": 20,
+      "REJECTED_PENDING_INVESTIGATION": 0
+    },
+    "community_gtfs_stops": {
+      "VERIFIED_STATIC": 0,
+      "PROVISIONAL_STATIC": 338,
+      "UNVERIFIED": 369,
+      "REJECTED_PENDING_INVESTIGATION": 0
+    }
+  },
+  "licensing_blocker": "Community GTFS (reclaimchennai/India_GTFS) states 'Licence: none stated by the source'. Records remain isolated and cannot be promoted to VERIFIED_STATIC production routing.",
+  "remaining_manual_decisions": [
+    "Confirm UP vs DOWN direction mapping for the 6 matched official route codes (101, 202, 402, 105, 106, 301), especially where direction_id=0 on both directions (202, 105, 301).",
+    "Review duplicate-name and near-coordinate stop candidates in stop_reconciliation.csv before merging any stop IDs.",
+    "Confirm whether the 52 regional stops outside LUCKNOW_BOUNDS are valid peri-urban extensions (Balamau/Sandila/Rahimabad corridor) and adjust regional bounds if approved.",
+    "Confirm whether routes 1001 and PMI-03(A) have published headways from LCTSL.",
+    "Clarify licensing/redistribution status of the community GTFS feed before any production promotion."
+  ]
+}

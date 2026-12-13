@@ -132,7 +132,7 @@ class PassengerService:
         )
 
     def get_bus_details(self, vehicle_id: str) -> BusDetailResponse | None:
-        """Returns deep telemetry, live upcoming stops, and crowding intelligence for a specific vehicle."""
+        """Returns simulated telemetry, distance-based stop ETAs, and simulated occupancy for a vehicle."""
         session = SessionLocal()
         try:
             v = session.query(VehicleDB).filter(VehicleDB.vehicle_id == vehicle_id).first()
@@ -154,25 +154,34 @@ class PassengerService:
                 {"occupied": 25, "capacity": v.capacity, "level": "MODERATE", "alt": None},
             )
 
-            # Generate realistic upcoming stop ETAs
+            # Compute simulated stop ETAs from vehicle coordinates & speed when moving
             upcoming: list[UpcomingStopETA] = []
-            base_eta = 3
+            moving = v.status not in {"IDLE", "STOPPED"} and v.speed_kmph > 0
             for idx, s in enumerate(stops):
+                if moving:
+                    dist_km = haversine_distance(v.latitude, v.longitude, s.latitude, s.longitude) / 1000.0
+                    eta_min = max(1, math.ceil((dist_km / v.speed_kmph) * 60.0))
+                else:
+                    eta_min = 0
                 upcoming.append(
                     UpcomingStopETA(
                         stop_id=s.stop_id,
                         name=s.name,
                         sequence=s.sequence,
-                        eta_min=base_eta + idx * 4,
+                        eta_min=eta_min,
                     )
                 )
 
             next_stop_name = upcoming[0].name if upcoming else "Upcoming Station"
-            next_stop_eta = upcoming[0].eta_min if upcoming else 3
+            next_stop_eta = upcoming[0].eta_min if upcoming else 0
 
             alt_rec = None
             if occ["level"] == "HIGH" and occ.get("alt"):
-                alt_rec = f"Vehicle {vehicle_id} is heavily crowded (87% full). Bus {occ['alt']} is trailing 5 min behind with moderate seating available."
+                occ_pct = round((occ["occupied"] / max(v.capacity, 1)) * 100)
+                alt_rec = (
+                    f"SIMULATED: Vehicle {vehicle_id} is at {occ_pct}% simulated occupancy. "
+                    f"Simulated unit {occ['alt']} is assigned on the same corridor."
+                )
 
             return BusDetailResponse(
                 vehicle_id=v.vehicle_id,
@@ -196,7 +205,7 @@ class PassengerService:
             session.close()
 
     def get_occupancy_overview(self) -> OccupancyResponse:
-        """Returns live crowding & occupancy intelligence across all simulated vehicles."""
+        """Returns simulated occupancy estimates across prototype vehicles."""
         session = SessionLocal()
         try:
             vehicles = session.query(VehicleDB).all()
@@ -230,7 +239,7 @@ class PassengerService:
             session.close()
 
     def get_service_alerts(self) -> AlertsResponse:
-        """Returns current live passenger alerts and operational corridor announcements."""
+        """Returns simulated passenger alerts for demonstration."""
         alerts = [
             ServiceAlert(
                 alert_id="ALT-LKO-01",

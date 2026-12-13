@@ -168,25 +168,76 @@ class AuthorizedChaloConnector(ChaloConnector):
 
     def authenticate(self) -> dict:
         """
-        Authenticates against the authorized Chalo token endpoint or validates API-Key.
-        Safety gate: Returns clear error if unconfigured without attempting unauthorized access.
+        Authenticates against the authorized Chalo token endpoint if configured.
+        Never fabricates tokens or reports authentication without a verified endpoint response.
         """
         if not self.is_configured():
+            self._access_token = None
             return {
                 "authenticated": False,
-                "status": "AUTH_REQUIRED",
+                "status": "NOT_CONFIGURED",
                 "message": "Missing official Chalo partner credentials. Supply CHALO_CLIENT_ID & CHALO_CLIENT_SECRET or CHALO_API_KEY.",
             }
 
-        # Simulated authentication response for authorized partner contract
-        self._access_token = f"chalo_bearer_{datetime.now(timezone.utc).timestamp()}"
-        self._last_error = None
-        return {
-            "authenticated": True,
-            "status": "AUTHENTICATED",
-            "token_type": "Bearer",
-            "message": "Authorized Chalo partner credentials validated.",
-        }
+        if not self.token_url:
+            self._access_token = None
+            return {
+                "authenticated": False,
+                "status": "UNAVAILABLE",
+                "message": "Chalo token_url is not configured; live partner authentication cannot be verified.",
+            }
+
+        import json as _json
+        import urllib.request
+        import urllib.error
+
+        try:
+            body = _json.dumps({
+                "client_id": self.client_id,
+                "client_secret": self.client_secret,
+                "grant_type": "client_credentials",
+            }).encode("utf-8")
+            headers = {"Content-Type": "application/json"}
+            if self.api_key:
+                headers["X-API-Key"] = self.api_key
+            req = urllib.request.Request(self.token_url, data=body, headers=headers, method="POST")
+            with urllib.request.urlopen(req, timeout=5) as resp:
+                if resp.status != 200:
+                    self._consecutive_failures += 1
+                    self._last_error = f"HTTP {resp.status}"
+                    return {
+                        "authenticated": False,
+                        "status": "CONNECTION_FAILED",
+                        "message": f"Chalo token endpoint returned HTTP {resp.status}.",
+                    }
+                data = _json.loads(resp.read().decode("utf-8"))
+                token = data.get("access_token")
+                if not token:
+                    self._consecutive_failures += 1
+                    self._last_error = "Missing access_token in response"
+                    return {
+                        "authenticated": False,
+                        "status": "CONNECTION_FAILED",
+                        "message": "Chalo token endpoint response did not include an access_token.",
+                    }
+                self._access_token = str(token)
+                self._last_error = None
+                self._consecutive_failures = 0
+                return {
+                    "authenticated": True,
+                    "status": "AUTHENTICATED",
+                    "token_type": str(data.get("token_type", "Bearer")),
+                    "message": "Authenticated with Chalo token endpoint.",
+                }
+        except (urllib.error.URLError, TimeoutError, ValueError, OSError) as exc:
+            self._access_token = None
+            self._consecutive_failures += 1
+            self._last_error = str(exc)
+            return {
+                "authenticated": False,
+                "status": "CONNECTION_FAILED",
+                "message": f"Failed to reach Chalo token endpoint: {exc}",
+            }
 
     def parse_chalo_packet(self, packet: dict) -> GPSLocationPayload:
         """
@@ -265,7 +316,7 @@ class AuthorizedChaloConnector(ChaloConnector):
         configured = self.is_configured()
         state = "AUTH_REQUIRED"
         if configured:
-            state = "ERROR" if self._consecutive_failures > 3 else "LIVE_ACTIVE" if self._packets_processed > 0 else "CONNECTING"
+            state = "ERROR" if self._consecutive_failures > 0 else "LIVE_ACTIVE" if self._packets_processed > 0 else "DISCONNECTED"
 
         session = SessionLocal()
         try:
@@ -284,21 +335,29 @@ class AuthorizedChaloConnector(ChaloConnector):
             consecutive_failures=self._consecutive_failures,
             error_message=self._last_error,
             pilot_route_id="LCTSL-101",
-            source_type="AUTHORIZED_LIVE" if configured else "SIMULATED",
+            source_type="AUTHORIZED_LIVE" if (configured and self._packets_processed > 0) else "UNAVAILABLE",
         )
 
     def get_status(self) -> ChaloStatus:
         configured = self.is_configured()
+        if not configured:
+            status = "NOT_CONFIGURED"
+            message = "Official enterprise API credentials not configured. Supply CHALO_API_KEY or CHALO_CLIENT_ID to connect to authorized live feeds."
+        elif self._consecutive_failures > 0:
+            status = "CONNECTION_FAILED"
+            message = f"Partner connection failed: {self._last_error or 'endpoint unreachable'}."
+        elif self._packets_processed > 0:
+            status = "LIVE_ACTIVE"
+            message = f"Authorized enterprise connection active ({self._packets_processed} packets processed)."
+        else:
+            status = "UNAVAILABLE"
+            message = "Credentials configured, but no verified partner telemetry has been received yet."
+
         return ChaloStatus(
             provider="OFFICIAL_API",
-            status="AUTH_REQUIRED" if not configured else ("LIVE_ACTIVE" if self._packets_processed > 0 else "STANDBY"),
-            message=(
-                "Official enterprise API credentials not configured. "
-                "Supply CHALO_API_KEY or CHALO_CLIENT_ID to connect to authorized live feeds."
-                if not configured
-                else f"Authorized enterprise connection active ({self._packets_processed} packets processed)."
-            ),
-            data_source="CHALO_PARTNER_FEED" if configured else "SIMULATED",
+            status=status,
+            message=message,
+            data_source="CHALO_PARTNER_FEED" if (configured and self._packets_processed > 0) else "SIMULATED",
             auth_configured=configured,
             last_sync=self._last_sync,
             vehicles_synced=self._packets_processed,

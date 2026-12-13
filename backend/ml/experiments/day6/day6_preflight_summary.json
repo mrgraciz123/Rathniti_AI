@@ -1,0 +1,103 @@
+{
+  "provenance": "SIMULATED",
+  "val_split_date": "2026-09-18",
+  "inner_train": {
+    "rows": 19712,
+    "date_range": [
+      "2026-09-02",
+      "2026-09-17"
+    ],
+    "unique_days": 16,
+    "holiday_rows": 1232,
+    "special_event_rows": 0,
+    "stop_archetypes": {
+      "COMMERCIAL": 7168,
+      "HUB": 6272,
+      "RESIDENTIAL": 6272
+    },
+    "route_demand_15m": {
+      "LCTSL-101": {
+        "count": 7168,
+        "mean": 7.215,
+        "std": 4.9539,
+        "min": 0,
+        "median": 6.0,
+        "max": 43
+      },
+      "ROUTE-LKO-101": {
+        "count": 5376,
+        "mean": 8.5934,
+        "std": 5.6917,
+        "min": 0,
+        "median": 7.0,
+        "max": 37
+      },
+      "ROUTE-LKO-204": {
+        "count": 3584,
+        "mean": 7.4208,
+        "std": 5.0542,
+        "min": 0,
+        "median": 6.0,
+        "max": 38
+      },
+      "ROUTE-LKO-308": {
+        "count": 3584,
+        "mean": 7.3454,
+        "std": 4.91,
+        "min": 0,
+        "median": 6.0,
+        "max": 34
+      }
+    }
+  },
+  "inner_validation": {
+    "rows": 7392,
+    "date_range": [
+      "2026-09-18",
+      "2026-09-23"
+    ],
+    "unique_days": 6,
+    "holiday_rows": 0,
+    "special_event_rows": 1232,
+    "stop_archetypes": {
+      "COMMERCIAL": 2688,
+      "HUB": 2352,
+      "RESIDENTIAL": 2352
+    },
+    "route_demand_15m": {
+      "LCTSL-101": {
+        "count": 2688,
+        "mean": 7.7898,
+        "std": 5.1284,
+        "min": 0,
+        "median": 7.0,
+        "max": 37
+      },
+      "ROUTE-LKO-101": {
+        "count": 2016,
+        "mean": 9.3373,
+        "std": 5.9611,
+        "min": 0,
+        "median": 8.0,
+        "max": 39
+      },
+      "ROUTE-LKO-204": {
+        "count": 1344,
+        "mean": 7.8884,
+        "std": 5.0753,
+        "min": 0,
+        "median": 7.0,
+        "max": 35
+      },
+      "ROUTE-LKO-308": {
+        "count": 1344,
+        "mean": 8.0134,
+        "std": 5.301,
+        "min": 0,
+        "median": 7.0,
+        "max": 43
+      }
+    }
+  },
+  "calendar_preflight_note": "is_holiday has 1,232 rows in inner_train (2026-09-14) and 0 rows in inner_validation. is_special_event has 0 rows in inner_train and 1,232 rows in inner_validation (2026-09-19). Therefore neither indicator can be validly trained and evaluated in this split."
+}

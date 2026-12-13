@@ -1,6 +1,7 @@
-import { useMemo, useState } from 'react';
-import { MapPin, Search, Route as RouteIcon } from 'lucide-react';
-import type { NearbyStop, Route, Stop, Vehicle } from '../../types';
+import { useEffect, useMemo, useState } from 'react';
+import { MapPin, Search, Route as RouteIcon, TrainFront } from 'lucide-react';
+import type { MultimodalNetworkResponse, MultimodalNetworkRoute, NearbyStop, Route, Stop, Vehicle } from '../../types';
+import { API_BASE_URL } from '../../apiConfig';
 import {
   PageContainer,
   PageHeader,
@@ -29,11 +30,54 @@ export default function Explore({
   const [query, setQuery] = useState('');
   const [filterMode, setFilterMode] = useState<'all' | 'stops' | 'routes'>('all');
   const [selectedStop, setSelectedStop] = useState<Stop | null>(null);
+  const [multimodalNet, setMultimodalNet] = useState<MultimodalNetworkResponse | null>(null);
+
+  useEffect(() => {
+    if (isProduction) return;
+    let active = true;
+    void (async () => {
+      await Promise.resolve();
+      if (!active) return;
+      try {
+        const res = await fetch(`${API_BASE_URL}/api/network/multimodal`);
+        if (!res.ok) return;
+        const data: MultimodalNetworkResponse = await res.json();
+        if (active && data.availability === 'AVAILABLE') {
+          setMultimodalNet(data);
+        }
+      } catch {
+        // Fallback to bus routes prop
+      }
+    })();
+    return () => {
+      active = false;
+    };
+  }, [isProduction]);
+
+  const metroRoutes: MultimodalNetworkRoute[] = useMemo(
+    () => (multimodalNet?.routes || []).filter((r) => r.mode === 'METRO'),
+    [multimodalNet]
+  );
 
   const allStops = useMemo(() => {
     const map = new Map<string, Stop>();
     routes.forEach((r) => {
       r.stops.forEach((s) => map.set(s.stop_id, s));
+    });
+    (multimodalNet?.routes || []).forEach((mr) => {
+      mr.stops.forEach((ms) => {
+        if (!map.has(ms.stop_id)) {
+          map.set(ms.stop_id, {
+            stop_id: ms.stop_id,
+            route_id: mr.route_id,
+            name: ms.name,
+            sequence: ms.sequence,
+            latitude: ms.latitude,
+            longitude: ms.longitude,
+            is_simulated: ms.provenance === 'SIMULATED',
+          });
+        }
+      });
     });
     nearbyStops.forEach((ns) => {
       if (!map.has(ns.stop_id)) {
@@ -48,7 +92,7 @@ export default function Explore({
       }
     });
     return Array.from(map.values());
-  }, [routes, nearbyStops]);
+  }, [routes, multimodalNet, nearbyStops]);
 
   const filteredStops = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -173,6 +217,41 @@ export default function Explore({
               />
             ) : (
               <div style={{ display: 'flex', flexDirection: 'column', gap: 8, maxHeight: 420, overflowY: 'auto' }}>
+                {filterMode !== 'stops' &&
+                  metroRoutes
+                    .filter((mr) => {
+                      const q = query.trim().toLowerCase();
+                      return !q || mr.name.toLowerCase().includes(q) || mr.route_id.toLowerCase().includes(q);
+                    })
+                    .map((mr) => (
+                      <div
+                        key={mr.route_id}
+                        style={{
+                          padding: '10px 12px',
+                          borderRadius: 'var(--radius-md)',
+                          background: 'rgba(229, 138, 39, 0.08)',
+                          border: '1px solid rgba(229, 138, 39, 0.3)',
+                          display: 'flex',
+                          justifyContent: 'space-between',
+                          alignItems: 'center',
+                          gap: 12,
+                        }}
+                      >
+                        <div>
+                          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                            <TrainFront size={14} style={{ color: 'var(--saffron)' }} />
+                            <span className="mono" style={{ fontWeight: 700, fontSize: '0.78rem' }}>{mr.route_id}</span>
+                            <span style={{ fontWeight: 600, fontSize: '0.84rem' }}>{mr.name}</span>
+                          </div>
+                          <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', marginTop: 2 }}>
+                            METRO · {mr.stops[0]?.name} ↔ {mr.stops[mr.stops.length - 1]?.name}
+                          </div>
+                        </div>
+                        <StatusBadge tone="saffron">
+                          {mr.stops.length} stations · {mr.provenance}
+                        </StatusBadge>
+                      </div>
+                    ))}
                 {filterMode !== 'stops' &&
                   filteredRoutes.map((route) => (
                     <div

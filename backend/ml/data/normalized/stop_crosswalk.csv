@@ -1,0 +1,17 @@
+dev_fixture_stop_id,dev_fixture_stop_name,dev_provenance,gtfs_stop_id,gtfs_stop_name,gtfs_provenance,match_status,requires_manual_review
+LCTSL-101-2,Hussainganj Chauraha,SIMULATED,lucknow-eHDyhbdD,Hussainganj Chauraha,UNVERIFIED,AMBIGUOUS_NAME_CANDIDATE,True
+LCTSL-101-2,Hussainganj Chauraha,SIMULATED,lucknow-yltGqhml,Hussainganj Chauraha,UNVERIFIED,AMBIGUOUS_NAME_CANDIDATE,True
+LCTSL-101-3,Balu Adda,SIMULATED,lucknow-BNmKQOyd,Balu Adda,UNVERIFIED,AMBIGUOUS_NAME_CANDIDATE,True
+LCTSL-101-3,Balu Adda,SIMULATED,lucknow-gvAORgef,Balu Adda,UNVERIFIED,AMBIGUOUS_NAME_CANDIDATE,True
+LCTSL-101-7,Manoj Pandey Chauraha,SIMULATED,lucknow-CcWQhmoz,Manoj Pandey Chauraha,UNVERIFIED,AMBIGUOUS_NAME_CANDIDATE,True
+LCTSL-101-7,Manoj Pandey Chauraha,SIMULATED,lucknow-LnonpIfe,Manoj Pandey Chauraha,UNVERIFIED,AMBIGUOUS_NAME_CANDIDATE,True
+ST-308-2,Mawaiya,SIMULATED,lucknow-EKqGmzxi,Mawaiya,UNVERIFIED,AMBIGUOUS_NAME_CANDIDATE,True
+ST-308-2,Mawaiya,SIMULATED,lucknow-YLRNXsxH,Mawaiya,UNVERIFIED,AMBIGUOUS_NAME_CANDIDATE,True
+ST-308-2,Mawaiya,SIMULATED,lucknow-ZOIzApRa,Mawaiya,UNVERIFIED,AMBIGUOUS_NAME_CANDIDATE,True
+ST-308-2,Mawaiya,SIMULATED,lucknow-hhwKjagn,Mawaiya,UNVERIFIED,AMBIGUOUS_NAME_CANDIDATE,True
+ST-308-2,Mawaiya,SIMULATED,lucknow-jVkNUTHC,Mawaiya,UNVERIFIED,AMBIGUOUS_NAME_CANDIDATE,True
+ST-308-2,Mawaiya,SIMULATED,lucknow-xzIfxVYY,Mawaiya,UNVERIFIED,AMBIGUOUS_NAME_CANDIDATE,True
+ST-308-4,Engineering College,SIMULATED,lucknow-MFTpvkKt,Engineering College,UNVERIFIED,AMBIGUOUS_NAME_CANDIDATE,True
+ST-308-4,Engineering College,SIMULATED,lucknow-SPsbRntD,Engineering College,UNVERIFIED,AMBIGUOUS_NAME_CANDIDATE,True
+ST-308-4,Engineering College,SIMULATED,lucknow-TfiuNsDD,Engineering College,UNVERIFIED,AMBIGUOUS_NAME_CANDIDATE,True
+ST-308-4,Engineering College,SIMULATED,lucknow-gbRbYefl,Engineering College,UNVERIFIED,AMBIGUOUS_NAME_CANDIDATE,True

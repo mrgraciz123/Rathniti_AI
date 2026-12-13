@@ -125,13 +125,3 @@ class HistoricalRecord:
     record_identifier: str
     metadata: ProvenanceMetadata
     payload: dict[str, Any]
-
-
-class HistoricalDataStore:
-    """Interface for append-only history; SQLite schema changes await migration plan."""
-
-    def append(self, record: HistoricalRecord) -> None:
-        raise NotImplementedError("A versioned migration is required before durable canonical history storage.")
-
-    def read(self, record_type: str, *, limit: int = 100) -> list[HistoricalRecord]:
-        raise NotImplementedError("A versioned migration is required before durable canonical history storage.")

@@ -106,6 +106,7 @@ export interface OptimizationResult {
   total_emissions_saved_kg: number;
   allocations: AllocationPlan[];
   explanations: string[];
+  optimization_status?: string;
   data_source: string;
   timestamp: string;
 }
@@ -123,7 +124,7 @@ export interface ChaloStatus {
 export interface HealthResponse {
   status: string;
   service: string;
-  mode: 'development' | 'testing' | 'production';
+  mode: 'development' | 'testing' | 'demo' | 'production';
   data_availability: 'LIVE' | 'DELAYED' | 'STALE' | 'UNAVAILABLE' | 'UNKNOWN';
   provider_connected: boolean;
   version: string;
@@ -317,4 +318,172 @@ export interface ProvenanceAuditResponse {
   timestamp: string;
   entities: ProvenanceAuditRecord[];
   all_simulated_labeled: boolean;
+}
+
+export interface SyncNotification {
+  type: 'success' | 'error';
+  text: string;
+}
+
+export interface MultimodalStopRef {
+  stop_id: string;
+  stop_name: string;
+  latitude: number;
+  longitude: number;
+}
+
+export interface MultimodalJourneyLeg {
+  mode: 'BUS' | 'METRO' | 'WALK';
+  route_id?: string | null;
+  route_name?: string | null;
+  trip_id?: string | null;
+  vehicle_id?: string | null;
+  boarding_stop: MultimodalStopRef;
+  alighting_stop: MultimodalStopRef;
+  departure_time: string;
+  arrival_time: string;
+  expected_duration_minutes: number;
+  distance_meters: number;
+  availability: 'AVAILABLE' | 'LIMITED_CAPACITY' | 'DELAYED' | 'UNAVAILABLE' | 'UNKNOWN';
+  estimated_delay_seconds: number;
+  provenance: string;
+  is_approximate_geometry?: boolean;
+  path_coords?: [number, number][];
+}
+
+export interface MultimodalJourneyCandidate {
+  journey_id: string;
+  origin: string;
+  destination: string;
+  departure_time: string;
+  estimated_arrival_time: string;
+  total_duration_minutes: number;
+  walking_duration_minutes: number;
+  waiting_duration_minutes: number;
+  transit_duration_minutes: number;
+  walking_distance_meters: number;
+  transfer_count: number;
+  transport_legs: MultimodalJourneyLeg[];
+  boarding_stops: MultimodalStopRef[];
+  alighting_stops: MultimodalStopRef[];
+  interchange_points: MultimodalStopRef[];
+  availability: 'AVAILABLE' | 'LIMITED_CAPACITY' | 'DELAYED' | 'UNAVAILABLE' | 'UNKNOWN';
+  feasibility_status: 'FEASIBLE' | 'INFEASIBLE' | 'UNAVAILABLE';
+  provenance: string;
+  score: number;
+  is_alternative_boarding: boolean;
+  alternative_boarding_note?: string | null;
+  explanations: string[];
+  sustainability?: JourneySustainabilityImpact | null;
+}
+
+export interface JourneySustainabilityImpact {
+  availability: string;
+  is_estimated: boolean;
+  bus_distance_km: number;
+  metro_distance_km: number;
+  walking_distance_km: number;
+  public_transit_distance_km: number;
+  total_distance_km: number;
+  public_transport_co2_kg?: number | null;
+  baseline_private_co2_kg?: number | null;
+  co2_saved_kg?: number | null;
+  estimated_private_trips_avoided?: number | null;
+  estimated_vkt_avoided_km?: number | null;
+  green_mobility_score?: number | null;
+  emission_factors_g_per_pkm: Record<string, number>;
+  occupancy_assumptions: Record<string, number>;
+  assumptions_summary: string;
+  message: string;
+}
+
+export interface MultimodalNetworkStop {
+  stop_id: string;
+  name: string;
+  latitude: number;
+  longitude: number;
+  wheelchair_accessible?: boolean;
+  provenance: string;
+  modes: string[];
+}
+
+export interface MultimodalNetworkRoute {
+  route_id: string;
+  name: string;
+  mode: 'BUS' | 'METRO';
+  provenance: string;
+  stops: Array<{
+    stop_id: string;
+    name: string;
+    latitude: number;
+    longitude: number;
+    sequence: number;
+    wheelchair_accessible?: boolean;
+    provenance: string;
+  }>;
+}
+
+export interface MultimodalNetworkResponse {
+  availability: string;
+  provenance: string;
+  walking_graph_imported: boolean;
+  missing_dependencies: string[];
+  routes: MultimodalNetworkRoute[];
+  stops: MultimodalNetworkStop[];
+}
+
+export interface NetworkSustainabilityOverview {
+  availability: string;
+  provenance: string;
+  is_estimated: boolean;
+  total_public_co2_kg_hr?: number | null;
+  total_baseline_co2_kg_hr?: number | null;
+  total_co2_saved_kg_hr?: number | null;
+  bus_passenger_trips_hr: number;
+  metro_passenger_trips_hr: number;
+  walking_contribution_km_hr: number;
+  estimated_private_trips_avoided_hr?: number | null;
+  estimated_vkt_avoided_km_hr?: number | null;
+  mode_distribution: Record<string, number>;
+  route_comparisons: Array<{
+    route_id: string;
+    route_name: string;
+    mode: string;
+    hourly_passengers: number;
+    avg_trip_km: number;
+    public_co2_kg_hr: number;
+    baseline_private_co2_kg_hr: number;
+    co2_saved_kg_hr: number;
+    estimated_private_trips_avoided_hr: number;
+    provenance: string;
+  }>;
+  emission_factors_g_per_pkm: Record<string, number>;
+  occupancy_assumptions: Record<string, number>;
+  disclaimers: string[];
+  message: string;
+}
+
+export interface RecommendJourneyResponse {
+  journey_id: string | null;
+  availability: 'AVAILABLE' | 'LIMITED_CAPACITY' | 'DELAYED' | 'UNAVAILABLE' | 'UNKNOWN';
+  provenance: string;
+  walking_graph_imported: boolean;
+  recommended_journey: MultimodalJourneyCandidate | null;
+  alternatives: MultimodalJourneyCandidate[];
+  missing_dependencies: string[];
+  message: string;
+}
+
+export interface RecalculateJourneyResponse {
+  journey_id: string;
+  recalculated: boolean;
+  recommendation_changed: boolean;
+  reason_code?: string;
+  reason: string;
+  original_journey?: MultimodalJourneyCandidate | null;
+  previous_journey: MultimodalJourneyCandidate | null;
+  recommended_journey: MultimodalJourneyCandidate | null;
+  alternatives: MultimodalJourneyCandidate[];
+  provenance: string;
+  availability: 'AVAILABLE' | 'LIMITED_CAPACITY' | 'DELAYED' | 'UNAVAILABLE' | 'UNKNOWN';
 }

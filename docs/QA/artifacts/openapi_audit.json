@@ -1,0 +1,583 @@
+{
+  "paths": 90,
+  "operations": [
+    {
+      "method": "PUT",
+      "path": "/api/admin/providers/{provider_id}/state",
+      "tag": "default",
+      "summary": "Update Provider State"
+    },
+    {
+      "method": "POST",
+      "path": "/api/chalo/credentials",
+      "tag": "default",
+      "summary": "Configure Chalo Credentials"
+    },
+    {
+      "method": "GET",
+      "path": "/api/chalo/health",
+      "tag": "default",
+      "summary": "Get Chalo Health"
+    },
+    {
+      "method": "GET",
+      "path": "/api/chalo/mappings",
+      "tag": "default",
+      "summary": "List Chalo Vehicle Mappings"
+    },
+    {
+      "method": "POST",
+      "path": "/api/chalo/provider",
+      "tag": "default",
+      "summary": "Set Chalo Provider"
+    },
+    {
+      "method": "GET",
+      "path": "/api/chalo/status",
+      "tag": "default",
+      "summary": "Get Chalo Status"
+    },
+    {
+      "method": "POST",
+      "path": "/api/chalo/sync",
+      "tag": "default",
+      "summary": "Sync Chalo Feed"
+    },
+    {
+      "method": "POST",
+      "path": "/api/chalo/telemetry",
+      "tag": "default",
+      "summary": "Ingest Chalo Telemetry"
+    },
+    {
+      "method": "GET",
+      "path": "/api/demand",
+      "tag": "default",
+      "summary": "Get Demand"
+    },
+    {
+      "method": "POST",
+      "path": "/api/demand/survey",
+      "tag": "default",
+      "summary": "Record Passenger Survey"
+    },
+    {
+      "method": "POST",
+      "path": "/api/eta/observations",
+      "tag": "default",
+      "summary": "Record Eta Observation"
+    },
+    {
+      "method": "GET",
+      "path": "/api/eta/quality-report",
+      "tag": "default",
+      "summary": "Get Eta Quality Report"
+    },
+    {
+      "method": "POST",
+      "path": "/api/eta/seed-observations",
+      "tag": "default",
+      "summary": "Seed Eta Sample Observations"
+    },
+    {
+      "method": "GET",
+      "path": "/api/eta/{route_id}/{stop_id}",
+      "tag": "default",
+      "summary": "Get Real Eta"
+    },
+    {
+      "method": "POST",
+      "path": "/api/gps/telemetry",
+      "tag": "default",
+      "summary": "Ingest Gps Telemetry"
+    },
+    {
+      "method": "GET",
+      "path": "/api/gps/vehicles/{vehicle_id}/history",
+      "tag": "default",
+      "summary": "Get Vehicle Location History"
+    },
+    {
+      "method": "GET",
+      "path": "/api/health",
+      "tag": "default",
+      "summary": "Health Check"
+    },
+    {
+      "method": "POST",
+      "path": "/api/journeys/recalculate",
+      "tag": "default",
+      "summary": "Recalculate Multimodal Journey"
+    },
+    {
+      "method": "POST",
+      "path": "/api/journeys/recommend",
+      "tag": "default",
+      "summary": "Recommend Multimodal Journeys"
+    },
+    {
+      "method": "GET",
+      "path": "/api/journeys/{journey_id}",
+      "tag": "default",
+      "summary": "Get Multimodal Journey"
+    },
+    {
+      "method": "GET",
+      "path": "/api/journeys/{journey_id}/alternatives",
+      "tag": "default",
+      "summary": "Get Multimodal Journey Alternatives"
+    },
+    {
+      "method": "GET",
+      "path": "/api/network/multimodal",
+      "tag": "default",
+      "summary": "Get Multimodal Network"
+    },
+    {
+      "method": "POST",
+      "path": "/api/optimize",
+      "tag": "default",
+      "summary": "Run Optimization"
+    },
+    {
+      "method": "POST",
+      "path": "/api/optimize/apply",
+      "tag": "default",
+      "summary": "Apply Optimization Plan"
+    },
+    {
+      "method": "GET",
+      "path": "/api/passenger/alerts",
+      "tag": "default",
+      "summary": "Passenger Alerts"
+    },
+    {
+      "method": "GET",
+      "path": "/api/passenger/bus/{vehicle_id}",
+      "tag": "default",
+      "summary": "Passenger Bus Detail"
+    },
+    {
+      "method": "GET",
+      "path": "/api/passenger/journey-plan",
+      "tag": "default",
+      "summary": "Passenger Journey Plan"
+    },
+    {
+      "method": "GET",
+      "path": "/api/passenger/nearby",
+      "tag": "default",
+      "summary": "Passenger Nearby"
+    },
+    {
+      "method": "GET",
+      "path": "/api/passenger/occupancy",
+      "tag": "default",
+      "summary": "Passenger Occupancy"
+    },
+    {
+      "method": "GET",
+      "path": "/api/passenger/routes",
+      "tag": "default",
+      "summary": "Passenger Routes"
+    },
+    {
+      "method": "GET",
+      "path": "/api/passenger/stops",
+      "tag": "default",
+      "summary": "Passenger Stops"
+    },
+    {
+      "method": "GET",
+      "path": "/api/provenance/audit",
+      "tag": "default",
+      "summary": "Get Data Provenance Audit"
+    },
+    {
+      "method": "GET",
+      "path": "/api/providers",
+      "tag": "default",
+      "summary": "List Providers"
+    },
+    {
+      "method": "GET",
+      "path": "/api/providers/{provider_id}/events",
+      "tag": "default",
+      "summary": "Get Provider Event History"
+    },
+    {
+      "method": "GET",
+      "path": "/api/road/data-status",
+      "tag": "OSM Road Network",
+      "summary": "Road Data Status"
+    },
+    {
+      "method": "GET",
+      "path": "/api/road/nearest-node",
+      "tag": "OSM Road Network",
+      "summary": "Road Nearest Node"
+    },
+    {
+      "method": "POST",
+      "path": "/api/road/route",
+      "tag": "OSM Road Network",
+      "summary": "Road Route"
+    },
+    {
+      "method": "GET",
+      "path": "/api/routes",
+      "tag": "default",
+      "summary": "Get Routes"
+    },
+    {
+      "method": "GET",
+      "path": "/api/routes/101/timetable",
+      "tag": "default",
+      "summary": "Get Route 101 Timetable"
+    },
+    {
+      "method": "POST",
+      "path": "/api/routes/import",
+      "tag": "default",
+      "summary": "Import Lctsl Route"
+    },
+    {
+      "method": "POST",
+      "path": "/api/simulation/tick",
+      "tag": "default",
+      "summary": "Step Simulation"
+    },
+    {
+      "method": "GET",
+      "path": "/api/sustainability/overview",
+      "tag": "default",
+      "summary": "Get Sustainability Overview"
+    },
+    {
+      "method": "GET",
+      "path": "/api/vehicles",
+      "tag": "default",
+      "summary": "Get Vehicles"
+    },
+    {
+      "method": "POST",
+      "path": "/api/vehicles/reset",
+      "tag": "default",
+      "summary": "Reset Vehicles"
+    },
+    {
+      "method": "GET",
+      "path": "/api/vehicles/{vehicle_id}",
+      "tag": "default",
+      "summary": "Get Vehicle"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/vehicles/{vehicle_id}",
+      "tag": "default",
+      "summary": "Update Vehicle"
+    },
+    {
+      "method": "GET",
+      "path": "/api/vehicles/{vehicle_id}/predicted-route",
+      "tag": "default",
+      "summary": "Get Vehicle Predicted Route"
+    },
+    {
+      "method": "GET",
+      "path": "/api/walking/data-status",
+      "tag": "Walking Network",
+      "summary": "Walking Data Status"
+    },
+    {
+      "method": "POST",
+      "path": "/api/walking/import",
+      "tag": "Walking Network \u2014 Admin",
+      "summary": "Walking Import"
+    },
+    {
+      "method": "GET",
+      "path": "/api/walking/nearest-node",
+      "tag": "Walking Network",
+      "summary": "Walking Nearest Node"
+    },
+    {
+      "method": "POST",
+      "path": "/api/walking/route",
+      "tag": "Walking Network",
+      "summary": "Walking Route"
+    },
+    {
+      "method": "GET",
+      "path": "/api/weather/lucknow",
+      "tag": "Public Weather",
+      "summary": "Lucknow Weather"
+    },
+    {
+      "method": "POST",
+      "path": "/chalo/credentials",
+      "tag": "default",
+      "summary": "Configure Chalo Credentials"
+    },
+    {
+      "method": "GET",
+      "path": "/chalo/health",
+      "tag": "default",
+      "summary": "Get Chalo Health"
+    },
+    {
+      "method": "POST",
+      "path": "/chalo/provider",
+      "tag": "default",
+      "summary": "Set Chalo Provider"
+    },
+    {
+      "method": "GET",
+      "path": "/chalo/status",
+      "tag": "default",
+      "summary": "Get Chalo Status"
+    },
+    {
+      "method": "POST",
+      "path": "/chalo/sync",
+      "tag": "default",
+      "summary": "Sync Chalo Feed"
+    },
+    {
+      "method": "POST",
+      "path": "/chalo/telemetry",
+      "tag": "default",
+      "summary": "Ingest Chalo Telemetry"
+    },
+    {
+      "method": "GET",
+      "path": "/demand",
+      "tag": "default",
+      "summary": "Get Demand"
+    },
+    {
+      "method": "POST",
+      "path": "/demand/survey",
+      "tag": "default",
+      "summary": "Record Passenger Survey"
+    },
+    {
+      "method": "POST",
+      "path": "/eta/observations",
+      "tag": "default",
+      "summary": "Record Eta Observation"
+    },
+    {
+      "method": "GET",
+      "path": "/eta/quality-report",
+      "tag": "default",
+      "summary": "Get Eta Quality Report"
+    },
+    {
+      "method": "GET",
+      "path": "/eta/{route_id}/{stop_id}",
+      "tag": "default",
+      "summary": "Get Real Eta"
+    },
+    {
+      "method": "POST",
+      "path": "/gps/telemetry",
+      "tag": "default",
+      "summary": "Ingest Gps Telemetry"
+    },
+    {
+      "method": "GET",
+      "path": "/health",
+      "tag": "default",
+      "summary": "Health Check"
+    },
+    {
+      "method": "POST",
+      "path": "/journeys/recalculate",
+      "tag": "default",
+      "summary": "Recalculate Multimodal Journey"
+    },
+    {
+      "method": "POST",
+      "path": "/journeys/recommend",
+      "tag": "default",
+      "summary": "Recommend Multimodal Journeys"
+    },
+    {
+      "method": "GET",
+      "path": "/journeys/{journey_id}",
+      "tag": "default",
+      "summary": "Get Multimodal Journey"
+    },
+    {
+      "method": "GET",
+      "path": "/journeys/{journey_id}/alternatives",
+      "tag": "default",
+      "summary": "Get Multimodal Journey Alternatives"
+    },
+    {
+      "method": "GET",
+      "path": "/ml/demo-catalog",
+      "tag": "ML Demand Prediction",
+      "summary": "Get Demo Catalog"
+    },
+    {
+      "method": "POST",
+      "path": "/ml/demo-forecast",
+      "tag": "ML Demand Prediction",
+      "summary": "Demo Forecast"
+    },
+    {
+      "method": "POST",
+      "path": "/ml/predict-demand",
+      "tag": "ML Demand Prediction",
+      "summary": "Predict Demand"
+    },
+    {
+      "method": "GET",
+      "path": "/network/multimodal",
+      "tag": "default",
+      "summary": "Get Multimodal Network"
+    },
+    {
+      "method": "POST",
+      "path": "/optimize",
+      "tag": "default",
+      "summary": "Run Optimization"
+    },
+    {
+      "method": "POST",
+      "path": "/optimize/apply",
+      "tag": "default",
+      "summary": "Apply Optimization Plan"
+    },
+    {
+      "method": "GET",
+      "path": "/passenger/alerts",
+      "tag": "default",
+      "summary": "Passenger Alerts"
+    },
+    {
+      "method": "GET",
+      "path": "/passenger/bus/{vehicle_id}",
+      "tag": "default",
+      "summary": "Passenger Bus Detail"
+    },
+    {
+      "method": "GET",
+      "path": "/passenger/journey-plan",
+      "tag": "default",
+      "summary": "Passenger Journey Plan"
+    },
+    {
+      "method": "GET",
+      "path": "/passenger/nearby",
+      "tag": "default",
+      "summary": "Passenger Nearby"
+    },
+    {
+      "method": "GET",
+      "path": "/passenger/occupancy",
+      "tag": "default",
+      "summary": "Passenger Occupancy"
+    },
+    {
+      "method": "GET",
+      "path": "/passenger/routes",
+      "tag": "default",
+      "summary": "Passenger Routes"
+    },
+    {
+      "method": "GET",
+      "path": "/passenger/stops",
+      "tag": "default",
+      "summary": "Passenger Stops"
+    },
+    {
+      "method": "GET",
+      "path": "/routes",
+      "tag": "default",
+      "summary": "Get Routes"
+    },
+    {
+      "method": "GET",
+      "path": "/routes/101/timetable",
+      "tag": "default",
+      "summary": "Get Route 101 Timetable"
+    },
+    {
+      "method": "POST",
+      "path": "/routes/import",
+      "tag": "default",
+      "summary": "Import Lctsl Route"
+    },
+    {
+      "method": "POST",
+      "path": "/simulation/tick",
+      "tag": "default",
+      "summary": "Step Simulation"
+    },
+    {
+      "method": "GET",
+      "path": "/sustainability/overview",
+      "tag": "default",
+      "summary": "Get Sustainability Overview"
+    },
+    {
+      "method": "GET",
+      "path": "/vehicles",
+      "tag": "default",
+      "summary": "Get Vehicles"
+    },
+    {
+      "method": "POST",
+      "path": "/vehicles/reset",
+      "tag": "default",
+      "summary": "Reset Vehicles"
+    },
+    {
+      "method": "GET",
+      "path": "/vehicles/{vehicle_id}",
+      "tag": "default",
+      "summary": "Get Vehicle"
+    },
+    {
+      "method": "PUT",
+      "path": "/vehicles/{vehicle_id}",
+      "tag": "default",
+      "summary": "Update Vehicle"
+    },
+    {
+      "method": "GET",
+      "path": "/vehicles/{vehicle_id}/predicted-route",
+      "tag": "default",
+      "summary": "Get Vehicle Predicted Route"
+    }
+  ],
+  "fe_calls": [
+    "/api/chalo/provider",
+    "/api/chalo/status",
+    "/api/chalo/sync",
+    "/api/demand",
+    "/api/health",
+    "/api/journeys/recalculate",
+    "/api/journeys/recommend",
+    "/api/network/multimodal",
+    "/api/optimize",
+    "/api/optimize/apply",
+    "/api/passenger/alerts",
+    "/api/passenger/bus/${encodeURIComponent(selectedVehicleId",
+    "/api/passenger/nearby",
+    "/api/road/data-status",
+    "/api/routes",
+    "/api/simulation/tick",
+    "/api/sustainability/overview",
+    "/api/vehicles",
+    "/api/vehicles/${vehicleId}",
+    "/api/vehicles/reset",
+    "/api/walking/data-status",
+    "/api/weather/lucknow",
+    "/ml/demo-catalog",
+    "/ml/demo-forecast"
+  ]
+}

@@ -89,7 +89,7 @@ def test_chalo_adapter_flow():
     official_data = toggle_res.json()
     assert official_data["provider"] == "OFFICIAL_API"
     assert official_data["auth_configured"] is False
-    assert "AUTH_REQUIRED" in official_data["status"]
+    assert official_data["status"] == "NOT_CONFIGURED"
 
     # Official sync fails with 403 when unconfigured
     sync_err = client.post("/chalo/sync")

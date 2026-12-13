@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { RefreshCw, Database } from 'lucide-react';
-import type { ChaloStatus } from '../../types';
-import type { SyncNotification } from '../ChaloIntegrationCard';
+import type { ChaloStatus, SyncNotification } from '../../types';
 import { API_BASE_URL } from '../../apiConfig';
 import {
   PageContainer,
@@ -19,6 +18,7 @@ interface DataSourcesProps {
   isSyncing: boolean;
   syncNotification: SyncNotification | null;
   isProduction?: boolean;
+  isDemoMode?: boolean;
 }
 
 interface NetworkDataStatus {
@@ -36,6 +36,7 @@ export default function DataSources({
   isSyncing,
   syncNotification,
   isProduction = false,
+  isDemoMode = false,
 }: DataSourcesProps) {
   const [walkingStatus, setWalkingStatus] = useState<NetworkDataStatus | null>(null);
   const [roadStatus, setRoadStatus] = useState<NetworkDataStatus | null>(null);
@@ -60,7 +61,7 @@ export default function DataSources({
         title="Data Sources & Provenance"
         subtitle="Inspect external telemetry adapters, OSM network imports, and verification rules"
         actions={
-          !isProduction && (
+          !isProduction && !isDemoMode ? (
             <button
               type="button"
               className="btn btn-primary btn-sm"
@@ -70,7 +71,9 @@ export default function DataSources({
               <RefreshCw size={13} />
               {isSyncing ? 'Syncing…' : 'Sync Partner Telemetry'}
             </button>
-          )
+          ) : isDemoMode ? (
+            <StatusBadge tone="gold">READ-ONLY DEMO</StatusBadge>
+          ) : undefined
         }
       />
 
@@ -83,15 +86,40 @@ export default function DataSources({
         </div>
       )}
 
+      {isDemoMode && (
+        <div className="alert alert--info" role="status">
+          <div>
+            <strong>Demo Mode Governance:</strong> Provider credential configuration, telemetry sync, and provider switching are disabled in read-only demo mode. Unconnected live feeds remain <span className="mono">NOT_CONFIGURED</span> / <span className="mono">UNAVAILABLE</span>.
+          </div>
+        </div>
+      )}
+
       {/* Structured Tables */}
       <ContentGrid>
+        <div className="col-span-12">
+          <div className="ui-card">
+            <SectionHeader
+              title="Provenance Classification Standards"
+              subtitle="Rathniti strictly separates simulated, static, and authorized live data"
+            />
+            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+              <StatusBadge tone="green">OFFICIAL_STATIC</StatusBadge>
+              <StatusBadge tone="teal">AUTHORIZED_LIVE</StatusBadge>
+              <StatusBadge tone="green">MANUAL_VERIFIED</StatusBadge>
+              <StatusBadge tone="gold">SIMULATED</StatusBadge>
+              <StatusBadge tone="saffron">UNVERIFIED</StatusBadge>
+              <StatusBadge tone="neutral">UNAVAILABLE</StatusBadge>
+            </div>
+          </div>
+        </div>
+
         <div className="col-span-12">
           <div className="ui-card">
             <SectionHeader
               title="Telemetry & Partner Adapters"
               subtitle="Live partner credentials remain gated behind official authorization"
               action={
-                !isProduction && (
+                !isProduction && !isDemoMode ? (
                   <div style={{ display: 'flex', gap: 6 }}>
                     <button
                       type="button"
@@ -108,7 +136,9 @@ export default function DataSources({
                       OFFICIAL API
                     </button>
                   </div>
-                )
+                ) : isDemoMode ? (
+                  <StatusBadge tone="neutral">Adapter controls disabled in demo mode</StatusBadge>
+                ) : undefined
               }
             />
 
@@ -128,20 +158,20 @@ export default function DataSources({
                   <td>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                       <Database size={14} style={{ color: 'var(--nawabi-green)' }} />
-                      <strong>Chalo / LCTSL Telemetry Gateway</strong>
+                      <strong>Simulated Telemetry Gateway (Chalo / LCTSL — Not Connected)</strong>
                     </div>
                   </td>
                   <td className="mono">{currentProvider}</td>
                   <td>
-                    <StatusBadge tone={isProduction ? 'error' : currentProvider === 'MOCK' ? 'gold' : 'neutral'}>
-                      {chaloStatus?.status || (isProduction ? 'AUTH_REQUIRED' : 'STANDBY')}
+                    <StatusBadge tone={isProduction ? 'error' : chaloStatus ? 'gold' : 'neutral'}>
+                      {chaloStatus?.status || (isProduction ? 'AUTH_REQUIRED' : 'UNAVAILABLE')}
                     </StatusBadge>
                   </td>
-                  <td className="mono">{chaloStatus?.last_sync || 'Never'}</td>
-                  <td className="mono">{chaloStatus?.vehicles_synced ?? (isProduction ? '0' : '5')}</td>
+                  <td className="mono">{chaloStatus?.last_sync || 'Unavailable'}</td>
+                  <td className="mono">{chaloStatus ? chaloStatus.vehicles_synced : 'Unavailable'}</td>
                   <td>
-                    <StatusBadge tone={isProduction ? 'error' : 'gold'}>
-                      {chaloStatus?.data_source || (isProduction ? 'UNAVAILABLE' : 'SIMULATED')}
+                    <StatusBadge tone={isProduction || !chaloStatus ? 'neutral' : 'gold'}>
+                      {chaloStatus?.data_source || 'UNAVAILABLE'}
                     </StatusBadge>
                   </td>
                 </tr>
@@ -188,6 +218,20 @@ export default function DataSources({
                   <td className="mono">{roadStatus?.node_count ?? '—'}</td>
                   <td className="mono">{roadStatus?.edge_count ?? '—'}</td>
                   <td>OpenStreetMap (ODbL)</td>
+                </tr>
+                <tr>
+                  <td><strong>Official LCTSL Route &amp; Timetable Reference</strong></td>
+                  <td><StatusBadge tone="green">OFFICIAL_STATIC</StatusBadge></td>
+                  <td className="mono">22 timetable + 8 route-list</td>
+                  <td className="mono">Missing freq: UNKNOWN</td>
+                  <td>citybus.upgov.net &amp; lctsl.co.in (static reference; no stop coords)</td>
+                </tr>
+                <tr>
+                  <td><strong>Dev Bus &amp; Metro Simulation Fixtures</strong></td>
+                  <td><StatusBadge tone="gold">SIMULATED</StatusBadge></td>
+                  <td className="mono">30 stops</td>
+                  <td className="mono">4 Bus + 1 Metro</td>
+                  <td>gtfs_dev_fixture + METRO-LKO-NS (Demo/Dev only)</td>
                 </tr>
               </tbody>
             </DataTable>

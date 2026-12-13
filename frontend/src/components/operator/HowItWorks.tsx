@@ -5,6 +5,7 @@ import {
   ContentGrid,
   SectionHeader,
   StatusBadge,
+  DataTable,
 } from '../ui/LayoutPrimitives';
 
 const MATRIX_ROWS = [
@@ -12,9 +13,10 @@ const MATRIX_ROWS = [
   { area: 'Demand Forecast (Random Forest v2)', status: 'WORKING', note: 'Server-side 21-feature historical replay for +15m, +30m, +60m' },
   { area: 'Simulated Fleet & Waypoint Ticker', status: 'PARTIALLY WORKING', note: '5 simulated RTH-* buses along 4 corridors (not live GPS)' },
   { area: 'Fleet Optimisation', status: 'PARTIALLY WORKING', note: 'Prototype rule-based heuristic (OR-Tools solver planned)' },
-  { area: 'Lucknow Static Data (Day 8–9)', status: 'WORKING (OFFLINE)', note: '22 LCTSL timetable routes + 32 community GTFS reconciled offline' },
-  { area: 'Real Passenger Observation Pipeline (Day 10–11)', status: 'WORKING (OFFLINE)', note: 'Privacy-preserving CSV ingestion, quarantine & review workflow' },
-  { area: 'Live Provider GPS & RAPTOR Routing', status: 'NOT IMPLEMENTED', note: 'Awaiting authorized LCTSL/VLTS feed & canonical network sign-off' },
+  { area: 'Lucknow Static Schedule & GTFS Data', status: 'WORKING (OFFLINE)', note: '22 LCTSL timetable routes + 32 community GTFS reconciled offline' },
+  { area: 'Passenger Observation Pipeline', status: 'WORKING (OFFLINE)', note: 'Privacy-preserving CSV ingestion, quarantine & review workflow' },
+  { area: 'Multimodal RAPTOR Journey Planner', status: 'WORKING', note: 'Round-based Bus + simulated Metro + Walk search with opportunistic reranking' },
+  { area: 'Live Provider GPS Feeds', status: 'NOT IMPLEMENTED', note: 'Awaiting authorized LCTSL/Chalo partner credentials & canonical network sign-off' },
 ];
 
 export default function HowItWorks() {
@@ -52,7 +54,7 @@ export default function HowItWorks() {
               action={<BrainCircuit size={16} />}
             />
             <p style={{ fontSize: 13.5, lineHeight: 1.6, opacity: 0.88 }}>
-              When you select a route, stop, and historical simulation timestamp in <em>Demand &amp; Analytics</em>,
+              When you select a route, stop, and historical simulation timestamp in <em>Route Analytics</em>,
               the FastAPI backend assembles 21 point-in-time features server-side (time-of-day, lags, 1h rolling mean/std,
               previous-day slot, and strictly prior stop history) and runs three Random Forest v2 models to forecast
               arrivals in a single future 15-minute interval at <strong>t+15m</strong>, <strong>t+30m</strong>, and{' '}
@@ -100,39 +102,37 @@ export default function HowItWorks() {
               subtitle="Honest status of implemented vs planned capabilities"
               action={<ShieldCheck size={16} />}
             />
-            <div style={{ overflowX: 'auto' }}>
-              <table className="ui-table" style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13 }}>
-                <thead>
-                  <tr style={{ textAlign: 'left', borderBottom: '1px solid rgba(255,255,255,0.12)' }}>
-                    <th style={{ padding: '8px 10px' }}>Capability</th>
-                    <th style={{ padding: '8px 10px' }}>Status</th>
-                    <th style={{ padding: '8px 10px' }}>Details</th>
+            <DataTable>
+              <thead>
+                <tr>
+                  <th>Capability</th>
+                  <th>Status</th>
+                  <th>Details</th>
+                </tr>
+              </thead>
+              <tbody>
+                {MATRIX_ROWS.map((r) => (
+                  <tr key={r.area}>
+                    <td style={{ fontWeight: 600 }}>{r.area}</td>
+                    <td>
+                      <StatusBadge
+                        tone={
+                          r.status === 'WORKING'
+                            ? 'teal'
+                            : r.status.startsWith('PARTIAL') || r.status.includes('OFFLINE')
+                              ? 'gold'
+                              : 'neutral'
+                        }
+                      >
+                        <CheckCircle2 size={11} style={{ marginRight: 4 }} />
+                        {r.status}
+                      </StatusBadge>
+                    </td>
+                    <td style={{ color: 'var(--text-secondary)' }}>{r.note}</td>
                   </tr>
-                </thead>
-                <tbody>
-                  {MATRIX_ROWS.map((r) => (
-                    <tr key={r.area} style={{ borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
-                      <td style={{ padding: '8px 10px', fontWeight: 600 }}>{r.area}</td>
-                      <td style={{ padding: '8px 10px' }}>
-                        <StatusBadge
-                          tone={
-                            r.status === 'WORKING'
-                              ? 'teal'
-                              : r.status.startsWith('PARTIAL') || r.status.includes('OFFLINE')
-                                ? 'gold'
-                                : 'neutral'
-                          }
-                        >
-                          <CheckCircle2 size={11} style={{ marginRight: 4 }} />
-                          {r.status}
-                        </StatusBadge>
-                      </td>
-                      <td style={{ padding: '8px 10px', opacity: 0.85 }}>{r.note}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+                ))}
+              </tbody>
+            </DataTable>
           </div>
         </div>
       </ContentGrid>

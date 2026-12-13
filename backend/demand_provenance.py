@@ -17,41 +17,39 @@ class DemandProvenanceService:
     """Manages real-world passenger counting ingestion and survey provenance."""
 
     def record_survey(self, payload: DemandSurveyPayload) -> dict:
-        """Records an aggregated stop-level passenger boarding tally."""
+        """Records an aggregated stop-level passenger boarding tally without fabricating route-wide totals."""
+        if not payload.route_id.strip() or not payload.stop_id.strip() or not payload.time_window.strip():
+            raise ValueError("route_id, stop_id, and time_window are required.")
+        if payload.boardings_count < 0 or payload.alightings_count < 0:
+            raise ValueError("boardings_count and alightings_count must be non-negative.")
+
         session = SessionLocal()
         try:
+            source_type = "MANUAL_VERIFIED" if payload.survey_method == "MANUAL_TALLY" else "PUBLIC_DATA"
             survey_entry = DemandSurveyDB(
-                route_id=payload.route_id,
-                stop_id=payload.stop_id,
-                time_window=payload.time_window,
+                route_id=payload.route_id.strip(),
+                stop_id=payload.stop_id.strip(),
+                time_window=payload.time_window.strip(),
                 boardings_count=payload.boardings_count,
                 alightings_count=payload.alightings_count,
                 survey_method=payload.survey_method,
                 recorded_at=get_current_iso_time(),
                 data_quality="VERIFIED",
-                source_type="MANUAL_VERIFIED" if payload.survey_method == "MANUAL_TALLY" else "OFFICIAL_STATIC",
+                source_type=source_type,
             )
             session.add(survey_entry)
-
-            # Update route demand aggregate if present
-            d = session.query(DemandDB).filter(DemandDB.route_id == payload.route_id).first()
-            if d:
-                d.hourly_passenger_demand = max(d.hourly_passenger_demand, payload.boardings_count * 2)
-                d.source_type = "MANUAL_VERIFIED"
-                d.source_name = payload.source_name
-                d.is_simulated = False
-                d.data_source = "REAL"
-
             session.commit()
 
             return {
                 "status": "success",
-                "route_id": payload.route_id,
-                "stop_id": payload.stop_id,
+                "route_id": payload.route_id.strip(),
+                "stop_id": payload.stop_id.strip(),
                 "recorded_boardings": payload.boardings_count,
                 "survey_method": payload.survey_method,
+                "source_type": source_type,
                 "is_simulated": False,
                 "privacy_status": "ZERO_PII_AGGREGATE_COMPLIANT",
+                "note": "Stop-level observation recorded. Route-level demand is not upgraded to REAL from a single stop tally.",
             }
         finally:
             session.close()

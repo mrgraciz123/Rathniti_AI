@@ -1,0 +1,170 @@
+[
+  {
+    "screen": "Overview",
+    "width": 360,
+    "height": 800,
+    "overflow": false
+  },
+  {
+    "screen": "Simulated Fleet",
+    "width": 360,
+    "height": 800,
+    "overflow": false
+  },
+  {
+    "screen": "Optimisation",
+    "width": 360,
+    "height": 800,
+    "overflow": false
+  },
+  {
+    "screen": "Data & Sources",
+    "width": 360,
+    "height": 800,
+    "overflow": false
+  },
+  {
+    "screen": "Overview",
+    "width": 390,
+    "height": 844,
+    "overflow": false
+  },
+  {
+    "screen": "Simulated Fleet",
+    "width": 390,
+    "height": 844,
+    "overflow": false
+  },
+  {
+    "screen": "Optimisation",
+    "width": 390,
+    "height": 844,
+    "overflow": false
+  },
+  {
+    "screen": "Data & Sources",
+    "width": 390,
+    "height": 844,
+    "overflow": false
+  },
+  {
+    "screen": "Overview",
+    "width": 768,
+    "height": 1024,
+    "overflow": false
+  },
+  {
+    "screen": "Simulated Fleet",
+    "width": 768,
+    "height": 1024,
+    "overflow": false
+  },
+  {
+    "screen": "Optimisation",
+    "width": 768,
+    "height": 1024,
+    "overflow": false
+  },
+  {
+    "screen": "Data & Sources",
+    "width": 768,
+    "height": 1024,
+    "overflow": false
+  },
+  {
+    "screen": "Overview",
+    "width": 1024,
+    "height": 768,
+    "overflow": false
+  },
+  {
+    "screen": "Simulated Fleet",
+    "width": 1024,
+    "height": 768,
+    "overflow": false
+  },
+  {
+    "screen": "Optimisation",
+    "width": 1024,
+    "height": 768,
+    "overflow": false
+  },
+  {
+    "screen": "Data & Sources",
+    "width": 1024,
+    "height": 768,
+    "overflow": false
+  },
+  {
+    "screen": "Overview",
+    "width": 1280,
+    "height": 720,
+    "overflow": false
+  },
+  {
+    "screen": "Simulated Fleet",
+    "width": 1280,
+    "height": 720,
+    "overflow": false
+  },
+  {
+    "screen": "Optimisation",
+    "width": 1280,
+    "height": 720,
+    "overflow": false
+  },
+  {
+    "screen": "Data & Sources",
+    "width": 1280,
+    "height": 720,
+    "overflow": false
+  },
+  {
+    "screen": "Overview",
+    "width": 1366,
+    "height": 768,
+    "overflow": false
+  },
+  {
+    "screen": "Simulated Fleet",
+    "width": 1366,
+    "height": 768,
+    "overflow": false
+  },
+  {
+    "screen": "Optimisation",
+    "width": 1366,
+    "height": 768,
+    "overflow": false
+  },
+  {
+    "screen": "Data & Sources",
+    "width": 1366,
+    "height": 768,
+    "overflow": false
+  },
+  {
+    "screen": "Overview",
+    "width": 1920,
+    "height": 1080,
+    "overflow": false
+  },
+  {
+    "screen": "Simulated Fleet",
+    "width": 1920,
+    "height": 1080,
+    "overflow": false
+  },
+  {
+    "screen": "Optimisation",
+    "width": 1920,
+    "height": 1080,
+    "overflow": false
+  },
+  {
+    "screen": "Data & Sources",
+    "width": 1920,
+    "height": 1080,
+    "overflow": false
+  }
+]

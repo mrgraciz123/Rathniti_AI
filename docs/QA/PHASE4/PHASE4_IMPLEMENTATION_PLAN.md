@@ -1,0 +1,17 @@
+# Rathniti AI — Phase 4 Implementation Plan (Awaiting Approval)
+
+**Rule:** No application source code will be modified until the user explicitly approves Phase 4.1+.
+
+---
+
+## Proposed Phased Execution
+
+| Phase | Scope & Workstreams | Target Files | Existing Reusable Code | Verification Gate |
+| :---: | :--- | :--- | :--- | :--- |
+| **4.1** | **Visual Consistency & Safar Polish (Workstreams A & B):** Gate `WeatherPanel.tsx` in demo mode (`P3-001`) to stop `403` console noise; polish `JourneyPlanner` & `PassengerHome` spacing/labels; preserve `0` horizontal overflow `360..1920px`. | `frontend/src/components/passenger/WeatherPanel.tsx`, `PassengerHome.tsx`, `JourneyPlanner.tsx` | `LayoutPrimitives.tsx`, `tokens.css`, `App.css` | `oxlint`, `npm test`, `vite build`, Playwright `phase3_qa.spec.ts` |
+| **4.2** | **Sanchaalan Polish (Workstream C):** Clarify KPI units, simulation state notices, and `403` demo-read-only control tooltips across `OperatorOverview`, `LiveFleet`, `DataSources`. | `frontend/src/components/operator/OperatorOverview.tsx`, `LiveFleet.tsx`, `DataSources.tsx` | `StatusBadge`, `MetricCard`, `DataTable` | `oxlint`, `vite build`, Playwright Sanchaalan checks |
+| **4.3** | **ML & Forecast-Assisted Optimization (Workstream D):** Add optional `use_ml_forecast: bool` param to `POST /api/optimize` (reading `ml_demand_predictor` / `test_features_v2.csv` in demo mode with full `DemandForecastInput` freshness/provenance validation) + UI toggle & `demand_forecast_used` indicator in `OptimizationPanel.tsx`. | `backend/main.py`, `backend/optimizer.py`, `frontend/src/components/OptimizationPanel.tsx`, `frontend/src/App.tsx`, `backend/tests/test_optimizer.py` | `DemandForecastInput` & `FleetOptimizer._validate_forecasts` | `pytest backend/tests/test_optimizer.py`, `oxlint`, `vite build` |
+| **4.4** | **GIS, Maps & Sustainability Polish (Workstreams E & F):** Add `role="region"` & `aria-label="Lucknow Transit Map"` (`P3-002`) + clear `BUS`/`METRO`/`WALK (Approximate)` legend in `MapPanel.tsx`; verify `HaritSafar.tsx` & `Sustainability.tsx` methodology links. | `frontend/src/components/ui/MapPanel.tsx`, `frontend/src/components/passenger/HaritSafar.tsx`, `frontend/src/components/operator/Sustainability.tsx` | `journeyMapGeometry.mjs`, `escapeMapText` | `journeyMapGeometry.test.mjs`, `oxlint`, Playwright map checks |
+| **4.5** | **Performance & Accessibility (Workstream G):** Add safe `manualChunks` (`recharts`, `leaflet`) in `vite.config.ts` and `React.lazy` for heavy operator tabs; run `axe-core` (via Playwright `@axe-core/playwright` or `axe.min.js`) and record bundle/Lighthouse status. | `frontend/vite.config.ts`, `frontend/src/App.tsx`, `docs/QA/PHASE4/PHASE4_ACCESSIBILITY_REPORT.md`, `PHASE4_PERFORMANCE_REPORT.md` | Existing `App.tsx` tab switching | `vite build` chunk sizes, `oxlint`, Playwright + `axe-core` |
+| **4.6** | **Reviewer Demo Script (Workstream H):** Author deterministic 5–7 minute `docs/QA/PHASE4/REVIEWER_DEMO_SCRIPT.md` covering all 8 required demo steps on localhost. | `docs/QA/PHASE4/REVIEWER_DEMO_SCRIPT.md` | Existing demo endpoints & `gtfs_dev_fixture` | Dry-run walkthrough via Playwright |
+| **4.7** | **Full Regression & Release Readiness:** Run all `297+` backend Pytest, `11+` frontend tests, `oxlint`, `tsc -b && vite build`, and `7+` Playwright specs; finalize `PHASE4_CHANGELOG.md`, `PHASE4_TEST_REPORT.md`, and `REMAINING_GAPS.md`. | `docs/QA/PHASE4/*.md` | All suites | `0` failures across all suites |

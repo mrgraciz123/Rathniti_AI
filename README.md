@@ -2,20 +2,22 @@
 
 <img src="docs/assets/rathniti-hero-banner.jpg" alt="Rathniti AI — Awadhi Botanical Mobility Banner" width="100%" />
 
-<br />
+<br /><br />
+
+<img src="docs/assets/rathniti-logo.jpg" alt="Rathniti AI Logo" width="88" />
 
 # Rathniti AI
 
 ### *Tehzeeb in Every Journey* • Lucknow Urban Mobility Intelligence
 
-**A local-first, simulation-first multimodal public transport & fleet optimization platform**
+**A local-first, simulation-first multimodal public transport planning, demand forecasting & fleet optimization platform**
 
 <p>
   <img src="https://img.shields.io/badge/Frontend-React_19_+_TypeScript-315B46?style=for-the-badge&logo=react&logoColor=white" alt="React 19 + TypeScript" />
-  <img src="https://img.shields.io/badge/Backend-FastAPI_+_Python-527D8A?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI + Python" />
-  <img src="https://img.shields.io/badge/Database-SQLite_+_NetworkX-B69A6A?style=for-the-badge&logo=sqlite&logoColor=white" alt="SQLite + NetworkX" />
+  <img src="https://img.shields.io/badge/Backend-FastAPI_+_Python_3.12-527D8A?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI + Python 3.12" />
+  <img src="https://img.shields.io/badge/ML_%26_Routing-Random_Forest_v2_+_RAPTOR-B69A6A?style=for-the-badge" alt="Random Forest v2 + RAPTOR" />
   <img src="https://img.shields.io/badge/GIS-Leaflet_+_OpenStreetMap-E58A27?style=for-the-badge&logo=leaflet&logoColor=white" alt="Leaflet + OpenStreetMap" />
-  <img src="https://img.shields.io/badge/Tests-204_Pytest_+_7_Unit-315B46?style=for-the-badge" alt="Tests Passing" />
+  <img src="https://img.shields.io/badge/Tests-297_Pytest_+_16_Unit_+_8_E2E-315B46?style=for-the-badge" alt="297 Pytest + 16 Unit + 8 E2E Passing" />
 </p>
 
 <p>
@@ -34,11 +36,11 @@
 ## 🌍 The Vision
 
 > **Static timetables** organize schedules.  
-> **Live telemetry** tracks vehicles.  
-> **Rathniti AI** unifies the journey.
+> **ML demand forecasting & RAPTOR routing** turn schedules into decisions.
+> **Rathniti AI** unifies the journey — with strict, fail-closed data provenance.
 
-**Rathniti AI** transforms fragmented city transit data into a unified, provenance-aware mobility platform for Lucknow (LCTSL buses, Lucknow Metro, and pedestrian walking networks).  
-Built with the **Awadhi Botanical** design system — combining warm ivory, Nawabi green, restrained saffron, and antique gold — it pairs a **Passenger App (*Safar*)** and an **Operator Suite (*Sanchaalan*)** over one transparent data foundation.
+**Rathniti AI** is a simulation-first urban mobility decision-support platform focused on **Lucknow, Uttar Pradesh**.
+Built with the **Awadhi Botanical / Nawabi Modernism** design system, it pairs a **Passenger App (*Safar*)** and an **Operator Suite (*Sanchaalan*)** over a transparent SQLite + FastAPI backend, separating `SIMULATED`, `OFFICIAL_STATIC`, `AUTHORIZED_LIVE`, `MANUAL_VERIFIED`, `UNVERIFIED`, and `UNAVAILABLE` data at every layer.
 
 ---
 
@@ -49,30 +51,30 @@ Built with the **Awadhi Botanical** design system — combining warm ivory, Nawa
 <td width="33%" valign="top">
 
 ### 🚌 Passengers (*Safar*)
-- **Map-First Home** with nearby corridors & stops
-- **5:7 Journey Planner** across bus, metro & walk
-- **3-Column Live Track** with real coordinates
-- **Meri Sawari** saved routes & preferences
-- **Harit Safar** green mobility insights
+- **Corridor Home** with nearby simulated stops & buses
+- **Multimodal RAPTOR Planner** (`BUS`, `METRO`, `WALK`) with opportunistic reranking & scenario replanning
+- **Map Leg Rendering** (solid Bus/Metro + dashed approximate Walk polylines)
+- **Bus Tracking** with `SIMULATED` occupancy & kinematic stop ETAs
+- **Meri Sawari & Harit Safar** (explicit `UNAVAILABLE` states where backend telemetry is absent)
 
 </td>
 <td width="33%" valign="top">
 
 ### 🖥️ Operators (*Sanchaalan*)
-- **Fleet Overview** KPIs, map & incidents
-- **Live Fleet & Dispatch** table + map sync
-- **Headway Optimiser** before/after wait gains
-- **Route Analytics** demand vs. capacity charts
-- **Data & Sources** provenance & OSM status
+- **Operations Overview** with KPIs, corridor filter & waypoint simulation controls
+- **Simulated Fleet Registry** (`RTH-101`..`RTH-105`) with read-only demo protection
+- **Capacity-Aware FleetOptimizer** with `INFEASIBLE_CAPACITY` detection & minimal redeployment
+- **Route Analytics (RF v2)** 15m/30m/60m historical simulated demand replay
+- **Data Sources & How It Works** live adapter status, OSM status & provenance matrix
 
 </td>
 <td width="33%" valign="top">
 
-### 🏛️ City Authorities
-- **Strict Provenance** (`SIMULATED`, `OFFICIAL_STATIC`, `OSM_DERIVED`)
-- **Production Isolation** defaults safely to `UNAVAILABLE`
-- **Advisory-Only AI** (no autonomous dispatch)
-- **Zero-Budget (`₹0`)** 100% local open-source stack
+### 🏛️ Governance & Safety
+- **Fail-Closed Production** defaults to `production` (`503 UNAVAILABLE`) when `RATHNITI_ENV` is unset
+- **Read-Only Demo Gate** (`RATHNITI_ENV=demo` returns `403 DEMO_READ_ONLY` on mutations)
+- **Fail-Closed Admin Auth** (`verify_admin_key` returns `503` if unconfigured, `401` on invalid key)
+- **Zero-Budget (`₹0`)** 100% local open-source stack with Docker, Railway & Vercel support
 
 </td>
 </tr>
@@ -80,15 +82,46 @@ Built with the **Awadhi Botanical** design system — combining warm ivory, Nawa
 
 ---
 
-## 📸 Product Showcase
+## 📸 Product Showcase (Real Application Screenshots)
 
-<div align="center">
-
-<img src="docs/assets/showcase-sanchaalan.jpg" alt="Rathniti AI — Sanchaalan Operator Dashboard (Awadhi Botanical)" width="92%" />
-
-*Sanchaalan Operator Suite — 12-column Awadhi Botanical layout with KPI metrics, Lucknow corridor map, fleet telemetry table, and headway optimization analytics.*
-
-</div>
+<table>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <img src="docs/screenshots/01_safar_home.png" alt="Safar Passenger Home" width="100%" />
+      <br />
+      <sub><strong>Safar — Passenger Home</strong> · Corridor explorer, nearby stops &amp; demo weather guard</sub>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <img src="docs/screenshots/03_safar_plan.png" alt="Safar Multimodal RAPTOR Journey Planner" width="100%" />
+      <br />
+      <sub><strong>Safar — Multimodal Journey Planner</strong> · RAPTOR Bus + Metro + Walk itineraries</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <img src="docs/screenshots/07_sanchaalan_overview.png" alt="Sanchaalan Operations Overview" width="100%" />
+      <br />
+      <sub><strong>Sanchaalan — Operations Overview</strong> · Simulated KPIs &amp; corridor scope disclosure</sub>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <img src="docs/QA/artifacts/phase4_2-optimisation.png" alt="Sanchaalan Fleet Optimisation" width="100%" />
+      <br />
+      <sub><strong>Sanchaalan — Fleet Optimisation</strong> · Headway wait proxy, unserved demand &amp; advisory basis</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <img src="docs/screenshots/08_sanchaalan_map.png" alt="Sanchaalan Network Map" width="100%" />
+      <br />
+      <sub><strong>Sanchaalan — Interactive Network Map</strong> · Lucknow corridors &amp; simulated fleet markers</sub>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <img src="docs/QA/artifacts/phase4_2-data-sources.png" alt="Sanchaalan Data Sources & Provenance" width="100%" />
+      <br />
+      <sub><strong>Sanchaalan — Data Sources &amp; Provenance</strong> · Static LCTSL references &amp; demo governance</sub>
+    </td>
+  </tr>
+</table>
 
 ---
 
@@ -96,32 +129,33 @@ Built with the **Awadhi Botanical** design system — combining warm ivory, Nawa
 
 ```mermaid
 flowchart LR
-    UI["React 19 + TypeScript + Vite<br/>Awadhi Botanical 12-Col UI"] -->|REST / JSON| API["FastAPI Backend"]
+    UI["React 19 + TypeScript + Vite<br/>Awadhi Botanical / Nawabi Modernism UI"] -->|REST / JSON| API["FastAPI Backend"]
 
-    subgraph Core["Backend Services & Guardrails"]
-        API --> GUARD["Runtime & Provenance Guard<br/>(production vs. development)"]
-        API --> FLEET["Fleet & Simulation Engine<br/>(RTH-101 .. RTH-105)"]
-        API --> GTFS["GTFS Static Importer<br/>& Validator (M1 / M2)"]
-        API --> WALK["OSM Walking & Road<br/>NetworkX Graph (M3 / M2.1)"]
-        API --> OPT["Proportional Headway<br/>Optimizer & ETA Engine"]
+    subgraph Core["Backend Services, Routing & Guardrails"]
+        API --> GUARD["Runtime & Auth Guard<br/>(prod 503 · demo 403 · X-Admin-Key)"]
+        API --> RAPTOR["Multimodal RAPTOR &<br/>Opportunistic Engine"]
+        API --> TRAJ["Bus Trajectory &<br/>ETA Predictor"]
+        API --> ML["Random Forest v2<br/>Demand Replay (15/30/60m)"]
+        API --> OPT["Deterministic Capacity-Aware<br/>FleetOptimizer"]
+        API --> FLEET["Fleet, GTFS & OSM<br/>Walking Graph (M1–M3)"]
     end
 
-    Core --> DB[("SQLite Databases<br/>dev · prod · provider_state")]
+    Core --> DB[("Mode-Isolated SQLite<br/>dev · test · demo · prod")]
 ```
 
 ---
 
-## 🚀 Core Features
+## 🚀 Core Features & Honest Status
 
-| Module | Capability | Data Provenance |
-| :--- | :--- | :--- |
-| 🗺️ **Interactive GIS Maps** | Leaflet + OpenStreetMap corridor polylines, stops & vehicle pins | `OSM_DERIVED` / `SIMULATED` |
-| 🧭 **Safar (Passenger)** | Home, Explore, Journey Plan, Live Track, Meri Sawari, Harit Safar | Explicit status strip |
-| 🖥️ **Sanchaalan (Operator)** | Overview, Network Map, Live Fleet, Optimisation, Analytics, Sustainability, Data & Sources | Audit & freshness tags |
-| ⚡ **Headway Optimizer** | Proportional headway allocation with wait-time & CO₂ abatement estimates | `ADVISORY` |
-| 🚶 **OSM Walking Network** | Pedestrian routing & stop-access distances via NetworkX + Osmium | `OSM_DERIVED` |
-| 📦 **GTFS Static Engine** | Transactional GTFS import, FK validation & `>24:00` overnight trips | `OFFICIAL_STATIC` |
-| 🔌 **Partner Gateway** | Chalo / VTS adapter with HMAC & API-key trust registry | `AUTH_REQUIRED` |
+| Module | Capability | Data Provenance | Current Status |
+| :--- | :--- | :--- | :--- |
+| 🧭 **Multimodal RAPTOR Planner** | Round-based `BUS` + `METRO` + `WALK` search, opportunistic alternative boarding & immutable-snapshot replanning (`POST /api/journeys/recommend`, `/recalculate`) | `SIMULATED` | **Working (Demo/Dev)** |
+| 🔮 **Bus Trajectory Predictor** | Upcoming stop sequence, kinematic ETAs, delay vs. `25 km/h` nominal & evidence-based confidence (`GET /api/vehicles/{id}/predicted-route`) | `SIMULATED` | **Working (Demo/Dev)** |
+| 🧠 **ML Demand Forecasting** | 3 Random Forest v2 models (`15m`, `30m`, `60m`) using 21 leak-free point-in-time features (`/ml/demo-catalog`, `/ml/demo-forecast`) | `SIMULATED` | **Working (Replay)** |
+| ⚡ **Fleet Optimizer** | Deterministic capacity- & cycle-time-aware allocation (`FleetOptimizer`), minimal redeployment & `INFEASIBLE_CAPACITY` reporting | `SIMULATED` / `ESTIMATED` | **Working (Rule-Based)** |
+| 🗺️ **Interactive GIS Maps** | Leaflet + OpenStreetMap corridors, vehicles & selected journey `BUS`/`METRO`/dashed `WALK` leg polylines | `SIMULATED` / `OFFICIAL_STATIC` | **Working** |
+| 📦 **GTFS & OSM Engines** | Transactional GTFS schema (`transit_data/`) & NetworkX A* walking graph (`walking/`) | `OFFICIAL_STATIC` / `OSM_DERIVED` | **Partial** *(no `.osm.pbf` committed; community GTFS quarantined)* |
+| 🔌 **Chalo / LCTSL Live Feed** | Partner adapter & `ProviderRegistry` with HMAC/API-key replay protection | `UNAVAILABLE` / `NOT_CONFIGURED` | **Gated (No Live Creds)** |
 
 ---
 
@@ -130,32 +164,21 @@ flowchart LR
 | Layer | Technologies |
 | :--- | :--- |
 | **Frontend** | React 19, TypeScript, Vite 8, Leaflet, Recharts, Lucide Icons |
-| **Design System** | Awadhi Botanical (`Playfair Display`, `Inter`, `JetBrains Mono`, 8px grid) |
-| **Backend** | Python, FastAPI, Pydantic, SQLAlchemy |
-| **GIS & Graphs** | SQLite, NetworkX, Osmium, OpenStreetMap |
-| **Verification** | Pytest (204 tests), Node Test Runner (7 unit tests), `tsc -b && vite build` |
-
----
-
-## 🔄 User Journey
-
-```text
-Safar (Passenger):
-  Home (Map & Nearby) ──▶ Explore (Stops) ──▶ Journey Plan (5:7) ──▶ Live Track (3-Col) ──▶ Meri Sawari & Harit Safar
-
-Sanchaalan (Operator):
-  Overview & KPIs ──▶ Live Fleet & Dispatch ──▶ Run Optimisation ──▶ Route Analytics ──▶ Data Sources & Provenance
-```
+| **Design System** | Awadhi Botanical / Nawabi Modernism (`Playfair Display`, `Inter`, `JetBrains Mono`) |
+| **Backend** | Python 3.12, FastAPI, Pydantic, SQLAlchemy, Uvicorn |
+| **ML & Routing** | scikit-learn (Random Forest v2), Custom Python RAPTOR, NetworkX |
+| **Deployment** | Docker, Railway (FastAPI + SQLite `demo` API), Vercel (React SPA), Render Blueprint (`render.yaml`) |
+| **Verification** | Pytest (`297` tests), Node Test Runner (`16` unit tests), Playwright E2E (`8` specs), `oxlint`, `tsc -b && vite build` |
 
 ---
 
 ## 🛡️ Safety, Data Provenance & Ethical Guardrails
 
 > [!IMPORTANT]
-> - **Simulated Data Labeling**: All synthetic fleet units (`RTH-101` to `RTH-105`), coordinates, and green estimates are explicitly labelled `SIMULATED` and never presented as live LCTSL buses.
-> - **Production Isolation**: When `RATHNITI_ENV` is unset, the backend defaults to `production` (`backend/rathniti-production.db`), returning structured `UNAVAILABLE` states instead of synthetic fixtures.
-> - **No Unverified Live Claims**: Live partner feeds require authorized credentials and remain gated behind `AUTH_REQUIRED`.
-> - **Advisory Only**: No automated control of real vehicles, no real fare/payment processing, and no camera/audio surveillance.
+> - **Simulated Data Labeling**: All synthetic fleet units (`RTH-101`–`RTH-105`), simulated Metro corridor (`METRO-LKO-NS`), and ML replay data are explicitly labelled `SIMULATED` and never represented as live LCTSL/UPMRC feeds.
+> - **Production Isolation**: When `RATHNITI_ENV` is unset, the backend defaults to `production` (`backend/rathniti-production.db`), returning `503 UNAVAILABLE` for operational endpoints instead of synthetic fixtures.
+> - **No Fabricated Auth or Walking Paths**: Missing Chalo credentials return `NOT_CONFIGURED` / `UNAVAILABLE` (never fake tokens); unimported OSM pedestrian paths are labeled as approximate straight-line connectors.
+> - **Fail-Closed Admin Endpoints**: `verify_admin_key` fails closed with `503` if `ADMIN_API_KEY` is unset and `401` on invalid headers.
 
 ---
 
@@ -166,9 +189,9 @@ Sanchaalan (Operator):
 ```powershell
 .venv\Scripts\Activate.ps1
 
-# Enable development mode to explore the SIMULATED Lucknow fleet (RTH-101..RTH-105)
-# Omit this line to run in safe production mode (live feeds UNAVAILABLE)
-$env:RATHNITI_ENV = "development"
+# Use "demo" for read-only reviewer mode or "development" for local simulation mutations.
+# Omit RATHNITI_ENV to run in fail-closed "production" mode.
+$env:RATHNITI_ENV = "demo"
 
 .venv\Scripts\python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
 ```
@@ -183,16 +206,19 @@ npm run dev -- --host 127.0.0.1 --port 5173
 
 Open **http://127.0.0.1:5173** in your browser.
 
-### 3. Run Tests & Production Build
+### 3. Run Verification Suite
 
 ```powershell
-# Backend test suite (204 tests)
-.venv\Scripts\pytest backend/tests/ -q
+# Backend Pytest suite (297 tests)
+.venv\Scripts\python.exe -m pytest backend/tests/ -q
 
-# Frontend typecheck, build & unit tests
+# Frontend TypeScript check, production build & unit tests (16 tests)
 cd frontend
 npm run build
 npm test
+
+# Frontend Playwright E2E suite (8 specs, requires backend + Vite running)
+npm exec playwright -- test --config=playwright.config.ts
 ```
 
 ---
@@ -201,14 +227,22 @@ npm test
 
 ```text
 Rathniti_Antigravity_Bootstrap/
-├── backend/                    # FastAPI server, GTFS engine (M1/M2), Walking graph (M3), Provenance
-├── frontend/                   # React 19 + TypeScript + Awadhi Botanical 2.0 UI
-│   ├── src/design/             # Design tokens & 12-column responsive global CSS
-│   ├── src/components/ui/      # LayoutPrimitives & MapPanel
-│   ├── src/components/passenger/  # Safar screens (Home, Explore, Plan, Track, Sawari, Harit)
-│   └── src/components/operator/   # Sanchaalan screens (Overview, LiveFleet, Sustainability, DataSources)
-├── docs/
-│   ├── assets/                 # README hero banner & UI showcase visuals
-│   └── ...                     # Architecture, M1.5, M2.0, M2.1 & onboarding documentation
-└── .env.example                # Environment configuration template
+├── backend/
+│   ├── main.py                 # FastAPI app, CORS, prod/demo gates & API routes
+│   ├── routing/                # RAPTOR engine, availability, opportunistic reranker & trajectory predictor
+│   ├── ml/                     # Random Forest v2 demand forecasting, training & historical replay
+│   ├── transit_data/           # Normalized GTFS models, parser, validator & dataset manager
+│   ├── walking/                # OSM pedestrian/road NetworkX importer & A* footpath connector
+│   ├── optimizer.py            # Deterministic capacity-aware FleetOptimizer
+│   └── tests/                  # 297 Pytest unit, integration, security & regression tests
+├── frontend/
+│   ├── src/design/             # Awadhi Botanical tokens & responsive 12-column CSS
+│   ├── src/components/ui/      # LayoutPrimitives & Leaflet MapPanel
+│   ├── src/components/passenger/ # Safar screens (Home, Explore, JourneyPlanner, LiveTrack, Sawari, Harit)
+│   ├── src/components/operator/  # Sanchaalan screens (Overview, LiveFleet, Analytics, Sustainability, Sources)
+│   └── tests/                  # Node unit tests (availability, map eligibility, journey leg geometry)
+├── docs/                       # Architecture, routing, provenance, pitch deck & audit docs
+├── Dockerfile                  # Container image for demo API (RATHNITI_ENV=demo)
+├── render.yaml                 # Render Blueprint configuration
+└── .env.example                # Environment variable template (RATHNITI_DB_CONNECTION_URI, etc.)
 ```

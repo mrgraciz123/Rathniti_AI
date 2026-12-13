@@ -1,0 +1,13 @@
+official_route_code,official_route_description,official_provenance,gtfs_route_id,gtfs_route_short_name,gtfs_route_long_name,gtfs_provenance,dev_fixture_route_id,match_status,requires_manual_review
+101,Dayal Institute-BBD-Patrkar Puram-Balu Adda-Charbagh BUs Station,OFFICIAL_STATIC,lucknow-XdDTCAHP,101,Charbagh to B B D,UNVERIFIED,LCTSL-101,AMBIGUOUS_MULTIPLE_GTFS_MATCHES,True
+101,Dayal Institute-BBD-Patrkar Puram-Balu Adda-Charbagh BUs Station,OFFICIAL_STATIC,lucknow-ZAswHhae,101,B B D to Charbagh,UNVERIFIED,LCTSL-101,AMBIGUOUS_MULTIPLE_GTFS_MATCHES,True
+202,Kamta Bus Station-Ahimamau-Utrethiya-Transport Nagar-Scooter India,OFFICIAL_STATIC,lucknow-vBkiiaGU,202,High Court Or Kamta Tiraha to Industrial Area,UNVERIFIED,,AMBIGUOUS_MULTIPLE_GTFS_MATCHES,True
+202,Kamta Bus Station-Ahimamau-Utrethiya-Transport Nagar-Scooter India,OFFICIAL_STATIC,lucknow-vbJSewnm,202,Industrial Area to High Court Or Kamta Tiraha,UNVERIFIED,,AMBIGUOUS_MULTIPLE_GTFS_MATCHES,True
+402,Behta-Integral University-PS Gudamba-Vikas Nagar-Nishatganj-GPO-Charbagh Bus Station-Rajnikhand,OFFICIAL_STATIC,lucknow-gtkdEjjx,402,Behta to Rajni Khand,UNVERIFIED,,AMBIGUOUS_MULTIPLE_GTFS_MATCHES,True
+402,Behta-Integral University-PS Gudamba-Vikas Nagar-Nishatganj-GPO-Charbagh Bus Station-Rajnikhand,OFFICIAL_STATIC,lucknow-qctAIDla,402,Rajni Khand to Behta,UNVERIFIED,,AMBIGUOUS_MULTIPLE_GTFS_MATCHES,True
+105,Rajajipuram-Charbagh- NIshatganj- Polytechnic- Awadh Bus Station (Kamta)- Chinhat- BBD,OFFICIAL_STATIC,lucknow-QJngzuPD,105,B B D to Rajajipuram Bus Terminal,UNVERIFIED,,AMBIGUOUS_MULTIPLE_GTFS_MATCHES,True
+105,Rajajipuram-Charbagh- NIshatganj- Polytechnic- Awadh Bus Station (Kamta)- Chinhat- BBD,OFFICIAL_STATIC,lucknow-RLWnDVJH,105,Rajajipuram Bus Terminal to B B D,UNVERIFIED,,AMBIGUOUS_MULTIPLE_GTFS_MATCHES,True
+106,Parag Dairy- Purani Chungi- Awadh Hospital- Charbagh- Nishatganj- Polytechnic- Lolai,OFFICIAL_STATIC,lucknow-EgHXwtOA,106,Kashiram Yojana to Parag Terminal,UNVERIFIED,,AMBIGUOUS_MULTIPLE_GTFS_MATCHES,True
+106,Parag Dairy- Purani Chungi- Awadh Hospital- Charbagh- Nishatganj- Polytechnic- Lolai,OFFICIAL_STATIC,lucknow-utpYCJJW,106,Parag Terminal to Kashiram Yojana,UNVERIFIED,,AMBIGUOUS_MULTIPLE_GTFS_MATCHES,True
+301,Scooter India- Charbagh- Kapoorthala- Nishatganj- Engineering College,OFFICIAL_STATIC,lucknow-jPopaTgA,301,Industrial Area to Engineering College,UNVERIFIED,,AMBIGUOUS_MULTIPLE_GTFS_MATCHES,True
+301,Scooter India- Charbagh- Kapoorthala- Nishatganj- Engineering College,OFFICIAL_STATIC,lucknow-yuNpnzBa,301,Engineering College to Industrial Area,UNVERIFIED,,AMBIGUOUS_MULTIPLE_GTFS_MATCHES,True

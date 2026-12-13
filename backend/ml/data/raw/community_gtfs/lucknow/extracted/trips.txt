@@ -1,0 +1,445 @@
+route_id,service_id,trip_id,trip_headsign,direction_id,shape_id
+lucknow-CwpOedaA,WK,lucknow-CwpOedaA-28260,Ghantaghar,1,
+lucknow-CwpOedaA,WK,lucknow-CwpOedaA-30360,Ghantaghar,1,
+lucknow-CwpOedaA,WK,lucknow-CwpOedaA-33000,Ghantaghar,1,
+lucknow-CwpOedaA,WK,lucknow-CwpOedaA-42900,Ghantaghar,1,
+lucknow-CwpOedaA,WK,lucknow-CwpOedaA-43860,Ghantaghar,1,
+lucknow-CwpOedaA,WK,lucknow-CwpOedaA-46080,Ghantaghar,1,
+lucknow-CwpOedaA,WK,lucknow-CwpOedaA-47460,Ghantaghar,1,
+lucknow-CwpOedaA,WK,lucknow-CwpOedaA-49440,Ghantaghar,1,
+lucknow-CwpOedaA,WK,lucknow-CwpOedaA-51480,Ghantaghar,1,
+lucknow-CwpOedaA,WK,lucknow-CwpOedaA-55020,Ghantaghar,1,
+lucknow-CwpOedaA,WK,lucknow-CwpOedaA-59280,Ghantaghar,1,
+lucknow-CwpOedaA,WK,lucknow-CwpOedaA-67800,Ghantaghar,1,
+lucknow-CwpOedaA,WK,lucknow-CwpOedaA-69960,Ghantaghar,1,
+lucknow-CwpOedaA,WK,lucknow-CwpOedaA-73020,Ghantaghar,1,
+lucknow-CwpOedaA,WK,lucknow-CwpOedaA-74700,Ghantaghar,1,
+lucknow-EgHXwtOA,WK,lucknow-EgHXwtOA-32460,Parag Terminal,1,map-lucknow-EgHXwtOA
+lucknow-EgHXwtOA,WK,lucknow-EgHXwtOA-43560,Parag Terminal,1,map-lucknow-EgHXwtOA
+lucknow-EgHXwtOA,WK,lucknow-EgHXwtOA-56820,Parag Terminal,1,map-lucknow-EgHXwtOA
+lucknow-GfpMWRYV,WK,lucknow-GfpMWRYV-21600,Hardoi,0,
+lucknow-GfpMWRYV,WK,lucknow-GfpMWRYV-22200,Hardoi,0,
+lucknow-GfpMWRYV,WK,lucknow-GfpMWRYV-22800,Hardoi,0,
+lucknow-GfpMWRYV,WK,lucknow-GfpMWRYV-23400,Hardoi,0,
+lucknow-GfpMWRYV,WK,lucknow-GfpMWRYV-24000,Hardoi,0,
+lucknow-GfpMWRYV,WK,lucknow-GfpMWRYV-24600,Hardoi,0,
+lucknow-GfpMWRYV,WK,lucknow-GfpMWRYV-25200,Hardoi,0,
+lucknow-GfpMWRYV,WK,lucknow-GfpMWRYV-25800,Hardoi,0,
+lucknow-GfpMWRYV,WK,lucknow-GfpMWRYV-26400,Hardoi,0,
+lucknow-GfpMWRYV,WK,lucknow-GfpMWRYV-27000,Hardoi,0,
+lucknow-GfpMWRYV,WK,lucknow-GfpMWRYV-27600,Hardoi,0,
+lucknow-GfpMWRYV,WK,lucknow-GfpMWRYV-28200,Hardoi,0,
+lucknow-GfpMWRYV,WK,lucknow-GfpMWRYV-28800,Hardoi,0,
+lucknow-GfpMWRYV,WK,lucknow-GfpMWRYV-29400,Hardoi,0,
+lucknow-GfpMWRYV,WK,lucknow-GfpMWRYV-30000,Hardoi,0,
+lucknow-GfpMWRYV,WK,lucknow-GfpMWRYV-30600,Hardoi,0,
+lucknow-GfpMWRYV,WK,lucknow-GfpMWRYV-31200,Hardoi,0,
+lucknow-GfpMWRYV,WK,lucknow-GfpMWRYV-31800,Hardoi,0,
+lucknow-GfpMWRYV,WK,lucknow-GfpMWRYV-32400,Hardoi,0,
+lucknow-GfpMWRYV,WK,lucknow-GfpMWRYV-33000,Hardoi,0,
+lucknow-GfpMWRYV,WK,lucknow-GfpMWRYV-33600,Hardoi,0,
+lucknow-GfpMWRYV,WK,lucknow-GfpMWRYV-34800,Hardoi,0,
+lucknow-GfpMWRYV,WK,lucknow-GfpMWRYV-35400,Hardoi,0,
+lucknow-GfpMWRYV,WK,lucknow-GfpMWRYV-36000,Hardoi,0,
+lucknow-GfpMWRYV,WK,lucknow-GfpMWRYV-36600,Hardoi,0,
+lucknow-GfpMWRYV,WK,lucknow-GfpMWRYV-37200,Hardoi,0,
+lucknow-GfpMWRYV,WK,lucknow-GfpMWRYV-38400,Hardoi,0,
+lucknow-GfpMWRYV,WK,lucknow-GfpMWRYV-39600,Hardoi,0,
+lucknow-GfpMWRYV,WK,lucknow-GfpMWRYV-40800,Hardoi,0,
+lucknow-GfpMWRYV,WK,lucknow-GfpMWRYV-41400,Hardoi,0,
+lucknow-GfpMWRYV,WK,lucknow-GfpMWRYV-42000,Hardoi,0,
+lucknow-GfpMWRYV,WK,lucknow-GfpMWRYV-42600,Hardoi,0,
+lucknow-GfpMWRYV,WK,lucknow-GfpMWRYV-43200,Hardoi,0,
+lucknow-GfpMWRYV,WK,lucknow-GfpMWRYV-43800,Hardoi,0,
+lucknow-GfpMWRYV,WK,lucknow-GfpMWRYV-44400,Hardoi,0,
+lucknow-GfpMWRYV,WK,lucknow-GfpMWRYV-45000,Hardoi,0,
+lucknow-GfpMWRYV,WK,lucknow-GfpMWRYV-45600,Hardoi,0,
+lucknow-GfpMWRYV,WK,lucknow-GfpMWRYV-46200,Hardoi,0,
+lucknow-GfpMWRYV,WK,lucknow-GfpMWRYV-47400,Hardoi,0,
+lucknow-GfpMWRYV,WK,lucknow-GfpMWRYV-48000,Hardoi,0,
+lucknow-GfpMWRYV,WK,lucknow-GfpMWRYV-48600,Hardoi,0,
+lucknow-GfpMWRYV,WK,lucknow-GfpMWRYV-49200,Hardoi,0,
+lucknow-GfpMWRYV,WK,lucknow-GfpMWRYV-49800,Hardoi,0,
+lucknow-GfpMWRYV,WK,lucknow-GfpMWRYV-50400,Hardoi,0,
+lucknow-GfpMWRYV,WK,lucknow-GfpMWRYV-51600,Hardoi,0,
+lucknow-GfpMWRYV,WK,lucknow-GfpMWRYV-52800,Hardoi,0,
+lucknow-GfpMWRYV,WK,lucknow-GfpMWRYV-53400,Hardoi,0,
+lucknow-GfpMWRYV,WK,lucknow-GfpMWRYV-54000,Hardoi,0,
+lucknow-GfpMWRYV,WK,lucknow-GfpMWRYV-54600,Hardoi,0,
+lucknow-GfpMWRYV,WK,lucknow-GfpMWRYV-55200,Hardoi,0,
+lucknow-GfpMWRYV,WK,lucknow-GfpMWRYV-55800,Hardoi,0,
+lucknow-GfpMWRYV,WK,lucknow-GfpMWRYV-56400,Hardoi,0,
+lucknow-GfpMWRYV,WK,lucknow-GfpMWRYV-57000,Hardoi,0,
+lucknow-GfpMWRYV,WK,lucknow-GfpMWRYV-57600,Hardoi,0,
+lucknow-GfpMWRYV,WK,lucknow-GfpMWRYV-58200,Hardoi,0,
+lucknow-GfpMWRYV,WK,lucknow-GfpMWRYV-58800,Hardoi,0,
+lucknow-GfpMWRYV,WK,lucknow-GfpMWRYV-59400,Hardoi,0,
+lucknow-GfpMWRYV,WK,lucknow-GfpMWRYV-60000,Hardoi,0,
+lucknow-GfpMWRYV,WK,lucknow-GfpMWRYV-60600,Hardoi,0,
+lucknow-GfpMWRYV,WK,lucknow-GfpMWRYV-61800,Hardoi,0,
+lucknow-GfpMWRYV,WK,lucknow-GfpMWRYV-63000,Hardoi,0,
+lucknow-GfpMWRYV,WK,lucknow-GfpMWRYV-63600,Hardoi,0,
+lucknow-GfpMWRYV,WK,lucknow-GfpMWRYV-64200,Hardoi,0,
+lucknow-GfpMWRYV,WK,lucknow-GfpMWRYV-65400,Hardoi,0,
+lucknow-GfpMWRYV,WK,lucknow-GfpMWRYV-66000,Hardoi,0,
+lucknow-GfpMWRYV,WK,lucknow-GfpMWRYV-67200,Hardoi,0,
+lucknow-GfpMWRYV,WK,lucknow-GfpMWRYV-67800,Hardoi,0,
+lucknow-GfpMWRYV,WK,lucknow-GfpMWRYV-68400,Hardoi,0,
+lucknow-GfpMWRYV,WK,lucknow-GfpMWRYV-69000,Hardoi,0,
+lucknow-GfpMWRYV,WK,lucknow-GfpMWRYV-69600,Hardoi,0,
+lucknow-GfpMWRYV,WK,lucknow-GfpMWRYV-70200,Hardoi,0,
+lucknow-GfpMWRYV,WK,lucknow-GfpMWRYV-70800,Hardoi,0,
+lucknow-GfpMWRYV,WK,lucknow-GfpMWRYV-71400,Hardoi,0,
+lucknow-GfpMWRYV,WK,lucknow-GfpMWRYV-72600,Hardoi,0,
+lucknow-GfpMWRYV,WK,lucknow-GfpMWRYV-73200,Hardoi,0,
+lucknow-GfpMWRYV,WK,lucknow-GfpMWRYV-73800,Hardoi,0,
+lucknow-GfpMWRYV,WK,lucknow-GfpMWRYV-74400,Hardoi,0,
+lucknow-GfpMWRYV,WK,lucknow-GfpMWRYV-75000,Hardoi,0,
+lucknow-GfpMWRYV,WK,lucknow-GfpMWRYV-75600,Hardoi,0,
+lucknow-GfpMWRYV,WK,lucknow-GfpMWRYV-76200,Hardoi,0,
+lucknow-GfpMWRYV,WK,lucknow-GfpMWRYV-76800,Hardoi,0,
+lucknow-GfpMWRYV,WK,lucknow-GfpMWRYV-77400,Hardoi,0,
+lucknow-GfpMWRYV,WK,lucknow-GfpMWRYV-78000,Hardoi,0,
+lucknow-GfpMWRYV,WK,lucknow-GfpMWRYV-78600,Hardoi,0,
+lucknow-GfpMWRYV,WK,lucknow-GfpMWRYV-79200,Hardoi,0,
+lucknow-GfpMWRYV,WK,lucknow-GfpMWRYV-80400,Hardoi,0,
+lucknow-GfpMWRYV,WK,lucknow-GfpMWRYV-81600,Hardoi,0,
+lucknow-JqniiwhT,WK,lucknow-JqniiwhT-29460,Viraj Khand Bus Terminus,0,map-lucknow-JqniiwhT
+lucknow-JqniiwhT,WK,lucknow-JqniiwhT-30720,Viraj Khand Bus Terminus,0,map-lucknow-JqniiwhT
+lucknow-JqniiwhT,WK,lucknow-JqniiwhT-64980,Viraj Khand Bus Terminus,0,map-lucknow-JqniiwhT
+lucknow-JqniiwhT,WK,lucknow-JqniiwhT-66780,Viraj Khand Bus Terminus,0,map-lucknow-JqniiwhT
+lucknow-JqniiwhT,WK,lucknow-JqniiwhT-70320,Viraj Khand Bus Terminus,0,map-lucknow-JqniiwhT
+lucknow-KJtFpwGl,WK,lucknow-KJtFpwGl-24300,Dubagga Bus Depot,1,map-lucknow-KJtFpwGl
+lucknow-KJtFpwGl,WK,lucknow-KJtFpwGl-75660,Dubagga Bus Depot,1,map-lucknow-KJtFpwGl
+lucknow-NXmbxcSn,WK,lucknow-NXmbxcSn-34920,Dubagga Bus Station,1,map-lucknow-NXmbxcSn
+lucknow-NXmbxcSn,WK,lucknow-NXmbxcSn-36840,Dubagga Bus Station,1,map-lucknow-NXmbxcSn
+lucknow-NXmbxcSn,WK,lucknow-NXmbxcSn-42840,Dubagga Bus Station,1,map-lucknow-NXmbxcSn
+lucknow-NXmbxcSn,WK,lucknow-NXmbxcSn-57300,Dubagga Bus Station,1,map-lucknow-NXmbxcSn
+lucknow-NXmbxcSn,WK,lucknow-NXmbxcSn-59700,Dubagga Bus Station,1,map-lucknow-NXmbxcSn
+lucknow-NXmbxcSn,WK,lucknow-NXmbxcSn-61980,Dubagga Bus Station,1,map-lucknow-NXmbxcSn
+lucknow-NXmbxcSn,WK,lucknow-NXmbxcSn-65160,Dubagga Bus Station,1,map-lucknow-NXmbxcSn
+lucknow-NkBAynzw,WK,lucknow-NkBAynzw-30120,A K T University,0,map-lucknow-NkBAynzw
+lucknow-NkBAynzw,WK,lucknow-NkBAynzw-35460,A K T University,0,map-lucknow-NkBAynzw
+lucknow-NkBAynzw,WK,lucknow-NkBAynzw-38100,A K T University,0,map-lucknow-NkBAynzw
+lucknow-NkBAynzw,WK,lucknow-NkBAynzw-40020,A K T University,0,map-lucknow-NkBAynzw
+lucknow-OomlmwRY,WK,lucknow-OomlmwRY-72060,Balaganj Chauraha,1,map-lucknow-OomlmwRY
+lucknow-OomlmwRY,WK,lucknow-OomlmwRY-73860,Balaganj Chauraha,1,map-lucknow-OomlmwRY
+lucknow-QJngzuPD,WK,lucknow-QJngzuPD-28140,Rajajipuram Bus Terminal,0,map-lucknow-QJngzuPD
+lucknow-QJngzuPD,WK,lucknow-QJngzuPD-31320,Rajajipuram Bus Terminal,0,map-lucknow-QJngzuPD
+lucknow-QJngzuPD,WK,lucknow-QJngzuPD-32580,Rajajipuram Bus Terminal,0,map-lucknow-QJngzuPD
+lucknow-QJngzuPD,WK,lucknow-QJngzuPD-34020,Rajajipuram Bus Terminal,0,map-lucknow-QJngzuPD
+lucknow-QJngzuPD,WK,lucknow-QJngzuPD-37500,Rajajipuram Bus Terminal,0,map-lucknow-QJngzuPD
+lucknow-QJngzuPD,WK,lucknow-QJngzuPD-40860,Rajajipuram Bus Terminal,0,map-lucknow-QJngzuPD
+lucknow-QJngzuPD,WK,lucknow-QJngzuPD-42540,Rajajipuram Bus Terminal,0,map-lucknow-QJngzuPD
+lucknow-QJngzuPD,WK,lucknow-QJngzuPD-45300,Rajajipuram Bus Terminal,0,map-lucknow-QJngzuPD
+lucknow-QJngzuPD,WK,lucknow-QJngzuPD-48240,Rajajipuram Bus Terminal,0,map-lucknow-QJngzuPD
+lucknow-QJngzuPD,WK,lucknow-QJngzuPD-49620,Rajajipuram Bus Terminal,0,map-lucknow-QJngzuPD
+lucknow-QJngzuPD,WK,lucknow-QJngzuPD-51720,Rajajipuram Bus Terminal,0,map-lucknow-QJngzuPD
+lucknow-QJngzuPD,WK,lucknow-QJngzuPD-53160,Rajajipuram Bus Terminal,0,map-lucknow-QJngzuPD
+lucknow-QJngzuPD,WK,lucknow-QJngzuPD-55500,Rajajipuram Bus Terminal,0,map-lucknow-QJngzuPD
+lucknow-QJngzuPD,WK,lucknow-QJngzuPD-58440,Rajajipuram Bus Terminal,0,map-lucknow-QJngzuPD
+lucknow-QJngzuPD,WK,lucknow-QJngzuPD-59940,Rajajipuram Bus Terminal,0,map-lucknow-QJngzuPD
+lucknow-QJngzuPD,WK,lucknow-QJngzuPD-62640,Rajajipuram Bus Terminal,0,map-lucknow-QJngzuPD
+lucknow-QJngzuPD,WK,lucknow-QJngzuPD-65340,Rajajipuram Bus Terminal,0,map-lucknow-QJngzuPD
+lucknow-QJngzuPD,WK,lucknow-QJngzuPD-66900,Rajajipuram Bus Terminal,0,map-lucknow-QJngzuPD
+lucknow-QbGVIDcg,WK,lucknow-QbGVIDcg-31800,Rajajipuram Bus Terminal,1,map-lucknow-QbGVIDcg
+lucknow-QbGVIDcg,WK,lucknow-QbGVIDcg-33900,Rajajipuram Bus Terminal,1,map-lucknow-QbGVIDcg
+lucknow-QbGVIDcg,WK,lucknow-QbGVIDcg-39240,Rajajipuram Bus Terminal,1,map-lucknow-QbGVIDcg
+lucknow-QbGVIDcg,WK,lucknow-QbGVIDcg-41640,Rajajipuram Bus Terminal,1,map-lucknow-QbGVIDcg
+lucknow-QbGVIDcg,WK,lucknow-QbGVIDcg-45120,Rajajipuram Bus Terminal,1,map-lucknow-QbGVIDcg
+lucknow-QbGVIDcg,WK,lucknow-QbGVIDcg-47340,Rajajipuram Bus Terminal,1,map-lucknow-QbGVIDcg
+lucknow-QbGVIDcg,WK,lucknow-QbGVIDcg-52680,Rajajipuram Bus Terminal,1,map-lucknow-QbGVIDcg
+lucknow-QbGVIDcg,WK,lucknow-QbGVIDcg-55800,Rajajipuram Bus Terminal,1,map-lucknow-QbGVIDcg
+lucknow-QbGVIDcg,WK,lucknow-QbGVIDcg-58860,Rajajipuram Bus Terminal,1,map-lucknow-QbGVIDcg
+lucknow-QbGVIDcg,WK,lucknow-QbGVIDcg-63840,Rajajipuram Bus Terminal,1,map-lucknow-QbGVIDcg
+lucknow-QbGVIDcg,WK,lucknow-QbGVIDcg-67080,Rajajipuram Bus Terminal,1,map-lucknow-QbGVIDcg
+lucknow-QbGVIDcg,WK,lucknow-QbGVIDcg-68700,Rajajipuram Bus Terminal,1,map-lucknow-QbGVIDcg
+lucknow-RJBtcgZf,WK,lucknow-RJBtcgZf-42420,Ghantaghar,1,map-lucknow-RJBtcgZf
+lucknow-RJBtcgZf,WK,lucknow-RJBtcgZf-45360,Ghantaghar,1,map-lucknow-RJBtcgZf
+lucknow-RJBtcgZf,WK,lucknow-RJBtcgZf-66480,Ghantaghar,1,map-lucknow-RJBtcgZf
+lucknow-RJBtcgZf,WK,lucknow-RJBtcgZf-69300,Ghantaghar,1,map-lucknow-RJBtcgZf
+lucknow-RLWnDVJH,WK,lucknow-RLWnDVJH-24180,B B D,0,map-lucknow-RLWnDVJH
+lucknow-RLWnDVJH,WK,lucknow-RLWnDVJH-27780,B B D,0,map-lucknow-RLWnDVJH
+lucknow-RLWnDVJH,WK,lucknow-RLWnDVJH-29280,B B D,0,map-lucknow-RLWnDVJH
+lucknow-RLWnDVJH,WK,lucknow-RLWnDVJH-31500,B B D,0,map-lucknow-RLWnDVJH
+lucknow-RLWnDVJH,WK,lucknow-RLWnDVJH-33060,B B D,0,map-lucknow-RLWnDVJH
+lucknow-RLWnDVJH,WK,lucknow-RLWnDVJH-35340,B B D,0,map-lucknow-RLWnDVJH
+lucknow-RLWnDVJH,WK,lucknow-RLWnDVJH-36540,B B D,0,map-lucknow-RLWnDVJH
+lucknow-RLWnDVJH,WK,lucknow-RLWnDVJH-37500,B B D,0,map-lucknow-RLWnDVJH
+lucknow-RLWnDVJH,WK,lucknow-RLWnDVJH-41580,B B D,0,map-lucknow-RLWnDVJH
+lucknow-RLWnDVJH,WK,lucknow-RLWnDVJH-43260,B B D,0,map-lucknow-RLWnDVJH
+lucknow-RLWnDVJH,WK,lucknow-RLWnDVJH-45120,B B D,0,map-lucknow-RLWnDVJH
+lucknow-RLWnDVJH,WK,lucknow-RLWnDVJH-47160,B B D,0,map-lucknow-RLWnDVJH
+lucknow-RLWnDVJH,WK,lucknow-RLWnDVJH-48540,B B D,0,map-lucknow-RLWnDVJH
+lucknow-RLWnDVJH,WK,lucknow-RLWnDVJH-52500,B B D,0,map-lucknow-RLWnDVJH
+lucknow-RLWnDVJH,WK,lucknow-RLWnDVJH-53580,B B D,0,map-lucknow-RLWnDVJH
+lucknow-RLWnDVJH,WK,lucknow-RLWnDVJH-54840,B B D,0,map-lucknow-RLWnDVJH
+lucknow-RLWnDVJH,WK,lucknow-RLWnDVJH-57180,B B D,0,map-lucknow-RLWnDVJH
+lucknow-RLWnDVJH,WK,lucknow-RLWnDVJH-58800,B B D,0,map-lucknow-RLWnDVJH
+lucknow-RLWnDVJH,WK,lucknow-RLWnDVJH-63120,B B D,0,map-lucknow-RLWnDVJH
+lucknow-SPPQymoX,WK,lucknow-SPPQymoX-41460,Rajajipuram Bus Terminal,1,map-lucknow-SPPQymoX
+lucknow-SPPQymoX,WK,lucknow-SPPQymoX-43800,Rajajipuram Bus Terminal,1,map-lucknow-SPPQymoX
+lucknow-SPPQymoX,WK,lucknow-SPPQymoX-47040,Rajajipuram Bus Terminal,1,map-lucknow-SPPQymoX
+lucknow-SPPQymoX,WK,lucknow-SPPQymoX-51000,Rajajipuram Bus Terminal,1,map-lucknow-SPPQymoX
+lucknow-SPPQymoX,WK,lucknow-SPPQymoX-58140,Rajajipuram Bus Terminal,1,map-lucknow-SPPQymoX
+lucknow-SPPQymoX,WK,lucknow-SPPQymoX-62100,Rajajipuram Bus Terminal,1,map-lucknow-SPPQymoX
+lucknow-SPPQymoX,WK,lucknow-SPPQymoX-67920,Rajajipuram Bus Terminal,1,map-lucknow-SPPQymoX
+lucknow-SPPQymoX,WK,lucknow-SPPQymoX-69420,Rajajipuram Bus Terminal,1,map-lucknow-SPPQymoX
+lucknow-SPPQymoX,WK,lucknow-SPPQymoX-74580,Rajajipuram Bus Terminal,1,map-lucknow-SPPQymoX
+lucknow-XdDTCAHP,WK,lucknow-XdDTCAHP-21960,B B D,0,map-lucknow-XdDTCAHP
+lucknow-XdDTCAHP,WK,lucknow-XdDTCAHP-25860,B B D,0,map-lucknow-XdDTCAHP
+lucknow-XdDTCAHP,WK,lucknow-XdDTCAHP-27720,B B D,0,map-lucknow-XdDTCAHP
+lucknow-XdDTCAHP,WK,lucknow-XdDTCAHP-34440,B B D,0,map-lucknow-XdDTCAHP
+lucknow-XdDTCAHP,WK,lucknow-XdDTCAHP-35760,B B D,0,map-lucknow-XdDTCAHP
+lucknow-XdDTCAHP,WK,lucknow-XdDTCAHP-36960,B B D,0,map-lucknow-XdDTCAHP
+lucknow-XdDTCAHP,WK,lucknow-XdDTCAHP-39000,B B D,0,map-lucknow-XdDTCAHP
+lucknow-XdDTCAHP,WK,lucknow-XdDTCAHP-39900,B B D,0,map-lucknow-XdDTCAHP
+lucknow-XdDTCAHP,WK,lucknow-XdDTCAHP-41400,B B D,0,map-lucknow-XdDTCAHP
+lucknow-XdDTCAHP,WK,lucknow-XdDTCAHP-43800,B B D,0,map-lucknow-XdDTCAHP
+lucknow-XdDTCAHP,WK,lucknow-XdDTCAHP-45660,B B D,0,map-lucknow-XdDTCAHP
+lucknow-XdDTCAHP,WK,lucknow-XdDTCAHP-48720,B B D,0,map-lucknow-XdDTCAHP
+lucknow-XdDTCAHP,WK,lucknow-XdDTCAHP-51480,B B D,0,map-lucknow-XdDTCAHP
+lucknow-XdDTCAHP,WK,lucknow-XdDTCAHP-53280,B B D,0,map-lucknow-XdDTCAHP
+lucknow-XdDTCAHP,WK,lucknow-XdDTCAHP-54780,B B D,0,map-lucknow-XdDTCAHP
+lucknow-XdDTCAHP,WK,lucknow-XdDTCAHP-56580,B B D,0,map-lucknow-XdDTCAHP
+lucknow-XdDTCAHP,WK,lucknow-XdDTCAHP-59160,B B D,0,map-lucknow-XdDTCAHP
+lucknow-XdDTCAHP,WK,lucknow-XdDTCAHP-60780,B B D,0,map-lucknow-XdDTCAHP
+lucknow-XdDTCAHP,WK,lucknow-XdDTCAHP-62160,B B D,0,map-lucknow-XdDTCAHP
+lucknow-XdDTCAHP,WK,lucknow-XdDTCAHP-64500,B B D,0,map-lucknow-XdDTCAHP
+lucknow-XdDTCAHP,WK,lucknow-XdDTCAHP-65160,B B D,0,map-lucknow-XdDTCAHP
+lucknow-XdDTCAHP,WK,lucknow-XdDTCAHP-66660,B B D,0,map-lucknow-XdDTCAHP
+lucknow-XdDTCAHP,WK,lucknow-XdDTCAHP-75960,B B D,0,map-lucknow-XdDTCAHP
+lucknow-ZAswHhae,WK,lucknow-ZAswHhae-30480,Charbagh,1,map-lucknow-ZAswHhae
+lucknow-ZAswHhae,WK,lucknow-ZAswHhae-31920,Charbagh,1,map-lucknow-ZAswHhae
+lucknow-ZAswHhae,WK,lucknow-ZAswHhae-36960,Charbagh,1,map-lucknow-ZAswHhae
+lucknow-ZAswHhae,WK,lucknow-ZAswHhae-38700,Charbagh,1,map-lucknow-ZAswHhae
+lucknow-ZAswHhae,WK,lucknow-ZAswHhae-39780,Charbagh,1,map-lucknow-ZAswHhae
+lucknow-ZAswHhae,WK,lucknow-ZAswHhae-41340,Charbagh,1,map-lucknow-ZAswHhae
+lucknow-ZAswHhae,WK,lucknow-ZAswHhae-44880,Charbagh,1,map-lucknow-ZAswHhae
+lucknow-ZAswHhae,WK,lucknow-ZAswHhae-47460,Charbagh,1,map-lucknow-ZAswHhae
+lucknow-ZAswHhae,WK,lucknow-ZAswHhae-49320,Charbagh,1,map-lucknow-ZAswHhae
+lucknow-ZAswHhae,WK,lucknow-ZAswHhae-51180,Charbagh,1,map-lucknow-ZAswHhae
+lucknow-ZAswHhae,WK,lucknow-ZAswHhae-53040,Charbagh,1,map-lucknow-ZAswHhae
+lucknow-ZAswHhae,WK,lucknow-ZAswHhae-54180,Charbagh,1,map-lucknow-ZAswHhae
+lucknow-ZAswHhae,WK,lucknow-ZAswHhae-55980,Charbagh,1,map-lucknow-ZAswHhae
+lucknow-ZAswHhae,WK,lucknow-ZAswHhae-59340,Charbagh,1,map-lucknow-ZAswHhae
+lucknow-ZAswHhae,WK,lucknow-ZAswHhae-60600,Charbagh,1,map-lucknow-ZAswHhae
+lucknow-ZAswHhae,WK,lucknow-ZAswHhae-61680,Charbagh,1,map-lucknow-ZAswHhae
+lucknow-ZAswHhae,WK,lucknow-ZAswHhae-63600,Charbagh,1,map-lucknow-ZAswHhae
+lucknow-ZAswHhae,WK,lucknow-ZAswHhae-66120,Charbagh,1,map-lucknow-ZAswHhae
+lucknow-ZAswHhae,WK,lucknow-ZAswHhae-69540,Charbagh,1,map-lucknow-ZAswHhae
+lucknow-ZAswHhae,WK,lucknow-ZAswHhae-74040,Charbagh,1,map-lucknow-ZAswHhae
+lucknow-ZAswHhae,WK,lucknow-ZAswHhae-75900,Charbagh,1,map-lucknow-ZAswHhae
+lucknow-ayEltyVK,WK,lucknow-ayEltyVK-35340,Gondwa Chauraha,0,map-lucknow-ayEltyVK
+lucknow-ayEltyVK,WK,lucknow-ayEltyVK-37560,Gondwa Chauraha,0,map-lucknow-ayEltyVK
+lucknow-ayEltyVK,WK,lucknow-ayEltyVK-59640,Gondwa Chauraha,0,map-lucknow-ayEltyVK
+lucknow-ayEltyVK,WK,lucknow-ayEltyVK-61620,Gondwa Chauraha,0,map-lucknow-ayEltyVK
+lucknow-fjYUyfxD,WK,lucknow-fjYUyfxD-22044,Kaiserbagh Bus Stand,1,
+lucknow-fjYUyfxD,WK,lucknow-fjYUyfxD-22644,Kaiserbagh Bus Stand,1,
+lucknow-fjYUyfxD,WK,lucknow-fjYUyfxD-23244,Kaiserbagh Bus Stand,1,
+lucknow-fjYUyfxD,WK,lucknow-fjYUyfxD-23844,Kaiserbagh Bus Stand,1,
+lucknow-fjYUyfxD,WK,lucknow-fjYUyfxD-24444,Kaiserbagh Bus Stand,1,
+lucknow-fjYUyfxD,WK,lucknow-fjYUyfxD-25044,Kaiserbagh Bus Stand,1,
+lucknow-fjYUyfxD,WK,lucknow-fjYUyfxD-25644,Kaiserbagh Bus Stand,1,
+lucknow-fjYUyfxD,WK,lucknow-fjYUyfxD-26244,Kaiserbagh Bus Stand,1,
+lucknow-fjYUyfxD,WK,lucknow-fjYUyfxD-26844,Kaiserbagh Bus Stand,1,
+lucknow-fjYUyfxD,WK,lucknow-fjYUyfxD-27444,Kaiserbagh Bus Stand,1,
+lucknow-fjYUyfxD,WK,lucknow-fjYUyfxD-28044,Kaiserbagh Bus Stand,1,
+lucknow-fjYUyfxD,WK,lucknow-fjYUyfxD-28644,Kaiserbagh Bus Stand,1,
+lucknow-fjYUyfxD,WK,lucknow-fjYUyfxD-29244,Kaiserbagh Bus Stand,1,
+lucknow-fjYUyfxD,WK,lucknow-fjYUyfxD-29844,Kaiserbagh Bus Stand,1,
+lucknow-fjYUyfxD,WK,lucknow-fjYUyfxD-30444,Kaiserbagh Bus Stand,1,
+lucknow-fjYUyfxD,WK,lucknow-fjYUyfxD-31044,Kaiserbagh Bus Stand,1,
+lucknow-fjYUyfxD,WK,lucknow-fjYUyfxD-31644,Kaiserbagh Bus Stand,1,
+lucknow-fjYUyfxD,WK,lucknow-fjYUyfxD-32244,Kaiserbagh Bus Stand,1,
+lucknow-fjYUyfxD,WK,lucknow-fjYUyfxD-32844,Kaiserbagh Bus Stand,1,
+lucknow-fjYUyfxD,WK,lucknow-fjYUyfxD-33444,Kaiserbagh Bus Stand,1,
+lucknow-fjYUyfxD,WK,lucknow-fjYUyfxD-34044,Kaiserbagh Bus Stand,1,
+lucknow-fjYUyfxD,WK,lucknow-fjYUyfxD-35244,Kaiserbagh Bus Stand,1,
+lucknow-fjYUyfxD,WK,lucknow-fjYUyfxD-35844,Kaiserbagh Bus Stand,1,
+lucknow-fjYUyfxD,WK,lucknow-fjYUyfxD-36444,Kaiserbagh Bus Stand,1,
+lucknow-fjYUyfxD,WK,lucknow-fjYUyfxD-37044,Kaiserbagh Bus Stand,1,
+lucknow-fjYUyfxD,WK,lucknow-fjYUyfxD-37644,Kaiserbagh Bus Stand,1,
+lucknow-fjYUyfxD,WK,lucknow-fjYUyfxD-38844,Kaiserbagh Bus Stand,1,
+lucknow-fjYUyfxD,WK,lucknow-fjYUyfxD-40044,Kaiserbagh Bus Stand,1,
+lucknow-fjYUyfxD,WK,lucknow-fjYUyfxD-41244,Kaiserbagh Bus Stand,1,
+lucknow-fjYUyfxD,WK,lucknow-fjYUyfxD-41844,Kaiserbagh Bus Stand,1,
+lucknow-fjYUyfxD,WK,lucknow-fjYUyfxD-42444,Kaiserbagh Bus Stand,1,
+lucknow-fjYUyfxD,WK,lucknow-fjYUyfxD-43044,Kaiserbagh Bus Stand,1,
+lucknow-fjYUyfxD,WK,lucknow-fjYUyfxD-43644,Kaiserbagh Bus Stand,1,
+lucknow-fjYUyfxD,WK,lucknow-fjYUyfxD-44244,Kaiserbagh Bus Stand,1,
+lucknow-fjYUyfxD,WK,lucknow-fjYUyfxD-44844,Kaiserbagh Bus Stand,1,
+lucknow-fjYUyfxD,WK,lucknow-fjYUyfxD-45444,Kaiserbagh Bus Stand,1,
+lucknow-fjYUyfxD,WK,lucknow-fjYUyfxD-46044,Kaiserbagh Bus Stand,1,
+lucknow-fjYUyfxD,WK,lucknow-fjYUyfxD-46644,Kaiserbagh Bus Stand,1,
+lucknow-fjYUyfxD,WK,lucknow-fjYUyfxD-47844,Kaiserbagh Bus Stand,1,
+lucknow-fjYUyfxD,WK,lucknow-fjYUyfxD-48444,Kaiserbagh Bus Stand,1,
+lucknow-fjYUyfxD,WK,lucknow-fjYUyfxD-49044,Kaiserbagh Bus Stand,1,
+lucknow-fjYUyfxD,WK,lucknow-fjYUyfxD-49644,Kaiserbagh Bus Stand,1,
+lucknow-fjYUyfxD,WK,lucknow-fjYUyfxD-50244,Kaiserbagh Bus Stand,1,
+lucknow-fjYUyfxD,WK,lucknow-fjYUyfxD-50844,Kaiserbagh Bus Stand,1,
+lucknow-fjYUyfxD,WK,lucknow-fjYUyfxD-52044,Kaiserbagh Bus Stand,1,
+lucknow-fjYUyfxD,WK,lucknow-fjYUyfxD-53244,Kaiserbagh Bus Stand,1,
+lucknow-fjYUyfxD,WK,lucknow-fjYUyfxD-53844,Kaiserbagh Bus Stand,1,
+lucknow-fjYUyfxD,WK,lucknow-fjYUyfxD-54444,Kaiserbagh Bus Stand,1,
+lucknow-fjYUyfxD,WK,lucknow-fjYUyfxD-55044,Kaiserbagh Bus Stand,1,
+lucknow-fjYUyfxD,WK,lucknow-fjYUyfxD-55644,Kaiserbagh Bus Stand,1,
+lucknow-fjYUyfxD,WK,lucknow-fjYUyfxD-56244,Kaiserbagh Bus Stand,1,
+lucknow-fjYUyfxD,WK,lucknow-fjYUyfxD-56844,Kaiserbagh Bus Stand,1,
+lucknow-fjYUyfxD,WK,lucknow-fjYUyfxD-57444,Kaiserbagh Bus Stand,1,
+lucknow-fjYUyfxD,WK,lucknow-fjYUyfxD-58044,Kaiserbagh Bus Stand,1,
+lucknow-fjYUyfxD,WK,lucknow-fjYUyfxD-58644,Kaiserbagh Bus Stand,1,
+lucknow-fjYUyfxD,WK,lucknow-fjYUyfxD-59244,Kaiserbagh Bus Stand,1,
+lucknow-fjYUyfxD,WK,lucknow-fjYUyfxD-59844,Kaiserbagh Bus Stand,1,
+lucknow-fjYUyfxD,WK,lucknow-fjYUyfxD-60444,Kaiserbagh Bus Stand,1,
+lucknow-fjYUyfxD,WK,lucknow-fjYUyfxD-61044,Kaiserbagh Bus Stand,1,
+lucknow-fjYUyfxD,WK,lucknow-fjYUyfxD-62244,Kaiserbagh Bus Stand,1,
+lucknow-fjYUyfxD,WK,lucknow-fjYUyfxD-63444,Kaiserbagh Bus Stand,1,
+lucknow-fjYUyfxD,WK,lucknow-fjYUyfxD-64044,Kaiserbagh Bus Stand,1,
+lucknow-fjYUyfxD,WK,lucknow-fjYUyfxD-65844,Kaiserbagh Bus Stand,1,
+lucknow-fjYUyfxD,WK,lucknow-fjYUyfxD-67644,Kaiserbagh Bus Stand,1,
+lucknow-fjYUyfxD,WK,lucknow-fjYUyfxD-68844,Kaiserbagh Bus Stand,1,
+lucknow-fjYUyfxD,WK,lucknow-fjYUyfxD-69444,Kaiserbagh Bus Stand,1,
+lucknow-fjYUyfxD,WK,lucknow-fjYUyfxD-70644,Kaiserbagh Bus Stand,1,
+lucknow-fjYUyfxD,WK,lucknow-fjYUyfxD-71244,Kaiserbagh Bus Stand,1,
+lucknow-fjYUyfxD,WK,lucknow-fjYUyfxD-73044,Kaiserbagh Bus Stand,1,
+lucknow-fjYUyfxD,WK,lucknow-fjYUyfxD-74244,Kaiserbagh Bus Stand,1,
+lucknow-fjYUyfxD,WK,lucknow-fjYUyfxD-74844,Kaiserbagh Bus Stand,1,
+lucknow-fjYUyfxD,WK,lucknow-fjYUyfxD-76044,Kaiserbagh Bus Stand,1,
+lucknow-fjYUyfxD,WK,lucknow-fjYUyfxD-76644,Kaiserbagh Bus Stand,1,
+lucknow-fjYUyfxD,WK,lucknow-fjYUyfxD-77844,Kaiserbagh Bus Stand,1,
+lucknow-fjYUyfxD,WK,lucknow-fjYUyfxD-78444,Kaiserbagh Bus Stand,1,
+lucknow-fjYUyfxD,WK,lucknow-fjYUyfxD-79644,Kaiserbagh Bus Stand,1,
+lucknow-fjYUyfxD,WK,lucknow-fjYUyfxD-80244,Kaiserbagh Bus Stand,1,
+lucknow-fjYUyfxD,WK,lucknow-fjYUyfxD-82044,Kaiserbagh Bus Stand,1,
+lucknow-gtkdEjjx,WK,lucknow-gtkdEjjx-23700,Rajni Khand,1,map-lucknow-gtkdEjjx
+lucknow-gtkdEjjx,WK,lucknow-gtkdEjjx-24720,Rajni Khand,1,map-lucknow-gtkdEjjx
+lucknow-gtkdEjjx,WK,lucknow-gtkdEjjx-26640,Rajni Khand,1,map-lucknow-gtkdEjjx
+lucknow-gtkdEjjx,WK,lucknow-gtkdEjjx-28140,Rajni Khand,1,map-lucknow-gtkdEjjx
+lucknow-gtkdEjjx,WK,lucknow-gtkdEjjx-30540,Rajni Khand,1,map-lucknow-gtkdEjjx
+lucknow-gtkdEjjx,WK,lucknow-gtkdEjjx-33480,Rajni Khand,1,map-lucknow-gtkdEjjx
+lucknow-gtkdEjjx,WK,lucknow-gtkdEjjx-34680,Rajni Khand,1,map-lucknow-gtkdEjjx
+lucknow-gtkdEjjx,WK,lucknow-gtkdEjjx-36300,Rajni Khand,1,map-lucknow-gtkdEjjx
+lucknow-gtkdEjjx,WK,lucknow-gtkdEjjx-38760,Rajni Khand,1,map-lucknow-gtkdEjjx
+lucknow-gtkdEjjx,WK,lucknow-gtkdEjjx-41100,Rajni Khand,1,map-lucknow-gtkdEjjx
+lucknow-gtkdEjjx,WK,lucknow-gtkdEjjx-44160,Rajni Khand,1,map-lucknow-gtkdEjjx
+lucknow-gtkdEjjx,WK,lucknow-gtkdEjjx-48480,Rajni Khand,1,map-lucknow-gtkdEjjx
+lucknow-gtkdEjjx,WK,lucknow-gtkdEjjx-51120,Rajni Khand,1,map-lucknow-gtkdEjjx
+lucknow-gtkdEjjx,WK,lucknow-gtkdEjjx-53100,Rajni Khand,1,map-lucknow-gtkdEjjx
+lucknow-gtkdEjjx,WK,lucknow-gtkdEjjx-55440,Rajni Khand,1,map-lucknow-gtkdEjjx
+lucknow-gtkdEjjx,WK,lucknow-gtkdEjjx-58800,Rajni Khand,1,map-lucknow-gtkdEjjx
+lucknow-gtkdEjjx,WK,lucknow-gtkdEjjx-60780,Rajni Khand,1,map-lucknow-gtkdEjjx
+lucknow-gtkdEjjx,WK,lucknow-gtkdEjjx-62940,Rajni Khand,1,map-lucknow-gtkdEjjx
+lucknow-gtkdEjjx,WK,lucknow-gtkdEjjx-66900,Rajni Khand,1,map-lucknow-gtkdEjjx
+lucknow-gtkdEjjx,WK,lucknow-gtkdEjjx-69960,Rajni Khand,1,map-lucknow-gtkdEjjx
+lucknow-gtkdEjjx,WK,lucknow-gtkdEjjx-74640,Rajni Khand,1,map-lucknow-gtkdEjjx
+lucknow-gtkdEjjx,WK,lucknow-gtkdEjjx-76620,Rajni Khand,1,map-lucknow-gtkdEjjx
+lucknow-hRaiKqcG,WK,lucknow-hRaiKqcG-28560,Engineering College,0,map-lucknow-hRaiKqcG
+lucknow-hRaiKqcG,WK,lucknow-hRaiKqcG-31260,Engineering College,0,map-lucknow-hRaiKqcG
+lucknow-hRaiKqcG,WK,lucknow-hRaiKqcG-33780,Engineering College,0,map-lucknow-hRaiKqcG
+lucknow-hRaiKqcG,WK,lucknow-hRaiKqcG-54900,Engineering College,0,map-lucknow-hRaiKqcG
+lucknow-jPopaTgA,WK,lucknow-jPopaTgA-24120,Engineering College,0,map-lucknow-jPopaTgA
+lucknow-jPopaTgA,WK,lucknow-jPopaTgA-47940,Engineering College,0,map-lucknow-jPopaTgA
+lucknow-jPopaTgA,WK,lucknow-jPopaTgA-49560,Engineering College,0,map-lucknow-jPopaTgA
+lucknow-jPopaTgA,WK,lucknow-jPopaTgA-63180,Engineering College,0,map-lucknow-jPopaTgA
+lucknow-jPopaTgA,WK,lucknow-jPopaTgA-65580,Engineering College,0,map-lucknow-jPopaTgA
+lucknow-jPopaTgA,WK,lucknow-jPopaTgA-69540,Engineering College,0,map-lucknow-jPopaTgA
+lucknow-jPopaTgA,WK,lucknow-jPopaTgA-70980,Engineering College,0,map-lucknow-jPopaTgA
+lucknow-jPopaTgA,WK,lucknow-jPopaTgA-72600,Engineering College,0,map-lucknow-jPopaTgA
+lucknow-jPopaTgA,WK,lucknow-jPopaTgA-73380,Engineering College,0,map-lucknow-jPopaTgA
+lucknow-jPopaTgA,WK,lucknow-jPopaTgA-76920,Engineering College,0,map-lucknow-jPopaTgA
+lucknow-joLhdJFW,WK,lucknow-joLhdJFW-29580,S G P G I,1,map-lucknow-joLhdJFW
+lucknow-joLhdJFW,WK,lucknow-joLhdJFW-33660,S G P G I,1,map-lucknow-joLhdJFW
+lucknow-joLhdJFW,WK,lucknow-joLhdJFW-40680,S G P G I,1,map-lucknow-joLhdJFW
+lucknow-joLhdJFW,WK,lucknow-joLhdJFW-46620,S G P G I,1,map-lucknow-joLhdJFW
+lucknow-joLhdJFW,WK,lucknow-joLhdJFW-49080,S G P G I,1,map-lucknow-joLhdJFW
+lucknow-joLhdJFW,WK,lucknow-joLhdJFW-51780,S G P G I,1,map-lucknow-joLhdJFW
+lucknow-joLhdJFW,WK,lucknow-joLhdJFW-55140,S G P G I,1,map-lucknow-joLhdJFW
+lucknow-nvhKxciC,WK,lucknow-nvhKxciC-20280,Mohanlalganj Bus Stand,0,map-lucknow-nvhKxciC
+lucknow-nvhKxciC,WK,lucknow-nvhKxciC-69120,Mohanlalganj Bus Stand,0,map-lucknow-nvhKxciC
+lucknow-plSywpxY,WK,lucknow-plSywpxY-27540,Ganga Ganj,0,map-lucknow-plSywpxY
+lucknow-plSywpxY,WK,lucknow-plSywpxY-30720,Ganga Ganj,0,map-lucknow-plSywpxY
+lucknow-plSywpxY,WK,lucknow-plSywpxY-36420,Ganga Ganj,0,map-lucknow-plSywpxY
+lucknow-plSywpxY,WK,lucknow-plSywpxY-48900,Ganga Ganj,0,map-lucknow-plSywpxY
+lucknow-plSywpxY,WK,lucknow-plSywpxY-51480,Ganga Ganj,0,map-lucknow-plSywpxY
+lucknow-plSywpxY,WK,lucknow-plSywpxY-54180,Ganga Ganj,0,map-lucknow-plSywpxY
+lucknow-qctAIDla,WK,lucknow-qctAIDla-21780,Behta,0,map-lucknow-qctAIDla
+lucknow-qctAIDla,WK,lucknow-qctAIDla-23280,Behta,0,map-lucknow-qctAIDla
+lucknow-qctAIDla,WK,lucknow-qctAIDla-27900,Behta,0,map-lucknow-qctAIDla
+lucknow-qctAIDla,WK,lucknow-qctAIDla-28560,Behta,0,map-lucknow-qctAIDla
+lucknow-qctAIDla,WK,lucknow-qctAIDla-30060,Behta,0,map-lucknow-qctAIDla
+lucknow-qctAIDla,WK,lucknow-qctAIDla-31800,Behta,0,map-lucknow-qctAIDla
+lucknow-qctAIDla,WK,lucknow-qctAIDla-34440,Behta,0,map-lucknow-qctAIDla
+lucknow-qctAIDla,WK,lucknow-qctAIDla-38100,Behta,0,map-lucknow-qctAIDla
+lucknow-qctAIDla,WK,lucknow-qctAIDla-41580,Behta,0,map-lucknow-qctAIDla
+lucknow-qctAIDla,WK,lucknow-qctAIDla-45060,Behta,0,map-lucknow-qctAIDla
+lucknow-qctAIDla,WK,lucknow-qctAIDla-48960,Behta,0,map-lucknow-qctAIDla
+lucknow-qctAIDla,WK,lucknow-qctAIDla-51720,Behta,0,map-lucknow-qctAIDla
+lucknow-qctAIDla,WK,lucknow-qctAIDla-56100,Behta,0,map-lucknow-qctAIDla
+lucknow-qctAIDla,WK,lucknow-qctAIDla-59400,Behta,0,map-lucknow-qctAIDla
+lucknow-qctAIDla,WK,lucknow-qctAIDla-60180,Behta,0,map-lucknow-qctAIDla
+lucknow-qctAIDla,WK,lucknow-qctAIDla-62040,Behta,0,map-lucknow-qctAIDla
+lucknow-qctAIDla,WK,lucknow-qctAIDla-64140,Behta,0,map-lucknow-qctAIDla
+lucknow-qctAIDla,WK,lucknow-qctAIDla-66000,Behta,0,map-lucknow-qctAIDla
+lucknow-qctAIDla,WK,lucknow-qctAIDla-67560,Behta,0,map-lucknow-qctAIDla
+lucknow-qctAIDla,WK,lucknow-qctAIDla-68580,Behta,0,map-lucknow-qctAIDla
+lucknow-uFlOxGCN,WK,lucknow-uFlOxGCN-24720,Bhayara Turn,0,map-lucknow-uFlOxGCN
+lucknow-uFlOxGCN,WK,lucknow-uFlOxGCN-25260,Bhayara Turn,0,map-lucknow-uFlOxGCN
+lucknow-uFlOxGCN,WK,lucknow-uFlOxGCN-30720,Bhayara Turn,0,map-lucknow-uFlOxGCN
+lucknow-uFlOxGCN,WK,lucknow-uFlOxGCN-33780,Bhayara Turn,0,map-lucknow-uFlOxGCN
+lucknow-uFlOxGCN,WK,lucknow-uFlOxGCN-37680,Bhayara Turn,0,map-lucknow-uFlOxGCN
+lucknow-uFlOxGCN,WK,lucknow-uFlOxGCN-41400,Bhayara Turn,0,map-lucknow-uFlOxGCN
+lucknow-uFlOxGCN,WK,lucknow-uFlOxGCN-45060,Bhayara Turn,0,map-lucknow-uFlOxGCN
+lucknow-uFlOxGCN,WK,lucknow-uFlOxGCN-49260,Bhayara Turn,0,map-lucknow-uFlOxGCN
+lucknow-uFlOxGCN,WK,lucknow-uFlOxGCN-50760,Bhayara Turn,0,map-lucknow-uFlOxGCN
+lucknow-uFlOxGCN,WK,lucknow-uFlOxGCN-55680,Bhayara Turn,0,map-lucknow-uFlOxGCN
+lucknow-uFlOxGCN,WK,lucknow-uFlOxGCN-58620,Bhayara Turn,0,map-lucknow-uFlOxGCN
+lucknow-uhajzgWh,WK,lucknow-uhajzgWh-38460,Bani,1,map-lucknow-uhajzgWh
+lucknow-uhajzgWh,WK,lucknow-uhajzgWh-40440,Bani,1,map-lucknow-uhajzgWh
+lucknow-uhajzgWh,WK,lucknow-uhajzgWh-45720,Bani,1,map-lucknow-uhajzgWh
+lucknow-uhajzgWh,WK,lucknow-uhajzgWh-62880,Bani,1,map-lucknow-uhajzgWh
+lucknow-utpYCJJW,WK,lucknow-utpYCJJW-27360,Kashiram Yojana,0,map-lucknow-utpYCJJW
+lucknow-utpYCJJW,WK,lucknow-utpYCJJW-30900,Kashiram Yojana,0,map-lucknow-utpYCJJW
+lucknow-utpYCJJW,WK,lucknow-utpYCJJW-37740,Kashiram Yojana,0,map-lucknow-utpYCJJW
+lucknow-utpYCJJW,WK,lucknow-utpYCJJW-51300,Kashiram Yojana,0,map-lucknow-utpYCJJW
+lucknow-vBkiiaGU,WK,lucknow-vBkiiaGU-21540,Industrial Area,0,map-lucknow-vBkiiaGU
+lucknow-vBkiiaGU,WK,lucknow-vBkiiaGU-21660,Industrial Area,0,map-lucknow-vBkiiaGU
+lucknow-vBkiiaGU,WK,lucknow-vBkiiaGU-24300,Industrial Area,0,map-lucknow-vBkiiaGU
+lucknow-vBkiiaGU,WK,lucknow-vBkiiaGU-69840,Industrial Area,0,map-lucknow-vBkiiaGU
+lucknow-vBkiiaGU,WK,lucknow-vBkiiaGU-73500,Industrial Area,0,map-lucknow-vBkiiaGU
+lucknow-vBkiiaGU,WK,lucknow-vBkiiaGU-76140,Industrial Area,0,map-lucknow-vBkiiaGU
+lucknow-vPJswBSr,WK,lucknow-vPJswBSr-23760,Sandila,0,
+lucknow-vPJswBSr,WK,lucknow-vPJswBSr-26040,Sandila,0,
+lucknow-vPJswBSr,WK,lucknow-vPJswBSr-27540,Sandila,0,
+lucknow-vPJswBSr,WK,lucknow-vPJswBSr-37260,Sandila,0,
+lucknow-vPJswBSr,WK,lucknow-vPJswBSr-40260,Sandila,0,
+lucknow-vPJswBSr,WK,lucknow-vPJswBSr-42540,Sandila,0,
+lucknow-vPJswBSr,WK,lucknow-vPJswBSr-44520,Sandila,0,
+lucknow-vPJswBSr,WK,lucknow-vPJswBSr-45840,Sandila,0,
+lucknow-vPJswBSr,WK,lucknow-vPJswBSr-46860,Sandila,0,
+lucknow-vPJswBSr,WK,lucknow-vPJswBSr-50160,Sandila,0,
+lucknow-vPJswBSr,WK,lucknow-vPJswBSr-61080,Sandila,0,
+lucknow-vPJswBSr,WK,lucknow-vPJswBSr-62280,Sandila,0,
+lucknow-vPJswBSr,WK,lucknow-vPJswBSr-65340,Sandila,0,
+lucknow-vPJswBSr,WK,lucknow-vPJswBSr-67320,Sandila,0,
+lucknow-vbJSewnm,WK,lucknow-vbJSewnm-23760,High Court Or Kamta Tiraha,0,map-lucknow-vbJSewnm
+lucknow-vbJSewnm,WK,lucknow-vbJSewnm-61800,High Court Or Kamta Tiraha,0,map-lucknow-vbJSewnm
+lucknow-vbJSewnm,WK,lucknow-vbJSewnm-63900,High Court Or Kamta Tiraha,0,map-lucknow-vbJSewnm
+lucknow-vbJSewnm,WK,lucknow-vbJSewnm-66420,High Court Or Kamta Tiraha,0,map-lucknow-vbJSewnm
+lucknow-vbJSewnm,WK,lucknow-vbJSewnm-74100,High Court Or Kamta Tiraha,0,map-lucknow-vbJSewnm
+lucknow-xLSoSSTS,WK,lucknow-xLSoSSTS-35460,Deva Sharif Mazar,0,map-lucknow-xLSoSSTS
+lucknow-xLSoSSTS,WK,lucknow-xLSoSSTS-40140,Deva Sharif Mazar,0,map-lucknow-xLSoSSTS
+lucknow-xLSoSSTS,WK,lucknow-xLSoSSTS-49920,Deva Sharif Mazar,0,map-lucknow-xLSoSSTS
+lucknow-xLSoSSTS,WK,lucknow-xLSoSSTS-55980,Deva Sharif Mazar,0,map-lucknow-xLSoSSTS
+lucknow-xLSoSSTS,WK,lucknow-xLSoSSTS-59340,Deva Sharif Mazar,0,map-lucknow-xLSoSSTS
+lucknow-xLSoSSTS,WK,lucknow-xLSoSSTS-62460,Deva Sharif Mazar,0,map-lucknow-xLSoSSTS
+lucknow-yuNpnzBa,WK,lucknow-yuNpnzBa-24180,Industrial Area,0,map-lucknow-yuNpnzBa
+lucknow-yuNpnzBa,WK,lucknow-yuNpnzBa-27960,Industrial Area,0,map-lucknow-yuNpnzBa
+lucknow-yuNpnzBa,WK,lucknow-yuNpnzBa-51060,Industrial Area,0,map-lucknow-yuNpnzBa
+lucknow-yuNpnzBa,WK,lucknow-yuNpnzBa-52620,Industrial Area,0,map-lucknow-yuNpnzBa
+lucknow-yuNpnzBa,WK,lucknow-yuNpnzBa-65880,Industrial Area,0,map-lucknow-yuNpnzBa
+lucknow-yuNpnzBa,WK,lucknow-yuNpnzBa-67800,Industrial Area,0,map-lucknow-yuNpnzBa
+lucknow-yuNpnzBa,WK,lucknow-yuNpnzBa-71280,Industrial Area,0,map-lucknow-yuNpnzBa
+lucknow-yuNpnzBa,WK,lucknow-yuNpnzBa-73860,Industrial Area,0,map-lucknow-yuNpnzBa
+lucknow-yuNpnzBa,WK,lucknow-yuNpnzBa-76080,Industrial Area,0,map-lucknow-yuNpnzBa
+lucknow-yuNpnzBa,WK,lucknow-yuNpnzBa-77280,Industrial Area,0,map-lucknow-yuNpnzBa

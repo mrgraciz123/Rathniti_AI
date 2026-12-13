@@ -23,6 +23,21 @@ from backend.main import app
 client = TestClient(app)
 
 
+def test_admin_key_missing_configuration_fails_closed(monkeypatch):
+    """Verify administrative endpoints fail closed (503) when ADMIN_API_KEY is unset."""
+    monkeypatch.delenv("ADMIN_API_KEY", raising=False)
+    res_no_hdr = client.post("/api/chalo/credentials", json={"client_id": "test"})
+    assert res_no_hdr.status_code == 503
+    assert "not configured" in res_no_hdr.json()["detail"].lower()
+
+    res_with_hdr = client.post(
+        "/api/chalo/credentials",
+        headers={"X-Admin-Key": "anything"},
+        json={"client_id": "test"},
+    )
+    assert res_with_hdr.status_code == 503
+
+
 def test_admin_key_authorization(monkeypatch):
     """1. Test admin authorization check when ADMIN_API_KEY is configured."""
     monkeypatch.setenv("ADMIN_API_KEY", "super_secret_admin_key_999")
@@ -167,17 +182,26 @@ def test_vehicle_mappings_data_classification():
         assert "UP-32-LN-" in m["registration_number"]
 
 
-def test_secret_redaction_in_api_responses():
+def test_secret_redaction_in_api_responses(monkeypatch):
     """6. Test that raw secrets and keys are never leaked in response payloads."""
-    cred_res = client.post("/api/chalo/credentials", json={
-        "client_id": "partner_client_id_public",
-        "client_secret": "ultra_secret_client_password_xyz",
-        "api_key": "secret_api_key_bearer_12345",
-    })
+    monkeypatch.setenv("ADMIN_API_KEY", "super_secret_admin_key_999")
+    cred_res = client.post(
+        "/api/chalo/credentials",
+        headers={"X-Admin-Key": "super_secret_admin_key_999"},
+        json={
+            "client_id": "partner_client_id_public",
+            "client_secret": "ultra_secret_client_password_xyz",
+            "api_key": "secret_api_key_bearer_12345",
+        },
+    )
     assert cred_res.status_code == 200
     res_str = json.dumps(cred_res.json())
     assert "ultra_secret_client_password_xyz" not in res_str
     assert "secret_api_key_bearer_12345" not in res_str
 
     # Reset
-    client.post("/api/chalo/credentials", json={"client_id": None, "api_key": None})
+    client.post(
+        "/api/chalo/credentials",
+        headers={"X-Admin-Key": "super_secret_admin_key_999"},
+        json={"client_id": None, "api_key": None},
+    )

@@ -1,0 +1,37 @@
+source,route_identifier,route_description,reason
+OFFICIAL_STATIC,502,Charbagh- Sikandarbagh- Nishatganj- Polytechnic- Kamta Bus Station,Published LCTSL route code not found in community GTFS routes.txt
+OFFICIAL_STATIC,801/801-E,Balaganj- Dubagga- Bhithauli- Polytechnic- New High Court-Virajkhand,Published LCTSL route code not found in community GTFS routes.txt
+OFFICIAL_STATIC,901,Charbagh-Awadh Hospital-Parag Dairy-Ashiyana-Azad Engineering College-Chandrawal,Published LCTSL route code not found in community GTFS routes.txt
+OFFICIAL_STATIC,1001,Ghantaghar Chowk-Malihabad-Sandila-Beniganj-Neemsar Mandir,Published LCTSL route code not found in community GTFS routes.txt
+OFFICIAL_STATIC,1201-E,Dubagga- Awadh Hospital- Telibagh- PGI- Sabha Kheda- Mohanlalganj,Published LCTSL route code not found in community GTFS routes.txt
+OFFICIAL_STATIC,PMI-01,Dubagga- Chowk- Parivartan Chowk- IT- Tedhi Puliya- Tikaitganj- Baddupur,Published LCTSL route code not found in community GTFS routes.txt
+OFFICIAL_STATIC,PMI-02,Dubagga- Awadh Hospital- Charbagh- Hazratganj- Ahimamau- Gosaiganj- Gangaganj,Published LCTSL route code not found in community GTFS routes.txt
+OFFICIAL_STATIC,PMI-03,AKTU- Engineering College- Charbagh- Cantt.- SGPGI,Published LCTSL route code not found in community GTFS routes.txt
+OFFICIAL_STATIC,PMI-03(A),AKTU- Engineering College- Charbagh- Cantt.- SGPGI- Shivgarh Resort,Published LCTSL route code not found in community GTFS routes.txt
+OFFICIAL_STATIC,PMI-05,Ghantaghar Chowk- Balaganj- Dubagga- Kakori- Malihabad- Rahimabad- Sandila,Published LCTSL route code not found in community GTFS routes.txt
+OFFICIAL_STATIC,PMI-06 (G),Ghantaghar Chowk- Balaganj- Sitapur Bypass- Jehta- Gauraiya- Maal- Godva,Published LCTSL route code not found in community GTFS routes.txt
+OFFICIAL_STATIC,PMI-07,Rajajipuram- Charbagh- Nishatganj- Polytechnic- Awadh Bus Station (Kamta)- Chinhat Turn- Dewa,Published LCTSL route code not found in community GTFS routes.txt
+OFFICIAL_STATIC,PMI-07(A),Rajajipuram- Charbagh- Mantri Awas- 1090- Lohia Hospital- Indira Gandhi Pratishthan- Awadh Bus Station (Kamta)- Chinhat Turn- Dewa,Published LCTSL route code not found in community GTFS routes.txt
+OFFICIAL_STATIC,PMI-08,Bani- Kati Baghiya- Scooter India- Awadh Hospital- Charbagh- Nishatganj- Engineering College,Published LCTSL route code not found in community GTFS routes.txt
+OFFICIAL_STATIC,PMI-11,Ghantaghar Chowk- Balaganj- Dubagga- Kasmandi Kala- Nabipanah- Maal,Published LCTSL route code not found in community GTFS routes.txt
+OFFICIAL_STATIC,PMI-12,Scooter India- Transport Nagar- Shaheedpath- Kamta,Published LCTSL route code not found in community GTFS routes.txt
+UNVERIFIED_COMMUNITY_GTFS,lucknow-CwpOedaA,5 | Sandila to Ghantaghar,Community GTFS route has no exact route-code match in official LCTSL timetable
+UNVERIFIED_COMMUNITY_GTFS,lucknow-GfpMWRYV,Kaiserbagh-Hardoi | Kaiserbagh Bus Stand to Hardoi,Community GTFS route has no exact route-code match in official LCTSL timetable
+UNVERIFIED_COMMUNITY_GTFS,lucknow-JqniiwhT,801 | Balaganj Chauraha to Viraj Khand Bus Terminus,Community GTFS route has no exact route-code match in official LCTSL timetable
+UNVERIFIED_COMMUNITY_GTFS,lucknow-KJtFpwGl,1201 E | Mohanlalganj Bus Stand to Dubagga Bus Depot,Community GTFS route has no exact route-code match in official LCTSL timetable
+UNVERIFIED_COMMUNITY_GTFS,lucknow-NXmbxcSn,2 | Ganga Ganj to Dubagga Bus Station,Community GTFS route has no exact route-code match in official LCTSL timetable
+UNVERIFIED_COMMUNITY_GTFS,lucknow-NkBAynzw,3 | S G P G I to A K T University,Community GTFS route has no exact route-code match in official LCTSL timetable
+UNVERIFIED_COMMUNITY_GTFS,lucknow-OomlmwRY,801 | Viraj Khand Bus Terminus to Balaganj Chauraha,Community GTFS route has no exact route-code match in official LCTSL timetable
+UNVERIFIED_COMMUNITY_GTFS,lucknow-QbGVIDcg,7 | Bhayara Turn to Rajajipuram Bus Terminal,Community GTFS route has no exact route-code match in official LCTSL timetable
+UNVERIFIED_COMMUNITY_GTFS,lucknow-RJBtcgZf,6 | Gondwa Chauraha to Ghantaghar,Community GTFS route has no exact route-code match in official LCTSL timetable
+UNVERIFIED_COMMUNITY_GTFS,lucknow-SPPQymoX,7 B | Deva Sharif Mazar to Rajajipuram Bus Terminal,Community GTFS route has no exact route-code match in official LCTSL timetable
+UNVERIFIED_COMMUNITY_GTFS,lucknow-ayEltyVK,6 | Ghantaghar to Gondwa Chauraha,Community GTFS route has no exact route-code match in official LCTSL timetable
+UNVERIFIED_COMMUNITY_GTFS,lucknow-fjYUyfxD,Hardoi-Kaiserbagh | Hardoi to Kaiserbagh Bus Stand,Community GTFS route has no exact route-code match in official LCTSL timetable
+UNVERIFIED_COMMUNITY_GTFS,lucknow-hRaiKqcG,8 | Bani to Engineering College,Community GTFS route has no exact route-code match in official LCTSL timetable
+UNVERIFIED_COMMUNITY_GTFS,lucknow-joLhdJFW,3 | A K T University to S G P G I,Community GTFS route has no exact route-code match in official LCTSL timetable
+UNVERIFIED_COMMUNITY_GTFS,lucknow-nvhKxciC,1201 E | Dubagga Bus Depot to Mohanlalganj Bus Stand,Community GTFS route has no exact route-code match in official LCTSL timetable
+UNVERIFIED_COMMUNITY_GTFS,lucknow-plSywpxY,2 | Dubagga Bus Station to Ganga Ganj,Community GTFS route has no exact route-code match in official LCTSL timetable
+UNVERIFIED_COMMUNITY_GTFS,lucknow-uFlOxGCN,7 | Rajajipuram Bus Terminal to Bhayara Turn,Community GTFS route has no exact route-code match in official LCTSL timetable
+UNVERIFIED_COMMUNITY_GTFS,lucknow-uhajzgWh,8 | Engineering College to Bani,Community GTFS route has no exact route-code match in official LCTSL timetable
+UNVERIFIED_COMMUNITY_GTFS,lucknow-vPJswBSr,5 | Ghantaghar to Sandila,Community GTFS route has no exact route-code match in official LCTSL timetable
+UNVERIFIED_COMMUNITY_GTFS,lucknow-xLSoSSTS,7 B | Rajajipuram Bus Terminal to Deva Sharif Mazar,Community GTFS route has no exact route-code match in official LCTSL timetable

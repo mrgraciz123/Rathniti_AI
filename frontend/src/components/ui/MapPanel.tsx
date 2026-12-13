@@ -1,8 +1,9 @@
 import { useEffect, useRef } from 'react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
-import type { Route, Vehicle, Stop } from '../../types';
+import type { Route, Vehicle, Stop, MultimodalJourneyLeg } from '../../types';
 import { escapeMapText, mapVehicleDisplayState } from '../../mapVehicleEligibility.mjs';
+import { buildJourneyLegDisplay } from '../../journeyMapGeometry.mjs';
 
 export interface MapMarkerPin {
   id: string;
@@ -17,6 +18,7 @@ interface MapPanelProps {
   vehicles?: Vehicle[];
   stops?: Stop[];
   customPins?: MapMarkerPin[];
+  journeyLegs?: MultimodalJourneyLeg[];
   selectedVehicleId?: string | null;
   onSelectVehicle?: (vehicleId: string) => void;
   onSelectStop?: (stop: Stop) => void;
@@ -34,6 +36,7 @@ export default function MapPanel({
   vehicles = [],
   stops = [],
   customPins = [],
+  journeyLegs = [],
   selectedVehicleId = null,
   onSelectVehicle,
   onSelectStop,
@@ -46,6 +49,7 @@ export default function MapPanel({
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<L.Map | null>(null);
   const routeLayerRef = useRef<L.LayerGroup | null>(null);
+  const journeyLayerRef = useRef<L.LayerGroup | null>(null);
   const vehicleLayerRef = useRef<L.LayerGroup | null>(null);
   const pinLayerRef = useRef<L.LayerGroup | null>(null);
 
@@ -66,6 +70,7 @@ export default function MapPanel({
     }).addTo(map);
 
     routeLayerRef.current = L.layerGroup().addTo(map);
+    journeyLayerRef.current = L.layerGroup().addTo(map);
     pinLayerRef.current = L.layerGroup().addTo(map);
     vehicleLayerRef.current = L.layerGroup().addTo(map);
     mapRef.current = map;
@@ -139,6 +144,33 @@ export default function MapPanel({
       circle.addTo(layer);
     });
   }, [routes, stops, onSelectStop]);
+
+  // Render selected multimodal journey legs and fit map bounds
+  useEffect(() => {
+    const layer = journeyLayerRef.current;
+    const map = mapRef.current;
+    if (!layer || !map) return;
+    layer.clearLayers();
+
+    const allPoints: [number, number][] = [];
+    journeyLegs.forEach((leg) => {
+      const display = buildJourneyLegDisplay(leg);
+      if (!display) return;
+      display.coords.forEach((pt: [number, number]) => allPoints.push(pt));
+      const poly = L.polyline(display.coords, {
+        color: display.color,
+        weight: display.weight,
+        opacity: display.opacity,
+        dashArray: display.dashArray || undefined,
+      });
+      poly.bindTooltip(escapeMapText(display.tooltip), { sticky: true });
+      poly.addTo(layer);
+    });
+
+    if (allPoints.length >= 2) {
+      map.fitBounds(L.latLngBounds(allPoints), { padding: [36, 36], maxZoom: 15 });
+    }
+  }, [journeyLegs]);
 
   // Render custom origin/destination pins
   useEffect(() => {

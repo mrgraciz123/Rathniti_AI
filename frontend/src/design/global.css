@@ -274,15 +274,19 @@ a {
 }
 
 .metric-card__value {
-  font-size: 1.55rem;
+  font-size: clamp(1.15rem, 1.45vw, 1.5rem);
   font-weight: 800;
   color: var(--navy);
-  line-height: 1.1;
+  line-height: 1.15;
   font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  min-width: 0;
 }
 
 .metric-card__value--mono {
   font-family: var(--font-mono);
+  font-size: clamp(1.02rem, 1.3vw, 1.35rem);
 }
 
 .metric-card__sub {

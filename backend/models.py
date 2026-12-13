@@ -266,6 +266,15 @@ class AllocationPlan(BaseModel):
     estimated_waiting_time_min: float
 
 
+class DemandForecastInput(BaseModel):
+    """Explicit ML demand forecast input contract for FleetOptimizer."""
+    route_id: str
+    horizon_min: int
+    predicted_demand: float
+    generated_at: str
+    source_provenance: str
+
+
 class OptimizationResult(BaseModel):
     before_avg_waiting_time_min: float
     after_avg_waiting_time_min: float
@@ -273,6 +282,12 @@ class OptimizationResult(BaseModel):
     total_emissions_saved_kg: float
     allocations: list[AllocationPlan]
     explanations: list[str]
+    current_allocation: dict[str, list[str]] = Field(default_factory=dict)
+    recommended_allocation: dict[str, list[str]] = Field(default_factory=dict)
+    constraints: list[str] = Field(default_factory=list)
+    objective_value: float = 0.0
+    optimization_status: str = "FEASIBLE"
+    demand_forecast_used: bool = False
     data_source: Literal["SIMULATED"] = "SIMULATED"
     timestamp: str
 

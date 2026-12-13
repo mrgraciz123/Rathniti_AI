@@ -1,0 +1,132 @@
+{
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failedRequests": [
+    "GET http://127.0.0.1:8000/api/health (net::ERR_ABORTED)",
+    "GET http://127.0.0.1:8000/api/health (net::ERR_ABORTED)",
+    "GET http://127.0.0.1:8000/api/health (net::ERR_ABORTED)",
+    "GET http://127.0.0.1:8000/api/health (net::ERR_ABORTED)",
+    "GET http://127.0.0.1:8000/api/health (net::ERR_ABORTED)",
+    "GET http://127.0.0.1:8000/api/health (net::ERR_ABORTED)",
+    "GET http://127.0.0.1:8000/api/health (net::ERR_ABORTED)",
+    "GET http://127.0.0.1:8000/api/health (net::ERR_ABORTED)",
+    "GET http://127.0.0.1:8000/api/health (net::ERR_ABORTED)",
+    "GET http://127.0.0.1:8000/api/health (net::ERR_ABORTED)",
+    "GET http://127.0.0.1:8000/api/health (net::ERR_ABORTED)",
+    "GET http://127.0.0.1:8000/api/health (net::ERR_ABORTED)",
+    "GET http://127.0.0.1:8000/api/health (net::ERR_ABORTED)"
+  ],
+  "unexpectedHttpErrors": [],
+  "expectedHttpStatuses": [],
+  "timings": {
+    "initialLoadMs": 592,
+    "journeyPlanMs": 109
+  },
+  "responsive": [
+    {
+      "name": "small-mobile",
+      "width": 360,
+      "height": 800,
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "overflow": false,
+      "screen": "Safar Home"
+    },
+    {
+      "name": "mobile",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "overflow": false,
+      "screen": "Safar Home"
+    },
+    {
+      "name": "large-mobile",
+      "width": 430,
+      "height": 932,
+      "scrollWidth": 430,
+      "innerWidth": 430,
+      "overflow": false,
+      "screen": "Safar Home"
+    },
+    {
+      "name": "tablet",
+      "width": 768,
+      "height": 1024,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "overflow": false,
+      "screen": "Safar Home"
+    },
+    {
+      "name": "laptop",
+      "width": 1024,
+      "height": 768,
+      "scrollWidth": 1024,
+      "innerWidth": 1024,
+      "overflow": false,
+      "screen": "Safar Home"
+    },
+    {
+      "name": "desktop",
+      "width": 1366,
+      "height": 768,
+      "scrollWidth": 1366,
+      "innerWidth": 1366,
+      "overflow": false,
+      "screen": "Safar Home"
+    },
+    {
+      "name": "large-desktop",
+      "width": 1920,
+      "height": 1080,
+      "scrollWidth": 1920,
+      "innerWidth": 1920,
+      "overflow": false,
+      "screen": "Safar Home"
+    }
+  ],
+  "accessibility": {
+    "headings": [
+      "H1",
+      "H2",
+      "H3",
+      "H3"
+    ],
+    "inputs": [
+      {
+        "id": "jp-origin",
+        "hasLabel": true
+      },
+      {
+        "id": "jp-dest",
+        "hasLabel": true
+      },
+      {
+        "id": "jp-dep",
+        "hasLabel": true
+      },
+      {
+        "id": "jp-walk",
+        "hasLabel": true
+      },
+      {
+        "id": "jp-tx",
+        "hasLabel": true
+      },
+      {
+        "id": "jp-scenario",
+        "hasLabel": true
+      }
+    ],
+    "mapAria": {
+      "role": null,
+      "ariaLabel": null
+    },
+    "navTiming": {
+      "domContentLoadedMs": 67,
+      "loadEventEndMs": 68
+    }
+  }
+}

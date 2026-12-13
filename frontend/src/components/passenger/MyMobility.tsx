@@ -27,7 +27,6 @@ export default function MyMobility({
 }: MyMobilityProps) {
   const [feedbackCategory, setFeedbackCategory] = useState<'CROWDING' | 'DELAY' | 'SUGGESTION'>('CROWDING');
   const [feedbackComment, setFeedbackComment] = useState('');
-  const [feedbackSubmitted, setFeedbackSubmitted] = useState(false);
 
   const handleRemoveSavedRoute = (routeId: string) => {
     onUpdateSavedData({
@@ -37,12 +36,7 @@ export default function MyMobility({
 
   const handleFeedbackSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!feedbackComment.trim()) return;
-    setFeedbackSubmitted(true);
-    setTimeout(() => {
-      setFeedbackComment('');
-      setFeedbackSubmitted(false);
-    }, 4000);
+    // Disabled until a backend feedback persistence endpoint is implemented.
   };
 
   return (
@@ -241,61 +235,64 @@ export default function MyMobility({
           <div className="ui-card">
             <SectionHeader
               title="Commuter Feedback"
-              subtitle="Report crowding, delays, or route suggestions (local prototype form)"
-              action={<MessageSquare size={16} style={{ color: 'var(--nawabi-green)' }} />}
+              subtitle="Backend feedback submission endpoint is not yet connected"
+              action={<StatusBadge tone="neutral">UNAVAILABLE</StatusBadge>}
             />
 
-            {feedbackSubmitted ? (
-              <div className="alert alert--success" role="alert">
-                Feedback recorded locally for prototype evaluation. Thank you.
+            <div className="alert alert--info" role="status" style={{ marginBottom: 12 }}>
+              <div>
+                <strong>Submission Disabled:</strong> No backend feedback persistence API is currently connected. Feedback is not saved or transmitted.
               </div>
-            ) : (
-              <form
-                onSubmit={handleFeedbackSubmit}
-                style={{ display: 'flex', flexDirection: 'column', gap: 12, maxWidth: 720 }}
-              >
-                <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-                  {(
-                    [
-                      ['CROWDING', 'Overcrowded Bus'],
-                      ['DELAY', 'Service Delay'],
-                      ['SUGGESTION', 'Route Suggestion'],
-                    ] as const
-                  ).map(([key, label]) => (
-                    <button
-                      key={key}
-                      type="button"
-                      className={`chip ${feedbackCategory === key ? 'active' : ''}`}
-                      onClick={() => setFeedbackCategory(key)}
-                    >
-                      {label}
-                    </button>
-                  ))}
-                </div>
+            </div>
 
-                <div className="field-group">
-                  <label className="field-label" htmlFor="commuter-feedback">Details</label>
-                  <textarea
-                    id="commuter-feedback"
-                    className="ui-textarea"
-                    rows={3}
-                    placeholder="Describe stop, corridor, and time of observation…"
-                    value={feedbackComment}
-                    onChange={(e) => setFeedbackComment(e.target.value)}
-                  />
-                </div>
-
-                <div>
+            <form
+              onSubmit={handleFeedbackSubmit}
+              style={{ display: 'flex', flexDirection: 'column', gap: 12, maxWidth: 720, opacity: 0.65 }}
+            >
+              <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                {(
+                  [
+                    ['CROWDING', 'Overcrowded Bus'],
+                    ['DELAY', 'Service Delay'],
+                    ['SUGGESTION', 'Route Suggestion'],
+                  ] as const
+                ).map(([key, label]) => (
                   <button
-                    type="submit"
-                    className="btn btn-primary"
-                    disabled={!feedbackComment.trim()}
+                    key={key}
+                    type="button"
+                    className={`chip ${feedbackCategory === key ? 'active' : ''}`}
+                    onClick={() => setFeedbackCategory(key)}
+                    disabled
                   >
-                    Submit Feedback
+                    {label}
                   </button>
-                </div>
-              </form>
-            )}
+                ))}
+              </div>
+
+              <div className="field-group">
+                <label className="field-label" htmlFor="commuter-feedback">Details</label>
+                <textarea
+                  id="commuter-feedback"
+                  className="ui-textarea"
+                  rows={3}
+                  placeholder="Feedback submission disabled until backend endpoint is available"
+                  value={feedbackComment}
+                  onChange={(e) => setFeedbackComment(e.target.value)}
+                  disabled
+                />
+              </div>
+
+              <div>
+                <button
+                  type="submit"
+                  className="btn btn-primary"
+                  disabled
+                  title="Feedback persistence backend endpoint not yet implemented"
+                >
+                  <MessageSquare size={14} /> Submit Feedback (Unavailable)
+                </button>
+              </div>
+            </form>
           </div>
         </div>
       </ContentGrid>

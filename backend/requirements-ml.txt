@@ -1,0 +1,13 @@
+# Rathniti AI — Local ML Dependencies (Zero-Budget / Open-Source)
+# Install inside .venv only:
+#   .venv\Scripts\Activate.ps1
+#   pip install -r backend\requirements-ml.txt
+
+numpy
+pandas
+matplotlib
+seaborn
+scikit-learn
+xgboost
+joblib
+jupyter

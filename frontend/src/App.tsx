@@ -17,6 +17,8 @@ import type {
   ServiceAlert,
   AlertsResponse,
   UserSavedData,
+  SyncNotification,
+  MultimodalJourneyCandidate,
 } from './types';
 import {
   Home,
@@ -57,7 +59,6 @@ import DemandAnalytics from './components/DemandAnalytics';
 import Sustainability from './components/operator/Sustainability';
 import DataSources from './components/operator/DataSources';
 import HowItWorks from './components/operator/HowItWorks';
-import type { SyncNotification } from './components/ChaloIntegrationCard';
 
 type AppRole = 'passenger' | 'operator';
 type OperatorTab =
@@ -92,6 +93,7 @@ export default function App() {
   const [healthData, setHealthData] = useState<HealthResponse | null>(null);
   const [lastChecked, setLastChecked] = useState<string>('Never');
   const [vehiclesUnavailable, setVehiclesUnavailable] = useState<boolean>(false);
+  const [apiError, setApiError] = useState<string | null>(null);
 
   // Mobility Data
   const [vehicles, setVehicles] = useState<Vehicle[]>([]);
@@ -107,6 +109,7 @@ export default function App() {
   const [selectedVehicleId, setSelectedVehicleId] = useState<string | null>(null);
   const [plannerOrigin, setPlannerOrigin] = useState<string>('Charbagh Station');
   const [plannerDestination, setPlannerDestination] = useState<string>('Munshi Pulia');
+  const [plannedJourneys, setPlannedJourneys] = useState<MultimodalJourneyCandidate[]>([]);
 
   const [savedData, setSavedData] = useState<UserSavedData>(() => {
     try {
@@ -161,10 +164,12 @@ export default function App() {
       const data: HealthResponse = await res.json();
       setHealthData(data);
       setConnectionState('connected');
+      setApiError(null);
       setLastChecked(new Date().toLocaleTimeString());
-    } catch {
+    } catch (err: unknown) {
       setConnectionState('disconnected');
       setHealthData(null);
+      setApiError(err instanceof Error ? `Backend unreachable: ${err.message}` : 'Unable to reach backend API.');
       setLastChecked(new Date().toLocaleTimeString());
     }
   }, []);
@@ -178,12 +183,13 @@ export default function App() {
         setVehiclesUnavailable(true);
         return;
       }
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      if (!res.ok) throw new Error(`Vehicles API returned HTTP ${res.status}`);
       const data: FleetResponse = await res.json();
       setVehicles(data.vehicles || []);
       setVehiclesUnavailable(false);
-    } catch {
+    } catch (err: unknown) {
       setVehiclesUnavailable(true);
+      setApiError(err instanceof Error ? err.message : 'Failed to load vehicle fleet.');
     } finally {
       setIsFleetLoading(false);
     }
@@ -192,70 +198,79 @@ export default function App() {
   const fetchRoutes = useCallback(async () => {
     try {
       const res = await fetch(`${API_BASE_URL}/api/routes`);
-      if (!res.ok) {
+      if (res.status === 503) {
         setRoutes([]);
         return;
       }
+      if (!res.ok) throw new Error(`Routes API returned HTTP ${res.status}`);
       const data: RouteListResponse = await res.json();
       setRoutes(data.routes || []);
-    } catch {
+    } catch (err: unknown) {
       setRoutes([]);
+      setApiError(err instanceof Error ? err.message : 'Failed to load routes.');
     }
   }, []);
 
   const fetchDemand = useCallback(async (peak: boolean) => {
     try {
       const res = await fetch(`${API_BASE_URL}/api/demand?is_peak=${peak}`);
-      if (!res.ok) {
+      if (res.status === 503) {
         setDemandList([]);
         return;
       }
+      if (!res.ok) throw new Error(`Demand API returned HTTP ${res.status}`);
       const data: DemandResponse = await res.json();
       setDemandList(data.routes_demand || []);
-    } catch {
+    } catch (err: unknown) {
       setDemandList([]);
+      setApiError(err instanceof Error ? err.message : 'Failed to load demand data.');
     }
   }, []);
 
   const fetchChaloStatus = useCallback(async () => {
     try {
       const res = await fetch(`${API_BASE_URL}/api/chalo/status`);
-      if (!res.ok) return;
+      if (res.status === 403 || res.status === 503) return;
+      if (!res.ok) throw new Error(`Provider status API returned HTTP ${res.status}`);
       const data: ChaloStatus = await res.json();
       setChaloStatus(data);
-    } catch {
-      // Non-fatal
+    } catch (err: unknown) {
+      setApiError(err instanceof Error ? err.message : 'Failed to load provider status.');
     }
   }, []);
 
   const fetchNearby = useCallback(async () => {
     try {
       const res = await fetch(`${API_BASE_URL}/api/passenger/nearby`);
-      if (!res.ok) {
+      if (res.status === 503) {
         setNearbyStops([]);
         setNearbyBuses([]);
         return;
       }
+      if (!res.ok) throw new Error(`Nearby API returned HTTP ${res.status}`);
       const data: NearbyResponse = await res.json();
       setNearbyStops(data.nearby_stops || []);
       setNearbyBuses(data.nearby_buses || []);
-    } catch {
+    } catch (err: unknown) {
       setNearbyStops([]);
       setNearbyBuses([]);
+      setApiError(err instanceof Error ? err.message : 'Failed to load nearby stops.');
     }
   }, []);
 
   const fetchAlerts = useCallback(async () => {
     try {
       const res = await fetch(`${API_BASE_URL}/api/passenger/alerts`);
-      if (!res.ok) {
+      if (res.status === 503) {
         setAlerts([]);
         return;
       }
+      if (!res.ok) throw new Error(`Alerts API returned HTTP ${res.status}`);
       const data: AlertsResponse = await res.json();
       setAlerts(data.alerts || []);
-    } catch {
+    } catch (err: unknown) {
       setAlerts([]);
+      setApiError(err instanceof Error ? err.message : 'Failed to load alerts.');
     }
   }, []);
 
@@ -264,14 +279,16 @@ export default function App() {
     setApplySuccessMessage(null);
     try {
       const res = await fetch(`${API_BASE_URL}/api/optimize?is_peak=${peak}`, { method: 'POST' });
-      if (!res.ok) {
+      if (res.status === 503) {
         setOptimizationResult(null);
         return;
       }
+      if (!res.ok) throw new Error(`Optimization API returned HTTP ${res.status}`);
       const data: OptimizationResult = await res.json();
       setOptimizationResult(data);
-    } catch {
+    } catch (err: unknown) {
       setOptimizationResult(null);
+      setApiError(err instanceof Error ? err.message : 'Failed to run optimization.');
     } finally {
       setIsOptimizing(false);
     }
@@ -283,10 +300,16 @@ export default function App() {
       const res = await fetch(`${API_BASE_URL}/api/optimize/apply?is_peak=${isPeak}`, {
         method: 'POST',
       });
-      if (!res.ok) return;
+      if (res.status === 403) {
+        setApiError('Demo mode is read-only: applying optimization assignments is disabled.');
+        return;
+      }
+      if (!res.ok) throw new Error(`Apply plan failed with HTTP ${res.status}`);
       setApplySuccessMessage('Advisory assignments applied to local SQLite simulation fleet.');
       await fetchVehicles();
       await fetchNearby();
+    } catch (err: unknown) {
+      setApiError(err instanceof Error ? err.message : 'Failed to apply optimization plan.');
     } finally {
       setIsApplying(false);
     }
@@ -297,12 +320,16 @@ export default function App() {
       const res = await fetch(`${API_BASE_URL}/api/chalo/provider?provider=${provider}`, {
         method: 'POST',
       });
-      if (!res.ok) return;
+      if (res.status === 403) {
+        setSyncNotification({ type: 'error', text: 'Demo mode is read-only: switching providers is disabled.' });
+        return;
+      }
+      if (!res.ok) throw new Error(`Provider switch failed with HTTP ${res.status}`);
       const data: ChaloStatus = await res.json();
       setChaloStatus(data);
       setSyncNotification(null);
-    } catch {
-      // Non-fatal
+    } catch (err: unknown) {
+      setSyncNotification({ type: 'error', text: err instanceof Error ? err.message : 'Failed to switch provider.' });
     }
   }, []);
 
@@ -341,25 +368,30 @@ export default function App() {
   const handleStepSimulation = useCallback(async () => {
     try {
       const res = await fetch(`${API_BASE_URL}/api/simulation/tick`, { method: 'POST' });
-      if (!res.ok) return;
+      if (!res.ok) throw new Error(`Simulation tick failed with HTTP ${res.status}`);
       const data: FleetResponse = await res.json();
       setVehicles(data.vehicles || []);
       fetchNearby();
-    } catch {
-      // Non-fatal
+    } catch (err: unknown) {
+      setIsSimulating(false);
+      setApiError(err instanceof Error ? err.message : 'Simulation step failed.');
     }
   }, [fetchNearby]);
 
   const handleResetFleet = useCallback(async () => {
     try {
       const res = await fetch(`${API_BASE_URL}/api/vehicles/reset`, { method: 'POST' });
-      if (!res.ok) return;
+      if (res.status === 403) {
+        setApiError('Demo mode is read-only: resetting the fleet is disabled.');
+        return;
+      }
+      if (!res.ok) throw new Error(`Fleet reset failed with HTTP ${res.status}`);
       const data: FleetResponse = await res.json();
       setVehicles(data.vehicles || []);
       setApplySuccessMessage(null);
       fetchNearby();
-    } catch {
-      // Non-fatal
+    } catch (err: unknown) {
+      setApiError(err instanceof Error ? err.message : 'Failed to reset fleet.');
     }
   }, [fetchNearby]);
 
@@ -371,35 +403,55 @@ export default function App() {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(updates),
         });
-        if (!res.ok) return;
+        if (res.status === 403) {
+          setApiError('Demo mode is read-only: editing vehicles is disabled.');
+          return;
+        }
+        if (!res.ok) throw new Error(`Vehicle update failed with HTTP ${res.status}`);
         await fetchVehicles();
         await fetchNearby();
-      } catch {
-        // Non-fatal
+      } catch (err: unknown) {
+        setApiError(err instanceof Error ? err.message : 'Failed to update vehicle.');
       }
     },
     [fetchVehicles, fetchNearby]
   );
 
   useEffect(() => {
-    checkHealth();
-    fetchVehicles();
-    fetchRoutes();
-    fetchDemand(true);
-    fetchChaloStatus();
-    fetchNearby();
-    fetchAlerts();
-    handleRunOptimization(true);
+    let active = true;
+    void Promise.resolve().then(() => {
+      if (!active) return;
+      checkHealth();
+      fetchVehicles();
+      fetchRoutes();
+      fetchDemand(true);
+      fetchNearby();
+      fetchAlerts();
+      handleRunOptimization(true);
+    });
+    return () => {
+      active = false;
+    };
   }, [
     checkHealth,
     fetchVehicles,
     fetchRoutes,
     fetchDemand,
-    fetchChaloStatus,
     fetchNearby,
     fetchAlerts,
     handleRunOptimization,
   ]);
+
+  useEffect(() => {
+    if (!healthData || healthData.mode === 'demo') return;
+    let active = true;
+    void Promise.resolve().then(() => {
+      if (active) fetchChaloStatus();
+    });
+    return () => {
+      active = false;
+    };
+  }, [healthData, fetchChaloStatus]);
 
   useEffect(() => {
     if (!isSimulating) return;
@@ -409,14 +461,15 @@ export default function App() {
     return () => clearInterval(interval);
   }, [isSimulating, handleStepSimulation]);
 
-  const productionView = !healthData || healthData.mode === 'production';
+  const isDemoMode = healthData?.mode === 'demo';
+  const productionView = healthData?.mode === 'production';
   const simulationAvailable = Boolean(healthData && healthData.mode !== 'production' && !vehiclesUnavailable);
 
   const passengerNavItems = [
     { key: 'home', label: 'Home', icon: <Home size={17} /> },
     { key: 'explore', label: 'Explore', icon: <Compass size={17} /> },
     { key: 'plan', label: 'Journey Plan', icon: <RouteIcon size={17} /> },
-    { key: 'track', label: 'Live Track', icon: <Radio size={17} /> },
+    { key: 'track', label: 'Track Bus', icon: <Radio size={17} /> },
     {
       key: 'mobility',
       label: 'Meri Sawari',
@@ -429,7 +482,7 @@ export default function App() {
   const operatorNavItems = [
     { key: 'overview', label: 'Overview', icon: <LayoutDashboard size={17} /> },
     { key: 'map', label: 'Network Map', icon: <MapIcon size={17} /> },
-    { key: 'fleet', label: 'Live Fleet', icon: <Bus size={17} /> },
+    { key: 'fleet', label: 'Simulated Fleet', icon: <Bus size={17} /> },
     { key: 'optimization', label: 'Optimisation', icon: <Zap size={17} /> },
     { key: 'analytics', label: 'Route Analytics', icon: <BarChart3 size={17} /> },
     { key: 'sustainability', label: 'Sustainability', icon: <Leaf size={17} /> },
@@ -533,8 +586,8 @@ export default function App() {
             <div>
               <div className="sidebar-identity__title">Lucknow Transit Network</div>
               <p className="sidebar-identity__meta">
-                Bus • Metro • Walk<br />
-                Multimodal Mobility
+                Public Bus Corridors<br />
+                Planning &amp; Optimization
               </p>
             </div>
           </div>
@@ -622,18 +675,52 @@ export default function App() {
                   Live Feed: {healthData?.provider_connected ? 'Connected' : 'Unavailable'}
                 </StatusBadge>
                 <StatusBadge tone={simulationAvailable ? 'gold' : 'neutral'}>
-                  Simulation: {simulationAvailable ? 'Available (SIMULATED)' : 'Disabled in Production'}
+                  Simulation: {simulationAvailable ? (isDemoMode ? 'Read-Only Demo (SIMULATED)' : 'Available (SIMULATED)') : 'Disabled in Production'}
                 </StatusBadge>
                 <span>
-                  {productionView
-                    ? 'No authorized live transport provider is connected; synthetic data is isolated.'
-                    : 'Development mode active: vehicle positions and ETAs are SIMULATED.'}
+                  {connectionState === 'disconnected'
+                    ? 'Backend API connection failed; check network or server configuration.'
+                    : productionView
+                      ? 'No authorized live transport provider is connected; synthetic data is isolated.'
+                      : isDemoMode
+                        ? 'Demo mode active (read-only): vehicle positions and ETAs are SIMULATED.'
+                        : 'Development mode active: vehicle positions and ETAs are SIMULATED.'}
                 </span>
               </div>
               <span className="mono" style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
                 Checked {lastChecked}
               </span>
             </div>
+
+            {(connectionState === 'disconnected' || apiError) && (
+              <div
+                className="alert alert--error"
+                role="alert"
+                style={{
+                  margin: '10px auto 0',
+                  width: 'calc(100% - (var(--gutter-desktop) * 2))',
+                  maxWidth: 'calc(var(--max-content-width) - (var(--gutter-desktop) * 2))',
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  gap: 12,
+                }}
+              >
+                <span>{apiError || 'Unable to connect to the Rathniti backend API.'}</span>
+                <button
+                  type="button"
+                  className="btn btn-secondary btn-sm"
+                  onClick={() => {
+                    setApiError(null);
+                    checkHealth();
+                    fetchVehicles();
+                    fetchRoutes();
+                  }}
+                >
+                  Retry
+                </button>
+              </div>
+            )}
           </div>
 
           {appRole === 'passenger' && (
@@ -656,6 +743,7 @@ export default function App() {
                     setPassengerTab('plan');
                   }}
                   isProduction={productionView}
+                  isDemoMode={isDemoMode}
                 />
               )}
 
@@ -684,6 +772,9 @@ export default function App() {
                   }}
                   onSaveRoute={toggleSaveRoute}
                   isRouteSaved={isRouteSaved}
+                  onJourneyPlanned={(journey) =>
+                    setPlannedJourneys((prev) => [journey, ...prev.filter((x) => x.journey_id !== journey.journey_id)].slice(0, 10))
+                  }
                   isProduction={productionView}
                 />
               )}
@@ -716,7 +807,9 @@ export default function App() {
                 />
               )}
 
-              {passengerTab === 'harit' && <HaritSafar />}
+              {passengerTab === 'harit' && (
+                <HaritSafar plannedJourneys={plannedJourneys} isProduction={productionView} />
+              )}
             </>
           )}
 
@@ -728,11 +821,14 @@ export default function App() {
                   routes={routes}
                   demandList={demandList}
                   alerts={alerts}
+                  optimizationResult={optimizationResult}
+                  onNavigateTab={(tab) => setOperatorTab(tab)}
                   isSimulating={isSimulating}
                   onToggleAutoSim={() => setIsSimulating(!isSimulating)}
                   onStepSimulation={handleStepSimulation}
                   onResetFleet={handleResetFleet}
                   isProduction={productionView}
+                  isDemoMode={isDemoMode}
                 />
               )}
 
@@ -769,6 +865,7 @@ export default function App() {
                   onRefresh={fetchVehicles}
                   isLoading={isFleetLoading}
                   isProduction={productionView}
+                  isDemoMode={isDemoMode}
                 />
               )}
 
@@ -787,6 +884,7 @@ export default function App() {
                   }}
                   applySuccessMessage={applySuccessMessage}
                   isProduction={productionView}
+                  isDemoMode={isDemoMode}
                 />
               )}
 
@@ -815,6 +913,7 @@ export default function App() {
                   isSyncing={isSyncing}
                   syncNotification={syncNotification}
                   isProduction={productionView}
+                  isDemoMode={isDemoMode}
                 />
               )}
 
@@ -824,7 +923,7 @@ export default function App() {
         </main>
 
         <footer className="app-footer">
-          <span>Rathniti AI — Nawabi Modernism Urban Mobility Interface</span>
+          <span>Rathniti AI — Urban Public Transport Planning &amp; Fleet Optimization</span>
           <span>Map data &copy; OpenStreetMap contributors · Simulated data explicitly labelled</span>
         </footer>
       </div>

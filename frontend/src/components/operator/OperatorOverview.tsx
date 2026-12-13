@@ -38,6 +38,7 @@ interface OperatorOverviewProps {
   onStepSimulation: () => void;
   onResetFleet: () => void;
   isProduction?: boolean;
+  isDemoMode?: boolean;
 }
 
 export default function OperatorOverview({
@@ -52,11 +53,15 @@ export default function OperatorOverview({
   onStepSimulation,
   onResetFleet,
   isProduction = false,
+  isDemoMode = false,
 }: OperatorOverviewProps) {
   const [selectedVehicleId, setSelectedVehicleId] = useState<string | null>(null);
   const [corridorFilter, setCorridorFilter] = useState<string>('ALL');
 
   const inTransit = vehicles.filter((v) => v.status === 'IN_TRANSIT').length;
+  const stoppedCount = vehicles.filter((v) => v.status === 'STOPPED').length;
+  const idleCount = vehicles.filter((v) => v.status === 'IDLE').length;
+  const maintenanceCount = vehicles.filter((v) => v.status === 'MAINTENANCE').length;
   const visibleRoutes = useMemo(
     () => (corridorFilter === 'ALL' ? routes : routes.filter((r) => r.route_id === corridorFilter)),
     [routes, corridorFilter]
@@ -73,7 +78,7 @@ export default function OperatorOverview({
       <PageHeader
         title="Sanchaalan —"
         accentTitle="Fleet Operations"
-        subtitle="Operational summary, live corridor health, and system performance"
+        subtitle="Operational summary, simulated corridor status, and system performance"
         showArchitecture
         actions={
           !isProduction ? (
@@ -89,8 +94,14 @@ export default function OperatorOverview({
               <button type="button" className="btn btn-secondary btn-sm" onClick={onStepSimulation}>
                 <StepForward size={13} /> Step
               </button>
-              <button type="button" className="btn btn-ghost btn-sm" onClick={onResetFleet}>
-                <RotateCcw size={13} /> Reset
+              <button
+                type="button"
+                className="btn btn-ghost btn-sm"
+                onClick={onResetFleet}
+                disabled={isDemoMode}
+                title={isDemoMode ? 'Disabled in read-only demo mode' : 'Reset simulated fleet'}
+              >
+                <RotateCcw size={13} /> {isDemoMode ? 'Reset (Demo Read-Only)' : 'Reset'}
               </button>
             </>
           ) : (
@@ -103,9 +114,9 @@ export default function OperatorOverview({
       <ContentGrid>
         <div className="col-span-3">
           <MetricCard
-            label="Total Fleet"
-            value={isProduction ? '—' : vehicles.length}
-            sub={isProduction ? 'Provider disconnected' : 'SIMULATED units'}
+            label="Total Fleet (SIMULATED)"
+            value={isProduction ? '—' : `${vehicles.length} units`}
+            sub={isProduction ? 'Provider disconnected' : 'Synthetic demo fleet'}
             icon={<Bus size={16} />}
             accentColor="#527D8A"
             mono
@@ -113,9 +124,9 @@ export default function OperatorOverview({
         </div>
         <div className="col-span-3">
           <MetricCard
-            label="Active Routes"
-            value={isProduction ? '—' : routes.length}
-            sub={isProduction ? 'No route service available' : 'Monitored corridors'}
+            label="Active Routes (Bus)"
+            value={isProduction ? '—' : `${routes.length} routes`}
+            sub={isProduction ? 'No route service available' : 'SIMULATED corridors'}
             icon={<RouteIcon size={16} />}
             accentColor="#315B46"
             mono
@@ -123,9 +134,13 @@ export default function OperatorOverview({
         </div>
         <div className="col-span-3">
           <MetricCard
-            label="Network Health"
+            label="In-Transit Ratio (SIMULATED)"
             value={isProduction || vehicles.length === 0 ? '—' : `${inTransit}/${vehicles.length}`}
-            sub={isProduction ? 'Status unavailable' : 'Units in transit'}
+            sub={
+              isProduction
+                ? 'Status unavailable'
+                : `${inTransit} transit · ${stoppedCount} stopped · ${idleCount} idle · ${maintenanceCount} maint`
+            }
             icon={<Activity size={16} />}
             accentColor="#E58A27"
             mono
@@ -133,8 +148,8 @@ export default function OperatorOverview({
         </div>
         <div className="col-span-3">
           <MetricCard
-            label="Service Alerts"
-            value={alerts.length}
+            label="Service Alerts (SIMULATED)"
+            value={`${alerts.length}`}
             sub={alerts.length > 0 ? alerts[0].corridor : 'No active disruptions'}
             icon={<AlertTriangle size={16} />}
             accentColor="#B69A6A"
@@ -142,6 +157,17 @@ export default function OperatorOverview({
           />
         </div>
       </ContentGrid>
+
+      {!isProduction && (
+        <div className="alert alert--info" role="status">
+          <div>
+            <strong>Simulation Scope (Not Live Citywide Operations):</strong>{' '}
+            {isDemoMode
+              ? 'Demo mode is read-only. Step and Auto-Advance compute simulated positions in memory without persisting to SQLite; Reset is disabled.'
+              : 'Showing simulated fleet units and corridor demand. All metrics are explicitly tagged SIMULATED.'}
+          </div>
+        </div>
+      )}
 
       {/* Row 2: 8:4 Split — Network Map Card (8 cols) + Operational Insights & Corridor Status (4 cols) */}
       <ContentGrid>

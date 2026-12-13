@@ -20,6 +20,7 @@ import {
   MetricCard,
   StatusBadge,
   EmptyState,
+  ErrorState,
 } from './ui/LayoutPrimitives';
 
 interface DemandAnalyticsProps {
@@ -71,6 +72,8 @@ export default function DemandAnalytics({
   isProduction = false,
 }: DemandAnalyticsProps) {
   const [catalog, setCatalog] = useState<DemoCatalogResponse | null>(null);
+  const [catalogLoading, setCatalogLoading] = useState<boolean>(false);
+  const [catalogError, setCatalogError] = useState<string | null>(null);
   const [selectedRouteId, setSelectedRouteId] = useState<string>('');
   const [selectedStopId, setSelectedStopId] = useState<string>('');
   const [selectedTimestamp, setSelectedTimestamp] = useState<string>('');
@@ -79,11 +82,22 @@ export default function DemandAnalytics({
   const [isForecasting, setIsForecasting] = useState<boolean>(false);
 
   useEffect(() => {
-    if (isProduction) return;
+    if (isProduction) {
+      return;
+    }
     let active = true;
-    fetch(`${API_BASE_URL}/ml/demo-catalog`)
-      .then((res) => (res.ok ? res.json() : Promise.reject(new Error(`HTTP ${res.status}`))))
-      .then((data: DemoCatalogResponse) => {
+    void (async () => {
+      await Promise.resolve();
+      if (!active) return;
+      setCatalogLoading(true);
+      setCatalogError(null);
+      try {
+        const res = await fetch(`${API_BASE_URL}/ml/demo-catalog`);
+        if (!res.ok) {
+          const errBody = await res.json().catch(() => ({}));
+          throw new Error(errBody.detail || errBody.message || `ML catalog API returned HTTP ${res.status}`);
+        }
+        const data: DemoCatalogResponse = await res.json();
         if (!active) return;
         setCatalog(data);
         if (data.routes.length > 0) {
@@ -95,17 +109,22 @@ export default function DemandAnalytics({
         if (data.timestamps.length > 0) {
           setSelectedTimestamp(data.timestamps[0]);
         }
-      })
-      .catch(() => {
-        if (active) setCatalog(null);
-      });
+      } catch (err: unknown) {
+        if (!active) return;
+        setCatalog(null);
+        setCatalogError(err instanceof Error ? err.message : 'Unable to reach ML Forecast Service.');
+      } finally {
+        if (active) setCatalogLoading(false);
+      }
+    })();
     return () => {
       active = false;
     };
   }, [isProduction]);
 
+  const activeCatalog = isProduction ? null : catalog;
   const currentStops =
-    catalog?.routes.find((r) => r.route_id === selectedRouteId)?.stops ?? [];
+    activeCatalog?.routes.find((r) => r.route_id === selectedRouteId)?.stops ?? [];
 
   const handleRouteChange = (nextRouteId: string) => {
     setSelectedRouteId(nextRouteId);
@@ -145,12 +164,12 @@ export default function DemandAnalytics({
   const activeDemandList = isProduction ? [] : demandList;
 
   const demandChartData = activeDemandList.map((d) => {
-    const assignedBuses = vehicles.filter((v) => v.route_id === d.route_id && v.status !== 'IDLE').length;
-    const busCount = Math.max(assignedBuses, d.route_id === 'ROUTE-LKO-101' ? 2 : 1);
+    const assignedVehicles = vehicles.filter((v) => v.route_id === d.route_id && v.status !== 'IDLE' && v.status !== 'MAINTENANCE');
+    const assignedCapacity = assignedVehicles.reduce((sum, v) => sum + (v.capacity || 0), 0);
     return {
       corridor: d.route_id.replace('ROUTE-LKO-', 'C-'),
       demand: d.hourly_passenger_demand,
-      capacity: busCount * 65,
+      capacity: assignedCapacity,
     };
   });
 
@@ -186,14 +205,25 @@ export default function DemandAnalytics({
               action={<StatusBadge tone="gold">SIMULATED · HISTORICAL REPLAY</StatusBadge>}
             />
 
-            {isProduction || !catalog ? (
+            {isProduction ? (
               <EmptyState
-                title={isProduction ? 'ML Replay Disabled in Production Mode' : 'Connecting to ML Forecast Service…'}
-                description={
-                  isProduction
-                    ? 'Simulated demand replay is quarantined when RATHNITI_ENV=production.'
-                    : 'Ensure the backend API is running in demo or development mode.'
-                }
+                title="ML Replay Disabled in Production Mode"
+                description="Simulated demand replay is quarantined when RATHNITI_ENV=production."
+              />
+            ) : catalogLoading ? (
+              <EmptyState
+                title="Loading ML Forecast Catalog…"
+                description="Fetching historical simulated routes, stops, and replay timestamps."
+              />
+            ) : catalogError ? (
+              <ErrorState
+                title="ML Forecast Service Unavailable"
+                description={catalogError}
+              />
+            ) : !catalog || catalog.routes.length === 0 ? (
+              <EmptyState
+                title="No Historical Replay Data Available"
+                description="The ML catalog returned zero simulated routes or replay timestamps."
               />
             ) : (
               <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
@@ -206,10 +236,11 @@ export default function DemandAnalytics({
                   }}
                 >
                   <div>
-                    <label style={{ display: 'block', fontSize: 12, opacity: 0.78, marginBottom: 4 }}>
+                    <label htmlFor="ml-route-select" style={{ display: 'block', fontSize: 12, opacity: 0.78, marginBottom: 4 }}>
                       Simulated Transport Route
                     </label>
                     <select
+                      id="ml-route-select"
                       className="ui-input"
                       value={selectedRouteId}
                       onChange={(e) => handleRouteChange(e.target.value)}
@@ -224,10 +255,11 @@ export default function DemandAnalytics({
                   </div>
 
                   <div>
-                    <label style={{ display: 'block', fontSize: 12, opacity: 0.78, marginBottom: 4 }}>
+                    <label htmlFor="ml-stop-select" style={{ display: 'block', fontSize: 12, opacity: 0.78, marginBottom: 4 }}>
                       Bus Stop
                     </label>
                     <select
+                      id="ml-stop-select"
                       className="ui-input"
                       value={selectedStopId}
                       onChange={(e) => {
@@ -245,10 +277,11 @@ export default function DemandAnalytics({
                   </div>
 
                   <div>
-                    <label style={{ display: 'block', fontSize: 12, opacity: 0.78, marginBottom: 4 }}>
+                    <label htmlFor="ml-ts-select" style={{ display: 'block', fontSize: 12, opacity: 0.78, marginBottom: 4 }}>
                       Historical Simulation Timestamp
                     </label>
                     <select
+                      id="ml-ts-select"
                       className="ui-input"
                       value={selectedTimestamp}
                       onChange={(e) => {

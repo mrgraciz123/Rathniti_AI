@@ -32,6 +32,7 @@ interface PassengerHomeProps {
   onNavigateTab: (tab: 'home' | 'explore' | 'plan' | 'track' | 'mobility' | 'harit') => void;
   onQuickPlan: (origin: string, destination: string) => void;
   isProduction?: boolean;
+  isDemoMode?: boolean;
 }
 
 export default function PassengerHome({
@@ -44,6 +45,7 @@ export default function PassengerHome({
   onNavigateTab,
   onQuickPlan,
   isProduction = false,
+  isDemoMode = false,
 }: PassengerHomeProps) {
   const [sourceQuery, setSourceQuery] = useState('');
   const [destQuery, setDestQuery] = useState('');
@@ -74,7 +76,7 @@ export default function PassengerHome({
       <PageHeader
         title="Lucknow"
         accentTitle="Transit Home"
-        subtitle="Plan multimodal journeys across bus, metro, and walking corridors"
+        subtitle="Simulation-first Lucknow multimodal bus & metro explorer (SIMULATED)"
         showArchitecture
       />
 
@@ -84,7 +86,7 @@ export default function PassengerHome({
           <MetricCard
             label="Nearby Stops"
             value={isProduction ? '—' : nearbyStops.length}
-            sub={isProduction ? 'Verified stops unavailable' : 'Walkable within 800 m'}
+            sub={isProduction ? 'Verified stops unavailable' : 'Simulated corridor stops'}
             icon={<MapPin size={16} />}
             accentColor="#527D8A"
             mono
@@ -204,17 +206,18 @@ export default function PassengerHome({
                 Quick corridors:
               </span>
               {[
-                ['Charbagh Station', 'Munshi Pulia'],
-                ['Hazratganj Square', 'Ekana Stadium'],
-                ['Alambagh Terminal', 'Engineering College'],
-              ].map(([orig, dest]) => (
+                { label: 'Charbagh → Munshi Pulia', orig: 'Charbagh Station', dest: 'Munshi Pulia' },
+                { label: 'Airport Metro → Ekana (Multimodal)', orig: 'CCS Airport Metro', dest: 'Ekana Stadium' },
+                { label: 'Hazratganj → Ekana Stadium', orig: 'Hazratganj Square', dest: 'Ekana Stadium' },
+                { label: 'Alambagh → Engg. College', orig: 'Alambagh Terminal', dest: 'Engineering College' },
+              ].map((preset) => (
                 <button
-                  key={`${orig}-${dest}`}
+                  key={`${preset.orig}-${preset.dest}`}
                   type="button"
                   className="chip"
-                  onClick={() => handlePresetSelect(orig, dest)}
+                  onClick={() => handlePresetSelect(preset.orig, preset.dest)}
                 >
-                  {orig.split(' ')[0]} → {dest.split(' ')[0]}
+                  {preset.label}
                 </button>
               ))}
             </div>
@@ -235,7 +238,7 @@ export default function PassengerHome({
                 <StatusBadge tone="navy">Lucknow</StatusBadge>
                 <span>
                   {routes.length > 0
-                    ? `${routes.length} transit corridors · ${vehicles.length} vehicles`
+                    ? `${routes.length} simulated bus corridors · ${vehicles.length} simulated vehicles`
                     : 'Verified live routes unavailable · OpenStreetMap base active'}
                 </span>
               </div>
@@ -303,7 +306,7 @@ export default function PassengerHome({
                         >
                           {bus.vehicle_id}
                         </span>
-                        <StatusBadge tone="gold">SIM</StatusBadge>
+                        <StatusBadge tone="gold">SIMULATED</StatusBadge>
                       </div>
                       <div style={{ fontSize: '0.76rem', color: 'var(--text-secondary)', marginTop: 2 }}>
                         {bus.route_name.split(':')[0]} · {(bus.distance_m / 1000).toFixed(1)} km
@@ -375,7 +378,7 @@ export default function PassengerHome({
             )}
           </div>
 
-          <WeatherPanel />
+          <WeatherPanel enabled={!isProduction && !isDemoMode} isDemoMode={isDemoMode} />
         </div>
       </ContentGrid>
     </PageContainer>

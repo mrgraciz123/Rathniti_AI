@@ -1,0 +1,44 @@
+{
+  "provenance": "UNVERIFIED",
+  "sha256_verified_against_readme": true,
+  "sha256": "f74c0d8082f9ef0207002ccc2dbeae29fcf686d859b7b8c7bcf315978eb2336c",
+  "missing_required_files": [],
+  "counts": {
+    "agencies": 2,
+    "agency_names": [
+      "DIGITAL BUS",
+      "LCTSL"
+    ],
+    "routes": 32,
+    "stops": 707,
+    "trips": 444,
+    "stop_times": 14058
+  },
+  "uniqueness": {
+    "unique_route_ids": true,
+    "unique_stop_ids": true,
+    "unique_trip_ids": true
+  },
+  "coordinate_check": {
+    "bounds": {
+      "min_lat": 26.6,
+      "max_lat": 27.2,
+      "min_lon": 80.7,
+      "max_lon": 81.3
+    },
+    "invalid_coordinate_stops": 52
+  },
+  "sequence_check": {
+    "non_increasing_stop_sequence_rows": 0
+  },
+  "time_format_check": {
+    "invalid_arrival_times": 0,
+    "invalid_departure_times": 0
+  },
+  "referential_integrity": {
+    "orphan_trip_route_ids": 0,
+    "orphan_stop_time_trip_ids": 0,
+    "orphan_stop_time_stop_ids": 0
+  },
+  "all_checks_passed": false
+}

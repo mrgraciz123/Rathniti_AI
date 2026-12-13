@@ -19,6 +19,7 @@ interface LiveFleetProps {
   onRefresh: () => void;
   isLoading: boolean;
   isProduction?: boolean;
+  isDemoMode?: boolean;
 }
 
 export default function LiveFleet({
@@ -28,13 +29,24 @@ export default function LiveFleet({
   onRefresh,
   isLoading,
   isProduction = false,
+  isDemoMode = false,
 }: LiveFleetProps) {
   const [selectedVehicleId, setSelectedVehicleId] = useState<string | null>(
     vehicles[0]?.vehicle_id || null
   );
+  const [statusFilter, setStatusFilter] = useState<'ALL' | Vehicle['status']>('ALL');
+  const [searchQuery, setSearchQuery] = useState('');
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editRoute, setEditRoute] = useState('');
   const [editStatus, setEditStatus] = useState<Vehicle['status']>('IN_TRANSIT');
+
+  const filteredVehicles = vehicles.filter((v) => {
+    const matchesStatus = statusFilter === 'ALL' || v.status === statusFilter;
+    const q = searchQuery.trim().toLowerCase();
+    const matchesQuery =
+      !q || v.vehicle_id.toLowerCase().includes(q) || v.route_id.toLowerCase().includes(q);
+    return matchesStatus && matchesQuery;
+  });
 
   const selectedVehicle = vehicles.find((v) => v.vehicle_id === selectedVehicleId) || null;
 
@@ -66,7 +78,7 @@ export default function LiveFleet({
   return (
     <PageContainer>
       <PageHeader
-        title="Live Fleet & Dispatch"
+        title={isProduction ? 'Live Fleet & Dispatch' : 'Simulated Fleet Registry'}
         subtitle="Select any vehicle row to inspect its map position and provenance"
         actions={
           <button
@@ -81,6 +93,17 @@ export default function LiveFleet({
         }
       />
 
+      <div className="alert alert--info" role="status">
+        <div>
+          <strong>Live GPS Unavailable:</strong>{' '}
+          {isProduction
+            ? 'Authorized provider GPS feed is disconnected.'
+            : isDemoMode
+              ? 'All vehicle coordinates and speeds below are SIMULATED. Vehicle editing is disabled in read-only demo mode.'
+              : 'All vehicle coordinates and speeds below are SIMULATED (no real onboard OBD/GPS telemetry).'}
+        </div>
+      </div>
+
       {/* 7:5 Split: Vehicle Table (7 cols) | Map + Detail Panel (5 cols) */}
       <ContentGrid>
         <div className="col-span-7">
@@ -90,14 +113,44 @@ export default function LiveFleet({
               subtitle={
                 isProduction
                   ? 'Live vehicle telemetry unavailable until authorized provider connects'
-                  : `${vehicles.length} vehicles in SQLite registry`
+                  : isDemoMode
+                    ? `${filteredVehicles.length} of ${vehicles.length} simulated vehicles (demo mode is read-only)`
+                    : `${filteredVehicles.length} of ${vehicles.length} simulated vehicles in local SQLite registry`
               }
             />
 
-            {vehicles.length === 0 ? (
+            {!isProduction && vehicles.length > 0 && (
+              <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center', marginBottom: 12 }}>
+                <input
+                  type="text"
+                  className="ui-input"
+                  style={{ maxWidth: 190, padding: '6px 10px', fontSize: '0.8rem' }}
+                  placeholder="Filter ID or route…"
+                  aria-label="Filter vehicles by ID or route"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                />
+                {(['ALL', 'IN_TRANSIT', 'STOPPED', 'IDLE', 'MAINTENANCE'] as const).map((st) => (
+                  <button
+                    key={st}
+                    type="button"
+                    className={`chip ${statusFilter === st ? 'active' : ''}`}
+                    onClick={() => setStatusFilter(st)}
+                  >
+                    {st}
+                  </button>
+                ))}
+              </div>
+            )}
+
+            {filteredVehicles.length === 0 ? (
               <EmptyState
-                title="No Fleet Records"
-                description="Vehicle records are unavailable in production mode without a verified live feed."
+                title={vehicles.length === 0 ? 'No Fleet Records' : 'No Matching Vehicles'}
+                description={
+                  vehicles.length === 0
+                    ? 'Vehicle records are unavailable in production mode without a verified live feed.'
+                    : 'Clear the status chip or search filter to view all simulated vehicles.'
+                }
               />
             ) : (
               <DataTable>
@@ -106,13 +159,14 @@ export default function LiveFleet({
                     <th>Vehicle ID</th>
                     <th>Status</th>
                     <th>Route</th>
+                    <th>Cap</th>
                     <th>Last Updated</th>
                     <th>Source</th>
                     <th>Dispatch</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {vehicles.map((v) => {
+                  {filteredVehicles.map((v) => {
                     const isEditing = editingId === v.vehicle_id;
                     const isSelected = selectedVehicleId === v.vehicle_id;
                     return (
@@ -156,6 +210,7 @@ export default function LiveFleet({
                             <span className="mono">{v.route_id}</span>
                           )}
                         </td>
+                        <td className="mono">{v.capacity} pax</td>
                         <td className="mono" style={{ fontSize: '0.74rem', color: 'var(--text-secondary)' }}>
                           {v.last_updated ? new Date(v.last_updated).toLocaleTimeString() : '—'}
                         </td>
@@ -189,8 +244,10 @@ export default function LiveFleet({
                               type="button"
                               className="btn btn-secondary btn-sm"
                               onClick={() => startEdit(v)}
+                              disabled={isDemoMode}
+                              title={isDemoMode ? 'Disabled in read-only demo mode' : 'Edit simulated vehicle'}
                             >
-                              <Edit3 size={12} /> Edit
+                              <Edit3 size={12} /> {isDemoMode ? 'Read-Only' : 'Edit'}
                             </button>
                           )}
                         </td>

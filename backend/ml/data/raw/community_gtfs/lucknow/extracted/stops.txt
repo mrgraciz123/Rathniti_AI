@@ -1,0 +1,708 @@
+stop_id,stop_name,stop_lat,stop_lon
+lucknow-103,Moti Neem Chauraha,26.8927,80.755
+lucknow-160,Chappan Chauraha,26.8185,80.939
+lucknow-170,Mohan Turn,26.9264,80.7115
+lucknow-178,Junab Gangj,26.6659,80.8084
+lucknow-239,Banthra Tiraha,26.699,80.8324
+lucknow-240,Daroga Kheda,26.7217,80.8462
+lucknow-266,Kati Bagiya,26.659,80.8035
+lucknow-300,1090 Chauraha,26.8513,80.9666
+lucknow-353,Sadar Turn,26.82027,80.929312
+lucknow-356,Gola Kuwa,26.8838,80.7846
+lucknow-40,Lal Kurti,26.8029,80.9366
+lucknow-452,Kkc,26.8316,80.9319
+lucknow-453,Kkc,26.833253,80.931861
+lucknow-454,Kkc,26.833361,80.931838
+lucknow-94,Mahmood Nagar Dhal,26.9094,80.738
+lucknow-ABAmmwxm,Matiyari Chauraha,26.880812,81.039706
+lucknow-ABSNypMV,Skarpio Club,26.947388,80.989544
+lucknow-AFWenpIC,Suda Office,26.808152,81.010032
+lucknow-AKClySnI,Awadh Hospital,26.802252,80.895531
+lucknow-AOkZmvZp,Integral University,26.958159,80.99777
+lucknow-ARhUxmmG,Fhul Tara Chowk,26.992542,80.800374
+lucknow-ATZkXymG,Bharawan Chawraha,27.155862,80.702876
+lucknow-AYoKXEfq,Nagar Nigam,26.884002,80.944344
+lucknow-AgoSXlwb,Mill Area Police Chowki,26.840902,80.893611
+lucknow-AjAaiNrJ,Saint Marry,26.923902,80.969032
+lucknow-AnNANBMQ,Pt Deen Dayal Upadhyaya,26.742169,80.951436
+lucknow-ApqNrDMa,Vishwanath Mahavidyalaya Newada,27.117681,80.743015
+lucknow-AuSkdQhl,Tiloyian Kala Petrol Pump,27.03768,80.536448
+lucknow-AvRPzMed,Balamau,27.158678,80.340529
+lucknow-BFEBaSYk,Kalli Petrol Pump,26.725879,80.96095
+lucknow-BMXttrbH,Barethi,26.968633,81.121661
+lucknow-BNmKQOyd,Balu Adda,26.854208,80.965661
+lucknow-BSexhQwz,Lekhraj,26.870703,80.973478
+lucknow-BSzVdimp,Dubagga Bus Depot,26.880145,80.847339
+lucknow-BWcHRObp,Chattur Khera,27.196416,80.605251
+lucknow-BXCicANH,Gokhale Marg,26.858565,80.953462
+lucknow-BaHIvcTV,Awadh College Gate,26.792172,80.890632
+lucknow-BiIvgilK,Sharda Nahar,26.779662,81.055801
+lucknow-BjKWqRkk,Ayushman Hospital Or Maharishi Vidya Mandir,26.930882,80.925618
+lucknow-BrHWtnIt,Kathauta Chauraha,26.865119,81.024464
+lucknow-BsQcEeAc,Vivekanand Hospital,26.872803,80.94138
+lucknow-BtcQBWHg,Jehta,26.918666,80.840014
+lucknow-BwkmYPbQ,HIgh Court Or Surendra Nagar,26.873601,81.011313
+lucknow-ByRXGSFq,Burlington Chauraha,26.84056,80.937104
+lucknow-ByUipKCa,Gauriya,26.997454,80.782565
+lucknow-CBiIoOnp,Saitha Chowk,26.911358,80.851727
+lucknow-CFMwnBkd,Utharatia,26.768355,80.945407
+lucknow-CGCvJjPa,Azad Vihar,26.71108,80.8396
+lucknow-CMKlVEyN,Aravali Turn,26.872813,80.990449
+lucknow-COqolnWS,Rahimabad,26.979848,80.599305
+lucknow-CQgFVusm,Tahsinganj,26.871333,80.899854
+lucknow-CUBxpyEJ,Ruchi Khand,26.783064,80.935871
+lucknow-CXbIjSRh,Kalli Bazaar,26.732221,80.957034
+lucknow-CZbMEqdF,Kalli Petrol Pump,26.725972,80.960724
+lucknow-CcWQhmoz,Manoj Pandey Chauraha,26.854077,80.994707
+lucknow-Cfhmhgzn,Home Guard Office,26.83005,81.01227
+lucknow-CmddgqQu,Balamau,27.158844,80.340816
+lucknow-CmswdEav,Sikandarbagh Chauraha,26.85529,80.951742
+lucknow-CrZLWHBG,Delhi Public School 2,26.821645,81.012805
+lucknow-CsMbWfHH,Sector C,26.887928,80.939181
+lucknow-CxkRLPlt,Dubagga Chauraha,26.874407,80.864872
+lucknow-CylxVnXS,1090 Chauraha,26.850611,80.965153
+lucknow-DTwUdtmS,M C Saxena College,26.905019,80.860877
+lucknow-DcsuzDUm,Awadh Hospital,26.802238,80.895886
+lucknow-ECTYRjjo,Chandra Sweet House,26.904892,80.955631
+lucknow-ECbSIGBA,Brindavan Vihar Turn,26.69077,80.979696
+lucknow-EErOLZRO,I T Chauraha,26.871047,80.940926
+lucknow-EKqGmzxi,Mawaiya,26.75574,80.948953
+lucknow-EWiunmuI,Mahmood Nagar,26.909502,80.738022
+lucknow-EodjzEZJ,Dubagga Bus Station,26.878557,80.84784
+lucknow-EqlMQnaq,Singar Nagar,26.804775,80.897345
+lucknow-EvqHhxNH,Gokhale Marg,26.858529,80.953563
+lucknow-ExnTWqic,Lohia Nagar Chauraha,26.897979,80.95515
+lucknow-FAObqJZX,Kamta Tiraha,26.873798,81.014952
+lucknow-FBURNGLB,Gola Kuwa,26.884,80.7847
+lucknow-FDGnKMzg,Wireless Chauraha,26.877867,80.958109
+lucknow-FNPsIVYA,Bagia No 3,26.77368,80.879948
+lucknow-FOTeLFoG,Jalamau,26.995674,80.586786
+lucknow-FOWhFrEB,Dr Kheda,26.825484,80.867935
+lucknow-FRECZSZt,Banthra Chauraha,26.684061,80.823907
+lucknow-FSLoAWwD,Nizam Pur,26.853534,81.048163
+lucknow-FgilIYoQ,Amethi,26.751739,81.149363
+lucknow-FhbPkSnI,Akanksha Parishar,26.91824,80.947742
+lucknow-FkAwmabH,Barethi,26.968598,81.121703
+lucknow-GFgpePfH,Lekhraj,26.870815,80.973434
+lucknow-GHglbqdr,G P O,26.845123,80.944684
+lucknow-GMjYIGQz,Gopramau Chauraha,26.970284,80.807165
+lucknow-GQSOzrzy,Sachivalaya Colony,26.845925,80.887711
+lucknow-GjxnldHy,Pnb Turn,26.894005,80.963516
+lucknow-GvRQHfLm,Shankar Chauraha,26.847907,80.993577
+lucknow-HETwiXxG,Heinemann Chauraha,26.851617,81.020924
+lucknow-HPMKJelm,M I S Chauraha,26.846373,80.883639
+lucknow-HRYudcDX,Rahim Nagar,26.884182,80.95974
+lucknow-HfctHFcb,Mulayam Chauraha,26.930219,80.945143
+lucknow-HlVtXotr,E R A Hospital,26.8732,80.871306
+lucknow-HtRiIJkb,Bagia No 2,26.776555,80.881679
+lucknow-IBiqTgUb,Sardar Patel Hospital,26.764534,80.946825
+lucknow-IHsUftMR,Burgavan,26.793556,80.899565
+lucknow-IJZsSmnm,Sarsawan,26.803885,80.996512
+lucknow-ILjdgZgM,Bangla Bazar Pul,26.80118,80.923623
+lucknow-IOMRyymP,Eldeco Chauraha,26.86783,81.036176
+lucknow-IPjKXvSu,Rajpal Bhawan,26.84393,80.946699
+lucknow-IVJwiHAb,Ismail Ganj,26.873399,81.00699
+lucknow-IWvTnpBc,Awadh College Gate,26.792416,80.890547
+lucknow-IYPjyDEc,Amity University Gate,26.852517,81.050688
+lucknow-IheBnpqQ,Siphaiya,27.017541,81.163502
+lucknow-InzDEtqy,Kamta Bus Station,26.874195,81.020434
+lucknow-IowAWtXm,Bima Hospital,26.785349,80.886874
+lucknow-IowaRXff,Meenapur Tiraha,27.179495,80.642747
+lucknow-ItTxEfcn,M C Saxena,26.896912,80.870542
+lucknow-IzPuluEt,Pursani Turn,26.706847,80.97304
+lucknow-JAEFtQWQ,Burgavan,26.793565,80.899582
+lucknow-JANTCbJX,Indira Pratishthan,26.868343,81.006756
+lucknow-JBjNIZRP,Awadh Shilp Gram 2,26.781922,80.988178
+lucknow-JHBFAFiK,Matiyari Chauraha,26.881032,81.039542
+lucknow-JHWrelXp,Dilkusha Colony Chowk,26.828841,80.961727
+lucknow-JJQWfHpS,Tedhi Puliya,26.909077,80.956962
+lucknow-JOKqOAqL,Bhatoiya,26.949299,80.633888
+lucknow-JUVKddTV,Amar Vihar,26.853699,80.85825
+lucknow-JaFDvJtH,Heinemann Chauraha,26.851618,81.021063
+lucknow-JepclTuo,Fhul Tara Chowk,26.992529,80.800362
+lucknow-JlHGgNlh,Tiraona,26.985199,80.596821
+lucknow-JmRRDkBc,Transport Nagar,26.777051,80.882549
+lucknow-JnXMpauc,Faridipur Chowki,26.861967,80.862341
+lucknow-JtQIcPtJ,M M Malviya Turn,26.85197,80.960262
+lucknow-JvHgyWNz,Gomti Nagar Vistar,26.869253,81.034023
+lucknow-JvniCDWn,Meenapur Tiraha,27.179588,80.642666
+lucknow-JvpsWIiN,Krishna Nagar Police Station,26.794448,80.891891
+lucknow-JyDcgyXY,Bapu Bhawan,26.843014,80.942036
+lucknow-JzkOtqZu,Mati,26.938071,81.078067
+lucknow-KACiDUON,IIM Bhitauli Crossing,26.930806,80.934969
+lucknow-KBnkTVxK,Atari,27.04942,80.743498
+lucknow-KCOyWtCp,Tiloyian,27.015618,80.554147
+lucknow-KCZMvXQg,Sahara City,26.924482,80.895136
+lucknow-KGnsBChq,Singar Nagar,26.804742,80.897123
+lucknow-KHjQeeSz,Green Eco Park,26.801725,80.915803
+lucknow-KKIKoDzO,Rahiso,27.106641,80.392766
+lucknow-KMkcNAzS,Sector 8,26.873194,81.002076
+lucknow-KNNQoPGO,Mishra Khera,27.135506,80.729012
+lucknow-KPCBbwzl,Ram Swaroop University,26.95119,81.099012
+lucknow-KTcxbdAm,Sector 25,26.886623,80.980795
+lucknow-KYzeBvcU,Andhe Ki Chowki,26.880334,80.838948
+lucknow-KaTQrRUU,Vikram Nagar Crossing,26.80818,80.888562
+lucknow-KltrSskv,Ram Ram Bank,26.904895,80.944741
+lucknow-KpTuuNUK,Koneshwar Chauraha,26.869184,80.907231
+lucknow-KpzilhXa,Bangla Bazar Pul,26.801324,80.923656
+lucknow-LFeGcHPQ,Chinhat Petrol Pump,26.876986,81.031438
+lucknow-LGXrExZo,Faridipur Chowki,26.861935,80.862517
+lucknow-LGizdOpJ,B B D,26.888082,81.0558
+lucknow-LIijCWTY,Rajman Bazar Chowki,26.8153,80.971416
+lucknow-LMMbUTVL,Hydel Colony,26.747239,80.863191
+lucknow-LMhiPpWi,Ghatghata,27.070894,80.74467
+lucknow-LOnzlzth,Sector  Q,26.902674,80.943603
+lucknow-LRcqPVQz,Dainik Jagran Chauraha,26.851817,80.954602
+lucknow-LUwsxFDf,Kathauta Chauraha,26.865139,81.024323
+lucknow-LZKFwPaJ,Karehta,26.837883,80.899077
+lucknow-LbzcNGvc,High Court Or Kamta Tiraha,26.87349,81.014746
+lucknow-LikTAWvu,Sardar Patel Hospital,26.764526,80.946941
+lucknow-LjOcVNxj,Patrakapuram,26.853051,80.999676
+lucknow-LmZsGPAU,Vipul Khand,26.84859,80.983555
+lucknow-LnonpIfe,Manoj Pandey Chauraha,26.853981,80.994691
+lucknow-LvEszWTd,Awadh Shilp Gram 2,26.781834,80.988314
+lucknow-MAGNWJQe,Jawahar Bhawan,26.852718,80.949204
+lucknow-MEEkfPuO,Batkharava,26.949671,80.81973
+lucknow-MFTpvkKt,Engineering College,26.911378,80.944582
+lucknow-MMkKgtOi,Sachivalaya Colony,26.845927,80.887729
+lucknow-MNGNXXeu,Utharatia,26.768098,80.945655
+lucknow-MOjedHHK,Chandaura,27.011221,80.560013
+lucknow-MSBXozXm,Home Guard Office,26.830095,81.012146
+lucknow-MSDzXFkM,Dilkusha Colony Chowk,26.828612,80.961899
+lucknow-MXSjDKUE,CHC Chinhat,26.861939,81.037923
+lucknow-MYVvHudb,Lal Kurti,26.803091,80.936497
+lucknow-MZSYvdMQ,Transport Nagar,26.77689,80.882513
+lucknow-MaMZxHBS,Carrier Medical College,26.918549,80.885018
+lucknow-MkQSdZbF,Gol Market,26.873244,80.957577
+lucknow-MoskbVMc,Iim Turn,26.932516,80.910286
+lucknow-MqPGQWFO,CHC Sandila,27.044832,80.531263
+lucknow-MqrLyqyo,Dubagga Chauraha,26.874497,80.864915
+lucknow-NBeAeupO,Surya Public School,26.786105,81.030739
+lucknow-NCBDqXzM,Rajni Khand Turn,26.780313,80.931181
+lucknow-NCQlAxCG,Radha Swami,26.696326,80.977633
+lucknow-NDZxspin,Newada Tiraha,27.121462,80.742493
+lucknow-NKSTKPKD,Green Eco Park,26.801599,80.915855
+lucknow-NPhCJgfv,K K Place,26.890518,80.961292
+lucknow-NRUJToFZ,Gwari Chauraha,26.99714,81.145404
+lucknow-NXQfvdhq,Umri,27.00812,81.15154
+lucknow-NdGXSbwa,Sharda Nahar Baitha,26.929595,81.06874
+lucknow-NhIMteni,Pachikohar,27.27653,80.212211
+lucknow-NhQzRRSa,Awadh Bus Station,26.87322,81.0159
+lucknow-NjIyuONN,Lohia Park Turn,26.85843,80.984823
+lucknow-NpfFcsvF,Vrindavan Yojna,26.771002,80.961453
+lucknow-OQfMpowP,B B D Academy,26.853197,80.981501
+lucknow-OQztyJWI,Sai Nagar,26.700909,80.97586
+lucknow-OSJhgZua,Pnb Turn,26.893995,80.96353
+lucknow-OYQnPjAH,M I S Chauraha,26.846356,80.883637
+lucknow-ObkKYYCX,Purani Chungi,26.78884,80.888561
+lucknow-OcxecOgp,Malik Timber,26.852197,81.004246
+lucknow-OkhmNJRP,Dayial Regidencey,26.886552,81.051863
+lucknow-Opgypgnx,CMS,26.788324,80.992909
+lucknow-OwQCoKsW,Gomtinagar Bus Station,26.861489,81.011419
+lucknow-OxyYIQMO,Rajendra Public Inter College,26.82855,80.863617
+lucknow-OzbGpXXV,Saraiya,26.978736,81.130623
+lucknow-PGMwjmfo,Gurguj,27.015237,81.157924
+lucknow-PQcKcwgw,Mutakkipur,26.934239,80.920131
+lucknow-PSVFxuuQ,Prem Plaza,26.790914,80.904791
+lucknow-PSZccCfH,Polytechnic,26.873254,80.995473
+lucknow-PVHFvgRY,Bandariya Bagh Chauraha,26.838192,80.95062
+lucknow-PVzpGCfX,Scooter India,26.738432,80.857355
+lucknow-PXanqUCz,Khadri,26.921301,80.937342
+lucknow-PZTvKiBy,Tindola Crossing,26.96445,81.11666
+lucknow-PekNYmbt,Sector C,26.887796,80.939419
+lucknow-PiIaVRzC,Pharpur Tiraha,26.916647,80.962713
+lucknow-PjvHzEuW,Mulayam Chauraha,26.930251,80.945057
+lucknow-PnfVTtGv,Narayanpur,27.024506,80.546395
+lucknow-PsIliYiw,Nadar Ganj,26.766126,80.875406
+lucknow-PsYGqKIc,Newada Tiraha,27.121385,80.742525
+lucknow-Psxfxzzr,Banjaran Kheda,26.962904,80.614645
+lucknow-PvQYrZqI,Ram Nagar,26.808793,80.899341
+lucknow-QBzthYeR,Mill Area Police Chowki,26.840928,80.893608
+lucknow-QDndQZyM,Ajanta Hospital,26.815687,80.90453
+lucknow-QMamEFne,Chakhaar Chauraha,26.92168,81.062298
+lucknow-QSkiGEiE,Ganga Ganj,26.723413,81.196974
+lucknow-QTMCnHjN,Fun Mall,26.856986,80.975976
+lucknow-QZEYtREU,Banjaran Kheda,26.962845,80.614427
+lucknow-QgrvqyJQ,Rahimabad,26.979645,80.599252
+lucknow-QknbusUh,Purania,26.893688,80.942511
+lucknow-QnuLRivf,Tata Moters,26.908991,81.054105
+lucknow-QnyDXDQF,Vrindavan Yojna,26.771175,80.961434
+lucknow-QuADpkdm,M M Malviya Turn,26.851957,80.960272
+lucknow-QuYyupZQ,Chinhat Turn,26.874821,81.02646
+lucknow-QznECIaB,Deva Sharif Mazar,27.037532,81.164786
+lucknow-REgcWLms,Shani Dev Temple,26.782578,80.895324
+lucknow-RGBhcxSk,Lucknow University,26.863896,80.939009
+lucknow-RHfKehlI,Bapu Bhawan,26.842932,80.942147
+lucknow-ROSNzUEW,Ahimamau,26.801347,81.004249
+lucknow-RRxtlRUy,Matsh Vibhag Bhawan,26.865739,81.036751
+lucknow-RTnoGTmR,Malik Timber,26.852312,81.004263
+lucknow-RWLJJKAN,Khadri,26.921287,80.937234
+lucknow-RYtVYTUy,High Court Or Kamta Tiraha,26.873485,81.014638
+lucknow-RiVebUTQ,Police Station Alambagh,26.826268,80.909982
+lucknow-Riicoodw,CNG Feeling Station,26.871052,81.031796
+lucknow-RwCzEsyj,Dubagga Bus Station,26.878651,80.847579
+lucknow-RzwhsYMm,Utharatia,26.768502,80.945533
+lucknow-SDJpaUpa,Privartan Park,26.8559,80.970964
+lucknow-SGzucCeu,Arjunganj,26.808183,80.988968
+lucknow-SHrwEnpz,P And T Colony,26.897069,80.943369
+lucknow-SIsTbXgk,Gol Market,26.873302,80.957897
+lucknow-SJrqYSmK,Samata Mulak Chauraha Or Uptron,26.856133,80.971571
+lucknow-SLXJbgXi,Awadh Hospital,26.802136,80.895411
+lucknow-SPsbRntD,Engineering College,26.911748,80.944428
+lucknow-STrxtbeq,H A L,26.872629,80.987803
+lucknow-SYZZPTQZ,Lekhraj Panna,26.897272,80.958324
+lucknow-SYlSUtqa,Sabji Mandi Dubagga,26.875671,80.859667
+lucknow-SdStMhet,Bhagauli,27.210397,80.267401
+lucknow-SeNJquOM,Bhawani Chauraha,26.936234,80.942525
+lucknow-SjvYePEU,CHC Sandila,27.044757,80.531251
+lucknow-SomEAEor,Shakti Nagar Dhal,26.870035,80.969643
+lucknow-SrLzFPkD,Matiyari Flyover,26.878949,81.035572
+lucknow-StKehYFd,Dubagga Chauraha,26.874312,80.864606
+lucknow-SxxgeYWM,Tedhi Puliya,26.908933,80.95657
+lucknow-TDWmVilo,Vikash Nagar,26.887793,80.965987
+lucknow-TJeiftmy,Daroga Kheda,26.721845,80.846512
+lucknow-TKSetdMV,Kapoorthala,26.882026,80.948106
+lucknow-TPzXTKiA,Ram Nagar,26.809042,80.899308
+lucknow-TWqwMniJ,South City,26.771765,80.94452
+lucknow-TalBysRz,Bhusha Mandi,26.836977,80.901741
+lucknow-TfiuNsDD,Engineering College,26.911372,80.944734
+lucknow-ThFsJjFp,Bharawan Chawraha,27.155807,80.702882
+lucknow-ToLhYgUL,Malihabad,26.92671,80.711465
+lucknow-ToXwhFka,Bhagauli,27.210575,80.267612
+lucknow-TqNPxkMC,Sector 25,26.886492,80.980795
+lucknow-TrtYBMHF,Mahanagar Boys,26.875479,80.958392
+lucknow-TtFOgNOT,Arjunganj,26.808186,80.988928
+lucknow-TusYCDWz,Aamrapaali Water Park,26.903654,80.745293
+lucknow-TwvTVtNS,Vikas Deep,26.835302,80.933265
+lucknow-UAhTDxOS,Tiloyian,27.015593,80.554076
+lucknow-UJGVXaII,Buddeswar Chauraha,26.840673,80.852336
+lucknow-UKuZXtjP,Buddeswar Chauraha,26.840577,80.852232
+lucknow-UOlzIIkr,Paper Mill Colony,26.865127,80.955767
+lucknow-UPxqSatE,City Mall,26.846553,80.988047
+lucknow-UfTZjHzN,Rajman Bazar Chowki,26.815369,80.971414
+lucknow-UiicndNz,Azad Vihar,26.711059,80.839765
+lucknow-UmBGKMrt,Chinhat Turn,26.874413,81.026598
+lucknow-UtNukBGz,Rama Hospital Laulai,26.850324,81.055773
+lucknow-VCIDuipr,Badshah Nagar,26.870731,80.960981
+lucknow-VLKZAnbN,Sandila,27.060912,80.511521
+lucknow-VMlinduX,Chinhat Turn,26.874597,81.026438
+lucknow-VQibJDnY,Sainik School,26.751045,80.865732
+lucknow-VYniYzif,Jagrani Hospital,26.897933,80.967917
+lucknow-VgzkHopr,Almbagh Chauraha,26.812531,80.90131
+lucknow-ViEbSNzr,Ram Swaroop University,26.951168,81.099024
+lucknow-VmdJduoc,Aayakar Bhawan,26.848844,80.947461
+lucknow-VpJfwVcO,C M Chauraha,26.841764,80.951875
+lucknow-WDbhKlVr,Alambagh Chauraha,26.812422,80.901078
+lucknow-WPjNbZQQ,Delhi Public School,26.778369,80.982493
+lucknow-WQShyMtc,Surya Tower,26.752694,80.949634
+lucknow-WUUPbNvC,Sainik School,26.751051,80.86587
+lucknow-WVZuKeDe,Police Station Madiyanva,26.916694,80.937924
+lucknow-WZSgkcXw,Sadar Turn,26.820153,80.929307
+lucknow-WeZEIeVy,Maal Thana,27.025455,80.739469
+lucknow-WiwlAXdY,Thakurganj,26.872348,80.896345
+lucknow-WvHkllcL,Lohia Nagar Chauraha,26.897999,80.955172
+lucknow-XEJuWqSs,H A L,26.87251,80.987815
+lucknow-XFhDBYFf,Vikash Nagar,26.887752,80.966039
+lucknow-XGGOqoad,Privartan Park,26.855917,80.970957
+lucknow-XIsGUBdM,C M Chauraha,26.842191,80.952029
+lucknow-XLMsCxUE,Vp Inter College,26.943335,80.984789
+lucknow-XMcJqAbK,Police Station Alambagh,26.826691,80.909859
+lucknow-XNkyHLrl,D R M Office,26.81492,80.88311
+lucknow-XVSQmkxJ,Pasi Kila Chauraha,26.781772,80.923564
+lucknow-XYAkAQQU,Amethi,26.75163,81.149304
+lucknow-XbVZYlbr,Ind Area,27.097813,80.43488
+lucknow-XbWvrNZM,Amity University Gate,26.852536,81.050679
+lucknow-XcBgTYOg,Meena Bakery,26.843089,80.888586
+lucknow-XpFWfJFi,Puran Nagar,26.807183,80.898532
+lucknow-XrDjYVAf,Kaiserbagh Bus Stand,26.853173,80.927701
+lucknow-XsvfWYgG,Kabir Pur,26.777579,81.067775
+lucknow-YLRNXsxH,Mawaiya,26.755205,80.948959
+lucknow-YPKUldxu,Jalamau,26.995467,80.586879
+lucknow-YTkBeYCo,Brindavan Vihar Turn,26.69075,80.979588
+lucknow-YXVPTnsI,Matiyari Flyover,26.879079,81.035599
+lucknow-YYBlPoCi,Kamta Tiraha,26.873893,81.014947
+lucknow-Ybwakraf,Awadh Hospital,26.802409,80.896152
+lucknow-YduaZyQh,Maal Thana,27.025499,80.739504
+lucknow-YeKyDPrf,Burlington Chauraha,26.840464,80.93716
+lucknow-YpQTclZJ,Amity University,26.86033,81.023056
+lucknow-Yqmtmdki,Atari,27.049421,80.743517
+lucknow-YxbaQdxh,Laulahi Tiraha,26.845457,81.064717
+lucknow-ZBweAzWR,Rajajipuram Bus Terminal,26.846549,80.878959
+lucknow-ZDadTCha,Sector C,26.888118,80.939155
+lucknow-ZFHZUFZR,Sahara City,26.924363,80.89527
+lucknow-ZMbWBovN,Hind Nagar,26.785541,80.890239
+lucknow-ZNGEGiUM,Kabir Pur,26.777694,81.067839
+lucknow-ZOIzApRa,Mawaiya,26.831028,80.910092
+lucknow-ZPeOeCZk,Hydel Colony,26.747194,80.863297
+lucknow-ZWgFdlxB,Mutakkipur,26.934108,80.920118
+lucknow-ZWhVBqNF,Tindola Crossing,26.964463,81.116648
+lucknow-ZZVOkYYz,Ambedkar Smarak Park,26.849761,80.979182
+lucknow-ZmCETuDN,Delhi Public School 2,26.821646,81.012661
+lucknow-ZrcrPOFn,Jagrani Hospital,26.897995,80.968035
+lucknow-ZtFpHNWQ,Matsh Vibhag Bhawan,26.865846,81.036866
+lucknow-ZvNGiydE,Balaji Khetui,27.342989,80.176357
+lucknow-ZvrDaSez,Airport,26.768319,80.876909
+lucknow-aDrbTgQL,Chinhat Petrol Pump,26.876824,81.03163
+lucknow-aHSPaBvg,Gauri Vihar,26.742687,80.860277
+lucknow-aSRsvlMP,Goverment Press,26.835937,80.90444
+lucknow-aUxosGSm,Saint Marry,26.923947,80.968968
+lucknow-aVLqcXLV,S G P G I,26.747309,80.950542
+lucknow-aVhMyOhk,Unity Turn,26.88356,80.859491
+lucknow-aXIAOytn,Kila Gao Chauraha,26.783841,80.918755
+lucknow-aaOzJUuc,Chinhat Turn,26.874403,81.026485
+lucknow-afSHjBbT,Nadar Ganj,26.766053,80.875512
+lucknow-afWBPWfK,Harkans Garhi Pul,26.718414,80.965097
+lucknow-bIjiVWAT,Cms,26.847591,80.986824
+lucknow-bJBKFuQs,Bsnl Training Centre,26.791843,80.902484
+lucknow-bJxvCNbH,Industrial Area,26.732049,80.85332
+lucknow-bKKPDkrj,Tikuniya Park,26.849022,80.956086
+lucknow-bMGjadyh,Ahimamau,26.801452,81.003793
+lucknow-bMNewznF,Gayatri Temple,26.913355,80.960124
+lucknow-bUQwnuAS,Purani Chungi,26.788739,80.888707
+lucknow-bWmsvZpT,Kakrabad,26.935321,80.829025
+lucknow-baYkUjBm,Rto Or Transport Nagar,26.780743,80.884125
+lucknow-bbxlgfRo,Ahimamau,26.801602,81.004643
+lucknow-bcmGcXix,Shubham South City,26.764219,80.930931
+lucknow-bertsEGS,Bhawani Chauraha,26.936239,80.942415
+lucknow-bjLmmdIa,Beligarad Chauraha,26.901451,80.946452
+lucknow-bjnrlRSJ,Pursani Turn,26.70686,80.972884
+lucknow-blVJTYWr,Bagia No 3,26.773691,80.880121
+lucknow-bzezBmIR,Viraj Khand Bus Terminus,26.851869,81.025611
+lucknow-cFnlEJXC,Gomtinagar Bus Station,26.86146,81.011541
+lucknow-cKwFHgkJ,Purvi Kheda Or Tikonia,26.833683,80.85717
+lucknow-cLhyfAjh,Ahimamau,26.80149,81.004611
+lucknow-cObPGAqc,Rajni Khand,26.775761,80.93089
+lucknow-cQUUcvgl,Sitapur Bypass,26.87702,80.854792
+lucknow-cRNCirVd,Bhootnath,26.872294,80.982124
+lucknow-cTPOQlNz,Tikuniya Park,26.849057,80.956024
+lucknow-carhKzkM,Judicial Training Institute,26.851392,81.015239
+lucknow-catkohvJ,Bhusha Mandi,26.836942,80.901789
+lucknow-cfSUuAJb,Ismail Ganj,26.873487,81.006986
+lucknow-cgHhfoIa,Dayal Paradise,26.842723,80.99198
+lucknow-cjXJUasn,Vipul Khand,26.848467,80.983504
+lucknow-clNMlJxy,Vishwanath Mahavidyalaya Newada,27.117712,80.742966
+lucknow-coAcMQjz,Krishna Vihar Colony,26.760919,80.94764
+lucknow-craEbBiE,Khurram Nagar,26.892082,80.974353
+lucknow-cuKStZDj,Samparn Hospital,26.933672,81.072749
+lucknow-cwcbZdvu,Sikandarbagh Chauraha,26.855272,80.951595
+lucknow-cybGIxFI,Thana Jankipuram,26.921304,80.942273
+lucknow-dApfQooK,Gwari Chauraha,26.997148,81.145387
+lucknow-dBijigIp,Kapoorthala,26.88211,80.94816
+lucknow-dFLnVZIu,Chattur Khera,27.196353,80.60526
+lucknow-dHbpSoYN,Umri,27.008144,81.151501
+lucknow-dIsAKBKb,Chandra Sweet House,26.904944,80.95562
+lucknow-dLzzdDDs,Begamganj,27.055201,80.523026
+lucknow-dSChtVsV,Sitapur Bypass,26.876706,80.854545
+lucknow-dTZEngRi,Ashiyana Police Station,26.787008,80.912973
+lucknow-dVPeaCyV,Siddhartha Public School,26.846195,80.853718
+lucknow-dWIGIBnI,Shakti Bhawan,26.851037,80.94824
+lucknow-dXhMOvBJ,Shakti Nagar Dhal,26.870173,80.969621
+lucknow-dYWvRUMd,Pt Deen Dayal Upadhyaya,26.742178,80.951559
+lucknow-ddcLcGSm,CHC Chinhat,26.862057,81.038049
+lucknow-dfTmAAZJ,Parivartan Chowk,26.855576,80.936106
+lucknow-dflndxFC,I T Chauraha,26.870953,80.940813
+lucknow-djHfePgx,Urdu Farsi University,26.926378,80.899129
+lucknow-dnWrgEBm,Khasraul Nahar,27.146476,80.717524
+lucknow-doVVTRfl,Anchalik Vigyan Kendra,26.889283,80.939981
+lucknow-dtIKFkVi,Shivpuri,26.892042,81.044171
+lucknow-dtNvzrsp,Jansatta,26.855775,80.984104
+lucknow-dxWmERdk,Badi Tiloiyan,27.030078,80.542781
+lucknow-eDfpLBxe,Adaora,27.001506,80.575437
+lucknow-eEeQxQtT,Loreto Convent School,26.835504,80.951209
+lucknow-eHDyhbdD,Hussainganj Chauraha,26.8396,80.934716
+lucknow-ePHzEBlt,G P O,26.845644,80.946435
+lucknow-ePHzrUlC,Deva Sharif Nahar,27.024949,81.170121
+lucknow-ePeLSibZ,Banthra Chauraha,26.683931,80.823936
+lucknow-eQDEYkLj,Adaora,27.001304,80.575475
+lucknow-eTrndFkw,Ram Ram Bank,26.90492,80.944651
+lucknow-eTuKKhEs,Police Station Gudamba,26.919611,80.965143
+lucknow-eUmQxZdP,Shani Dev Temple,26.7825,80.895273
+lucknow-eVbqoxcF,B B D Academy,26.853142,80.9816
+lucknow-eVuaPHDa,Siphaiya,27.017578,81.163481
+lucknow-eWlVhhOv,Kati Bagiya,26.659077,80.803872
+lucknow-ebHaYTwR,Rajpal Bhawan,26.844191,80.946769
+lucknow-efnxelKQ,P And T Colony,26.897032,80.943437
+lucknow-egCzbQEF,Husariya Chauraha,26.851579,81.008335
+lucknow-egzvDtSe,Tedhi Puliya,26.90902,80.956665
+lucknow-eiDdXSdE,Ayushman Hospital Or Maharishi Vidya Mandir,26.930784,80.925527
+lucknow-enTTdnHh,Ashiyana Police Station,26.787091,80.913144
+lucknow-epWgOFSW,Rajchandra Hospital,26.79892,80.905622
+lucknow-eqFpQPjh,Meena Bakery,26.843134,80.888586
+lucknow-eqnxxvSN,Tahsinganj,26.871246,80.899834
+lucknow-esUoJkvn,Vijaipur,26.867788,81.01395
+lucknow-etXYOOEk,Kakori Turn,26.879828,80.799429
+lucknow-ewBbhVqh,Parivartan Chowk,26.855783,80.936001
+lucknow-exRsaOkD,Barabirwa,26.798433,80.8939
+lucknow-fBKwPtiR,Kakori Turn,26.879842,80.799408
+lucknow-fEWGFegT,Goverment Press,26.835934,80.904476
+lucknow-fFyhDGWJ,Kendriya Bagwani,26.791176,80.939559
+lucknow-feoNJlTe,Huseriya,26.846016,81.008752
+lucknow-fnEBNXkr,A K T University,26.942667,80.938073
+lucknow-foVtHjoF,Pakri Pul Or Barigha Eat,26.800901,80.913375
+lucknow-fsmYxfps,Lekhraj Panna,26.897345,80.958329
+lucknow-fvfJOYTz,City Convent School,26.841635,80.890772
+lucknow-fxJscclo,Chakhaar Chauraha,26.921433,81.061977
+lucknow-gECQeKZS,Hanuman Mandir,26.784985,80.941109
+lucknow-gEakvkFt,Saheed Smarak,26.88838,80.864865
+lucknow-gGTbsgmz,Deva Sharif Nahar,27.024911,81.170105
+lucknow-gHpYIhhw,Bagia No 2,26.776481,80.88188
+lucknow-gRWiMMMA,Malhaur Railway Station,26.855119,81.04006
+lucknow-gbRbYefl,Engineering College,26.911633,80.94437
+lucknow-geYlaNfp,Fun Mall,26.857184,80.975938
+lucknow-gfNMhvzc,Atal Chowk,26.93288,80.946539
+lucknow-gjLuVrFb,Tedi Puliya,26.820191,80.908565
+lucknow-gmfsBBGK,Mohanlalganj Bus Stand,26.681868,80.98207
+lucknow-gnKjntEh,Badshah Nagar,26.870765,80.960918
+lucknow-gpHQMKHU,Sitapur Bypass,26.876798,80.854851
+lucknow-gpbHrpLV,Samata Mulak Chauraha Or Uptron,26.856084,80.972281
+lucknow-guHGoqmh,Mahanagar Boys,26.874474,80.955378
+lucknow-gvAORgef,Balu Adda,26.853925,80.965387
+lucknow-gvCIJDEB,Kamta Bus Station,26.87406,81.020438
+lucknow-gvDWAwud,Police Station Gudamba,26.919649,80.965075
+lucknow-gwGsaFhH,Mahanagar Boys,26.875272,80.958466
+lucknow-hQQlfJNv,Rama Bai Maidan Or Ambedakar University Turn,26.762475,80.923886
+lucknow-hSiQZZrL,Integral University,26.95823,80.997673
+lucknow-hUIBeYXW,Gopramau Chauraha,26.970286,80.807144
+lucknow-hWOAcUnI,Rahim Nagar,26.884306,80.959693
+lucknow-hZbYgAWb,Shakti Bhawan,26.851,80.948363
+lucknow-hawCCgds,Baheriya,27.190629,80.61592
+lucknow-hfzYLWsR,Airport,26.768401,80.876813
+lucknow-hgCPlKsD,Kalli Bazaar,26.732158,80.957205
+lucknow-hhwKjagn,Mawaiya,26.831016,80.9102
+lucknow-hjgmswZB,Munshipuliya,26.884943,80.995899
+lucknow-hoAXJTTf,Aamrapaali Water Park,26.903595,80.745131
+lucknow-hotbWasn,Shanti Nagar,26.75741,80.86993
+lucknow-hoxWaNQs,Saitha Chowk,26.911342,80.851717
+lucknow-hrqyyXaz,Beligarad Chauraha,26.901406,80.946561
+lucknow-htmasKZe,Rajchandra Hospital,26.799075,80.905701
+lucknow-hwVqCRyV,Rahiso,27.106496,80.392713
+lucknow-iFibKPNN,Purvi Kheda Or Tikonia,26.833566,80.857105
+lucknow-iIvtooJH,South City,26.771793,80.944635
+lucknow-iPXnMWoT,Ajanta Hospital,26.815873,80.904543
+lucknow-iQighlee,Amar Vihar,26.853641,80.858404
+lucknow-ichrBBPx,G P O,26.84562,80.946283
+lucknow-idmLYqJe,Ruchi Khand,26.783146,80.935965
+lucknow-ieXMyvkF,Nishatganj,26.867259,80.956251
+lucknow-ijmTFRBt,Telibagh Nahariya,26.777752,80.942854
+lucknow-ilqbZvps,Thakurganj,26.872274,80.896323
+lucknow-iodgZMSb,Industrial Area,26.732111,80.853201
+lucknow-iqGDgxQI,Badshah Nagar,26.870646,80.960984
+lucknow-isIhvMPy,Shanti Nagar,26.757341,80.870034
+lucknow-itcaGGEs,Kashiram Yojana,26.8448,81.067908
+lucknow-iylItyir,Puran Nagar,26.807186,80.898354
+lucknow-iyrdpcmo,Neelgiri,26.871967,80.977282
+lucknow-izeeUUnl,Mohanlalganj Railway Station,26.686581,80.980714
+lucknow-jCxokeWC,Jehta,26.918678,80.840027
+lucknow-jJwpbeYk,Buddeswar Chauraha,26.840545,80.852067
+lucknow-jNEqoUYT,Pakri Pul Or Barigha Eat,26.800894,80.912875
+lucknow-jNSGjPuD,Lohia Park Turn,26.85853,80.984418
+lucknow-jShgWxeV,Awadh Shilp Gram,26.775388,80.978877
+lucknow-jUTHjxns,Malihabad,26.926503,80.711554
+lucknow-jVKfgqhd,Aashiyana Chauraha,26.789183,80.909141
+lucknow-jVkNUTHC,Mawaiya,26.831288,80.910618
+lucknow-jZIpIcly,Gol Market,26.874149,80.95973
+lucknow-jgBVZgQp,Katai Pul,26.830692,80.954208
+lucknow-jiDRGrRn,Sandila,27.060839,80.511571
+lucknow-jicSfGdw,Narayanpur,27.011665,80.763414
+lucknow-jrjhALyQ,Neelgiri,26.87182,80.977212
+lucknow-kCmHhqNO,D R M Office,26.814995,80.883239
+lucknow-kFNHctSb,Scooter India,26.73839,80.857476
+lucknow-kFaMuLab,Khurram Nagar,26.892025,80.974201
+lucknow-kKsPeadB,Yadav Chauraha,26.921368,80.889816
+lucknow-kLelWONm,Nagar Nigam,26.884194,80.944199
+lucknow-kbfPGKwn,Burlington Chauraha,26.84065,80.937345
+lucknow-kkhVpVLg,Moti Neem,26.8928,80.755
+lucknow-kkpruABB,Sikandarbagh Chauraha,26.855421,80.951659
+lucknow-kmiePYFf,Rajendra Public Inter College,26.828441,80.863505
+lucknow-koXughot,Chand Saray Mod,26.770703,81.089731
+lucknow-kqQpvAQF,Prem Plaza,26.790898,80.904781
+lucknow-kxJwWVuj,Amity University,26.860693,81.023298
+lucknow-kzHSMBiH,Nizam Pur,26.853485,81.048277
+lucknow-kzQyIKIT,Utharatia,26.768464,80.945426
+lucknow-lCwuNLZq,Bandariya Bagh Chauraha,26.839025,80.950357
+lucknow-lESKmzfn,Tedi Puliya,26.820143,80.90872
+lucknow-lGAoFexu,Unity Turn,26.883677,80.859363
+lucknow-lLWQGnTP,Urdu Farsi University,26.926587,80.899152
+lucknow-lMukmkTw,Skarpio Club,26.947451,80.989469
+lucknow-lOsePyfg,Hind Nagar,26.785613,80.890321
+lucknow-lPQtSGTi,Paikaramau,26.969173,81.007038
+lucknow-lPiUkjyt,Kila Gao Chauraha,26.78396,80.918832
+lucknow-lUvYXfvU,Behta,26.990783,81.020248
+lucknow-lXbnSdkT,Bargadiya,27.089014,80.744977
+lucknow-lZcIqYaY,Atrauli,27.170585,80.665405
+lucknow-leFSuyrU,Katai Pul,26.830778,80.95408
+lucknow-leRAwanH,Rama Bai Maidan Or Ambedakar University Turn,26.762238,80.923856
+lucknow-lfjCOVPn,Goshai Ganj,26.76919,81.100969
+lucknow-lfpaCvSZ,M C Saxena,26.89715,80.87049
+lucknow-lyjebAkq,CMS,26.788426,80.992823
+lucknow-lyyTMmDi,Delhi Public School,26.778486,80.982423
+lucknow-mDbEVuoB,Gondwa Chauraha,27.198583,80.596791
+lucknow-mUtVTCNR,Ambedkar Smarak Park,26.849534,80.979291
+lucknow-mbseIDrT,G P O,26.845213,80.944591
+lucknow-moquVlkD,Husariya Chauraha,26.851573,81.007584
+lucknow-mvGFvhIA,Malihabad,26.926471,80.711559
+lucknow-mzXVeAGS,Paikaramau,26.969249,81.00726
+lucknow-nCWmfIyf,Purania,26.893821,80.94243
+lucknow-nCqbPwtB,Laulahi Tiraha,26.845459,81.064654
+lucknow-nDsFMtkd,Karehta,26.837895,80.899094
+lucknow-nEepypaj,Police Station Madiyanva,26.9167,80.938096
+lucknow-nTeqXCZL,Picup Bhawan Or Lohia Hospital,26.86849,80.999554
+lucknow-nUFxTvOM,Nishatganj,26.867313,80.956371
+lucknow-naPmzLye,Batkharava,26.949661,80.81976
+lucknow-njNRwZXd,Shankar Chauraha,26.847949,80.993366
+lucknow-nnSLxtBh,Sai Nagar,26.700884,80.975747
+lucknow-nrhnUEsT,Atal Chowk,26.932957,80.946429
+lucknow-oCCMpTbw,H C L,26.788839,81.02472
+lucknow-oFacrunw,Wireless Chauraha,26.877856,80.958127
+lucknow-oGfpKPjI,Cms,26.847618,80.98721
+lucknow-oIcgNhNO,Auragnabaad,26.765457,80.915387
+lucknow-oPFbQLce,Bargadiya,27.089016,80.744995
+lucknow-oZTuBDjb,H C L,26.788965,81.024811
+lucknow-oagCTesA,Surya Tower,26.752838,80.94973
+lucknow-obErRbtG,Para Police Station,26.823794,80.874416
+lucknow-ocVEWihl,Junab Gangj,26.665825,80.808529
+lucknow-ocYAESUM,Yadav Chauraha,26.921476,80.889671
+lucknow-occaTcbR,Sector 8,26.873288,81.002066
+lucknow-oczsdnRU,Jawahar Bhawan,26.85277,80.949113
+lucknow-ogbUyvLF,Khurdhai Bazar,26.78406,81.042067
+lucknow-ollVVYPp,Akanksha Parishar,26.918438,80.947771
+lucknow-onWaFCVX,Banthra Tiraha,26.699148,80.832625
+lucknow-ooILjAMR,Krishna Vihar Colony,26.760724,80.947562
+lucknow-oqRGmmRr,M C Saxena College,26.905038,80.860877
+lucknow-otctgCQM,Lohia Park Turn,26.858654,80.984095
+lucknow-owLbgOoq,Channi Lal Chauraha,26.87708,80.952499
+lucknow-oxgHHgHV,Carrier Medical College,26.918626,80.884911
+lucknow-oxyGHYkc,Aashiyana Chauraha,26.789216,80.909105
+lucknow-oyQxmIDc,Gayatri Temple,26.913277,80.960209
+lucknow-pHbfLVOB,Eveready Chauraha Or Malviya Nagar,26.839965,80.893017
+lucknow-pJgUlsWl,Bhayara Turn,27.047098,81.163974
+lucknow-pNYQOaBy,Narayanpur,27.024427,80.546383
+lucknow-pOlzqtXI,Shiv Mandir,26.79638,80.931831
+lucknow-pOstlNXJ,Paper Mill Colony,26.865101,80.95588
+lucknow-pYScdcPZ,Vikas Deep,26.835599,80.933325
+lucknow-pkYqNKfZ,Bhootnath,26.872147,80.982136
+lucknow-pnotNvDX,Kkc,26.831487,80.932113
+lucknow-pwvoxVpY,Bima Hospital,26.785413,80.88671
+lucknow-pxIjMbOg,Harkans Garhi Pul,26.718372,80.964988
+lucknow-qAUtUhst,Almbagh Bus Station,26.818103,80.907055
+lucknow-qCsNjQOc,Badi Tiloiyan,27.030179,80.542769
+lucknow-qDhwmcPh,Kendriya Bagwani,26.791171,80.939689
+lucknow-qDjgBvqs,Parag Terminal,26.779255,80.903632
+lucknow-qDlBMprh,Picup Bhawan Or Lohia Hospital,26.868366,80.999568
+lucknow-qIUAGFBO,Begamganj,27.055194,80.523107
+lucknow-qJamAqFl,Vivekanand Hospital,26.872843,80.941277
+lucknow-qMUXHjoM,Lohia Park Turn,26.858462,80.984974
+lucknow-qNivONip,Atrauli,27.170516,80.665471
+lucknow-qQisDVWL,Charbagh,26.83261,80.925455
+lucknow-qUNegEeW,Tedhi Puliya,26.908714,80.956648
+lucknow-qbOSQLlG,Sikandarbagh Chauraha,26.85551,80.951512
+lucknow-qnxWDZMr,Charbagh,26.832451,80.925469
+lucknow-qoeAJaYk,Kamta Tiraha,26.873772,81.01448
+lucknow-qrpHBFYu,Gauri Vihar,26.742736,80.860188
+lucknow-qsKXdXDT,Rto Or Transport Nagar,26.78069,80.88433
+lucknow-rDVpOWst,Eveready Chauraha Or Malviya Nagar,26.839968,80.893058
+lucknow-rGIxFSYb,Krishna Nagar Police Station,26.794553,80.891734
+lucknow-rJVqZShY,Rajni Khand Turn,26.780319,80.931068
+lucknow-rMPGGEUV,Mohanlalganj Railway Station,26.686594,80.980834
+lucknow-rNLpWkge,Khurdhai Bazar,26.783944,81.041985
+lucknow-rOixQUCo,Thana Jankipuram,26.921224,80.94221
+lucknow-rPwEZUyB,Chandaura,27.011308,80.559996
+lucknow-rYKNqkZL,Mall,27.023577,80.738715
+lucknow-rZpxtKPi,Khasraul Nahar,27.146444,80.71748
+lucknow-raMMGVxL,Deva Sharif Mazar,27.03751,81.164767
+lucknow-raMMmyxw,Anchalik Vigyan Kendra,26.88918,80.939787
+lucknow-rbviuPuG,Polytechnic,26.873351,80.996013
+lucknow-riFRjFIk,Siddhartha Public School,26.846252,80.853583
+lucknow-rjCSzAXd,Shubham South City,26.763923,80.931064
+lucknow-rpAYERcR,Sitapur Bypass,26.876591,80.855301
+lucknow-rtBzSDHe,Iim Turn,26.932303,80.910316
+lucknow-ryGWKtGc,Baheriya,27.190661,80.615997
+lucknow-sGdpFHJi,Burlington Chauraha,26.840548,80.937379
+lucknow-sLgBZStU,Bhatoiya,26.949528,80.633786
+lucknow-sULlJNLZ,Dr Kheda,26.825707,80.868027
+lucknow-sbMWieWy,Balaganj Chauraha,26.872793,80.881999
+lucknow-shMfnvRA,Dainik Jagran Chauraha,26.851828,80.954631
+lucknow-tBsKLovZ,Vijaipur,26.867953,81.013796
+lucknow-tOHEvnRt,Sabji Mandi Dubagga,26.875573,80.859458
+lucknow-tTlBItAh,Radha Swami,26.696491,80.977449
+lucknow-tTpUOXqV,Pasi Kila Chauraha,26.78166,80.92348
+lucknow-tUnUHbuZ,Andhe Ki Chowki,26.880346,80.838983
+lucknow-tXceDDaF,Balaganj Chauraha,26.872908,80.882011
+lucknow-tYBsLour,Munshipuliya,26.884929,80.995751
+lucknow-tYbVXOnq,Huseriya,26.846008,81.00865
+lucknow-tZpxDEXu,Sharda Nahar Baitha,26.92962,81.068731
+lucknow-tbuGLxyf,Ghantaghar,26.873124,80.908009
+lucknow-tedtmmXl,Gol Market,26.87336,80.957613
+lucknow-tmTMLlRq,Dubagga Chauraha,26.874441,80.864502
+lucknow-tuOpOibS,Ghatghata,27.070894,80.744652
+lucknow-tyoIvkkK,K K Place,26.890539,80.961228
+lucknow-uEYxpxMH,Channi Lal Chauraha,26.877452,80.952432
+lucknow-uIcIQmjv,S G P G I,26.747332,80.950411
+lucknow-uMLSzawb,Surya Public School,26.786246,81.030763
+lucknow-uSEwuuTW,Mishra Khera,27.135454,80.728986
+lucknow-uTAHAWYD,Guru Govind Sports College,26.932913,80.978134
+lucknow-uUNlEJQy,Saheed Smarak,26.888464,80.864681
+lucknow-uWoKRUMz,Loreto Convent School,26.83546,80.951231
+lucknow-uelGmGOI,Judicial Training Institute,26.851312,81.015177
+lucknow-ugqEXBme,Kakrabad,26.935331,80.829045
+lucknow-uyjBceLh,Sector  Q,26.902712,80.943678
+lucknow-uylEPmNu,Malhaur Railway Station,26.855161,81.040185
+lucknow-vAJJHOTb,Bulbul Khera,27.006229,80.566725
+lucknow-vDVndbme,Sarsawan,26.80385,80.99665
+lucknow-vLMjkmEd,Vp Inter College,26.943388,80.984975
+lucknow-vRQFPjVW,E R A Hospital,26.873181,80.871305
+lucknow-vRcxkfcR,Barabirwa,26.798641,80.894235
+lucknow-vSrzbfOQ,Koneshwar Chauraha,26.869534,80.906972
+lucknow-vXmVKGvd,Awadh Shilp Gram,26.775473,80.978767
+lucknow-veHFyPzr,Lucknow New Stadium,26.811893,81.01358
+lucknow-vhupPAeh,Lucknow New Stadium,26.811968,81.013441
+lucknow-vjldWyoP,Tiloyian Kala Petrol Pump,27.037753,80.536464
+lucknow-vmkOUyXR,Almbagh Bus Station,26.818205,80.906886
+lucknow-vpfZQdeH,Auragnabaad,26.765572,80.915452
+lucknow-vtlSMLXC,Telibagh Nahariya,26.77767,80.943046
+lucknow-wEbexeAS,Patrakapuram,26.853177,80.999705
+lucknow-wRXtbvIB,Goshai Ganj,26.769033,81.100985
+lucknow-wTwlLCoM,Indira Pratishthan,26.868218,81.00681
+lucknow-waOtKphV,Dayal Paradise,26.842673,80.992208
+lucknow-wjNPKYLz,CNG Feeling Station,26.870882,81.031762
+lucknow-wotBdMeM,Pachikohar,27.276565,80.212367
+lucknow-xPTDWcvF,Dayial Regidencey,26.886794,81.05173
+lucknow-xaOhsvrI,Chand Saray Mod,26.770567,81.089682
+lucknow-xhbbhnRS,Gol Market,26.873156,80.957873
+lucknow-xiKqKxUB,Vikram Nagar Crossing,26.808103,80.888402
+lucknow-xiVxYmvr,Narayanpur,27.011615,80.763435
+lucknow-xkgAyuUn,Rama Hospital Laulai,26.85035,81.055708
+lucknow-xoFZJRdk,High Court Or Surendra Nagar,26.873721,81.011303
+lucknow-xqvaqlCV,Mahanagar Boys,26.874668,80.955262
+lucknow-xtpejbJF,Bulbul Khera,27.006441,80.566724
+lucknow-xuexpXyo,Para Police Station,26.823692,80.874326
+lucknow-xxWuUPCc,Hanuman Mandir,26.784975,80.941258
+lucknow-xzIfxVYY,Mawaiya,26.83119,80.910562
+lucknow-yCqKAxeq,Ind Area,27.098008,80.435082
+lucknow-yKLbabOO,Shivpuri,26.892024,81.04427
+lucknow-yNVfrrUC,Eldeco Chauraha,26.867776,81.036094
+lucknow-yOoBNqel,Katauli,26.932697,80.669604
+lucknow-yRMIdWcd,Gomti Nagar Vistar,26.869372,81.034054
+lucknow-yRtYvUzX,Sharda Nahar,26.779829,81.055827
+lucknow-ydtfcqRi,Bani,26.657732,80.802334
+lucknow-yipqfpcT,Polytechnic,26.872947,80.996321
+lucknow-ykiISAXU,Telibagh Nahariya,26.778116,80.942537
+lucknow-yltGqhml,Hussainganj Chauraha,26.839493,80.934811
+lucknow-ynpZKUWO,Saraiya,26.978706,81.130684
+lucknow-yqXtEcMK,City Convent School,26.84163,80.890786
+lucknow-ytEZzWYU,Tiraona,26.988226,80.595273
+lucknow-ywPRYrzr,Gauriya,26.997421,80.782586
+lucknow-zAhmowtJ,Tata Moters,26.908883,81.05391
+lucknow-zRGWmJLw,Lucknow University,26.863869,80.938846
+lucknow-zTUCNqvt,Aravali Turn,26.872636,80.990457
+lucknow-zVOMGQFk,Bsnl Training Centre,26.791849,80.902516
+lucknow-zabZIhHO,Aayakar Bhawan,26.848889,80.947337
+lucknow-zgEhqIQQ,Jansatta,26.855831,80.984
+lucknow-zguSCnWz,Mall,27.023584,80.7387
+lucknow-zhzhdcTl,IIM Bhitauli Crossing,26.930798,80.934869
+lucknow-zntzMxCw,Pharpur Tiraha,26.916599,80.962796
+lucknow-zpGsLkwu,Katauli,26.932726,80.669533
+lucknow-zuIgprrG,Guru Govind Sports College,26.933037,80.978352
+lucknow-zuiOgFSh,Gurguj,27.01528,81.157899
+lucknow-zyQpWWih,City Mall,26.846478,80.987951
+lucknow-zzmHUewu,Suda Office,26.808244,81.009954

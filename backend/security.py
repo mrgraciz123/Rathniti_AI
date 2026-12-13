@@ -38,45 +38,18 @@ def check_rate_limit(key: str, max_requests: int = 120, window_seconds: int = 60
 def verify_admin_key(x_admin_key: str | None = Header(default=None, alias="X-Admin-Key")) -> bool:
     """
     Verifies administrative authorization key for configuration endpoints.
-    If ADMIN_API_KEY environment variable is configured, requires matching header.
+    Fails closed (503) if ADMIN_API_KEY is not configured, and returns 401 on missing/invalid header.
     """
-    configured_key = os.getenv("ADMIN_API_KEY")
-    if configured_key:
-        if not x_admin_key or not hmac.compare_digest(x_admin_key, configured_key):
-            raise HTTPException(
-                status_code=401,
-                detail="Unauthorized: Valid X-Admin-Key header required to access administrative configuration.",
-            )
-    return True
-
-
-def verify_webhook_signature(payload_bytes: bytes, signature_header: str | None) -> bool:
-    """
-    Validates HMAC-SHA256 signature for incoming Chalo partner webhooks.
-    If CHALO_WEBHOOK_SECRET environment variable is set, strictly enforces signature.
-    """
-    secret = os.getenv("CHALO_WEBHOOK_SECRET")
-    if not secret:
-        # Development / Unconfigured mode: allow but warn
-        return True
-
-    if not signature_header:
+    configured_key = (os.getenv("ADMIN_API_KEY") or "").strip()
+    if not configured_key:
         raise HTTPException(
-            status_code=401,
-            detail="Unauthorized: Missing X-Chalo-Signature header for partner webhook payload.",
+            status_code=503,
+            detail="Administrative authentication is not configured on this server.",
         )
-
-    # Format expected: sha256=<hex_digest> or raw <hex_digest>
-    expected_prefix = "sha256="
-    provided_hash = signature_header[len(expected_prefix):] if signature_header.startswith(expected_prefix) else signature_header
-
-    mac = hmac.new(secret.encode("utf-8"), msg=payload_bytes, digestmod=hashlib.sha256)
-    computed_hash = mac.hexdigest()
-
-    if not hmac.compare_digest(provided_hash, computed_hash):
+    if not x_admin_key or not hmac.compare_digest(x_admin_key, configured_key):
         raise HTTPException(
             status_code=401,
-            detail="Unauthorized: Webhook signature verification failed. Invalid payload signature.",
+            detail="Unauthorized: Valid X-Admin-Key header required to access administrative configuration.",
         )
     return True
 

@@ -63,8 +63,9 @@ class DemandService:
 
     def get_demand(self, is_peak: bool = True) -> DemandResponse:
         """
-        Returns simulated passenger demand by corridor.
-        Under peak hours, multiplier increases commuter volume across core hubs.
+        Returns passenger demand by corridor.
+        For SIMULATED corridors, applies the documented peak/off-peak scenario factor (1.0 peak, 0.7 off-peak).
+        Observed/verified demand rows are returned without synthetic scaling.
         """
         session = SessionLocal()
         try:
@@ -72,14 +73,14 @@ class DemandService:
             result: list[RouteDemand] = []
             total_passengers = 0
 
-            multiplier = 1.0 if is_peak else 0.55
-
             for d in records:
-                effective_demand = int(d.hourly_passenger_demand * (1.2 if is_peak else 0.7))
+                is_sim = bool(getattr(d, "is_simulated", True)) or getattr(d, "source_type", "SIMULATED") == "SIMULATED"
+                if is_sim:
+                    effective_demand = int(round(d.hourly_passenger_demand * (1.0 if is_peak else 0.7)))
+                else:
+                    effective_demand = int(d.hourly_passenger_demand)
                 total_passengers += effective_demand
 
-                # Classify underutilized vs overcrowded based on standard bus capacity (45 seats)
-                # Overcrowded if demand exceeds 180 pass/hr with only 1 or 2 buses
                 is_overcrowded = effective_demand > 180
                 is_underutilized = effective_demand < 80
 
@@ -91,7 +92,7 @@ class DemandService:
                         underutilized=is_underutilized,
                         overcrowded=is_overcrowded,
                         data_source="SIMULATED",
-                        last_updated=get_current_iso_time(),
+                        last_updated=d.last_updated or get_current_iso_time(),
                     )
                 )
 

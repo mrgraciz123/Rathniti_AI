@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "test": "node --test tests/dataAvailability.test.mjs tests/mapVehicleEligibility.test.mjs",
+    "test": "node --test tests/dataAvailability.test.mjs tests/mapVehicleEligibility.test.mjs tests/journeyMapGeometry.test.mjs tests/weatherPanel.test.mjs",
     "lint": "oxlint",
     "preview": "vite preview"
   },
@@ -19,6 +19,7 @@
     "recharts": "^3.11.0"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.0",
     "@types/node": "^24.19.2",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",

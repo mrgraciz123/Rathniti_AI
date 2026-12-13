@@ -1,0 +1,239 @@
+{
+  "explore": {
+    "metroVisible": true,
+    "busVisible": true,
+    "emptyStateReadable": true,
+    "filtersWorking": true
+  },
+  "journeys": [
+    {
+      "id": "J1_BUS_ONLY",
+      "modeChip": "Bus Only",
+      "origin": "Charbagh Station",
+      "destination": "Munshi Pulia",
+      "httpStatus": 200,
+      "availability": "AVAILABLE",
+      "provenance": "SIMULATED",
+      "walking_graph_imported": false,
+      "durationMin": 20,
+      "transfers": 0,
+      "walkMeters": 0,
+      "legModes": [
+        "BUS"
+      ],
+      "co2SavedKg": 0.727,
+      "greenScore": 31
+    },
+    {
+      "id": "J2_METRO_ONLY",
+      "modeChip": "Metro Only",
+      "origin": "Charbagh Metro",
+      "destination": "Munshi Pulia Metro",
+      "httpStatus": 200,
+      "availability": "AVAILABLE",
+      "provenance": "SIMULATED",
+      "walking_graph_imported": false,
+      "durationMin": 28,
+      "transfers": 0,
+      "walkMeters": 0,
+      "legModes": [
+        "METRO"
+      ],
+      "co2SavedKg": 1.12,
+      "greenScore": 68
+    },
+    {
+      "id": "J3_BUS_METRO",
+      "modeChip": "Bus + Metro",
+      "origin": "CCS Airport Metro",
+      "destination": "Ekana Stadium",
+      "httpStatus": 200,
+      "availability": "AVAILABLE",
+      "provenance": "SIMULATED",
+      "walking_graph_imported": false,
+      "durationMin": 41,
+      "transfers": 2,
+      "walkMeters": 0,
+      "legModes": [
+        "METRO",
+        "WALK",
+        "BUS",
+        "WALK",
+        "BUS"
+      ],
+      "co2SavedKg": 2.089,
+      "greenScore": 51
+    },
+    {
+      "id": "J4_BUS_WALK",
+      "modeChip": "Bus Only",
+      "origin": "Charbagh Bus Station",
+      "destination": "Ekana Stadium",
+      "httpStatus": 200,
+      "availability": "AVAILABLE",
+      "provenance": "SIMULATED",
+      "walking_graph_imported": false,
+      "durationMin": 31,
+      "transfers": 1,
+      "walkMeters": 0,
+      "legModes": [
+        "BUS",
+        "WALK",
+        "BUS"
+      ],
+      "co2SavedKg": 0.946,
+      "greenScore": 31
+    },
+    {
+      "id": "J5_METRO_WALK",
+      "modeChip": "All Multimodal",
+      "origin": "CCS Airport Metro",
+      "destination": "Hazratganj Chauraha",
+      "httpStatus": 200,
+      "availability": "AVAILABLE",
+      "provenance": "SIMULATED",
+      "walking_graph_imported": false,
+      "durationMin": 17,
+      "transfers": 0,
+      "walkMeters": 0,
+      "legModes": [
+        "METRO",
+        "WALK"
+      ],
+      "co2SavedKg": 1.33,
+      "greenScore": 68
+    },
+    {
+      "id": "J6_BUS_METRO_WALK",
+      "modeChip": "All Multimodal",
+      "origin": "Ekana Stadium",
+      "destination": "CCS Airport Metro",
+      "httpStatus": 200,
+      "availability": "AVAILABLE",
+      "provenance": "SIMULATED",
+      "walking_graph_imported": false,
+      "durationMin": 48,
+      "transfers": 1,
+      "walkMeters": 447.1,
+      "legModes": [
+        "BUS",
+        "WALK",
+        "METRO"
+      ],
+      "co2SavedKg": 1.99,
+      "greenScore": 54
+    },
+    {
+      "id": "J7_IDENTICAL",
+      "modeChip": "All Multimodal",
+      "origin": "Charbagh Metro",
+      "destination": "Charbagh Metro",
+      "httpStatus": 200,
+      "availability": "AVAILABLE",
+      "provenance": "SIMULATED",
+      "walking_graph_imported": false,
+      "durationMin": 0,
+      "transfers": 0,
+      "walkMeters": 0,
+      "legModes": [],
+      "co2SavedKg": 0,
+      "greenScore": 0
+    },
+    {
+      "id": "J8_UNREACHABLE_0TX",
+      "modeChip": "All Multimodal",
+      "origin": "CCS Airport Metro",
+      "destination": "Ekana Stadium",
+      "httpStatus": 200,
+      "availability": "UNAVAILABLE",
+      "provenance": "SIMULATED",
+      "walking_graph_imported": false,
+      "durationMin": null,
+      "transfers": null,
+      "walkMeters": null,
+      "legModes": [],
+      "co2SavedKg": null,
+      "greenScore": null
+    },
+    {
+      "id": "J9_INVALID_STOP",
+      "modeChip": "All Multimodal",
+      "origin": "INVALID_STATION_999",
+      "destination": "Munshi Pulia",
+      "httpStatus": 200,
+      "availability": "UNAVAILABLE",
+      "provenance": "SIMULATED",
+      "walking_graph_imported": false,
+      "durationMin": null,
+      "transfers": null,
+      "walkMeters": null,
+      "legModes": [],
+      "co2SavedKg": null,
+      "greenScore": null
+    }
+  ],
+  "haritSafar": {
+    "sessionImpactsDisplayed": true,
+    "corridorExplorerFunctional": true,
+    "reloadClearsSessionHonestly": true
+  },
+  "sanchaalanSustainability": {
+    "status": 200,
+    "totalCo2SavedKgHr": 694.97,
+    "busPct": 72.8,
+    "metroPct": 27.2,
+    "routeCount": 5,
+    "fuelTelemetryUnavailable": true
+  },
+  "responsive": [
+    {
+      "width": 360,
+      "height": 800,
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "overflow": false
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "scrollWidth": 1024,
+      "innerWidth": 1024,
+      "overflow": false
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "overflow": false
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "scrollWidth": 1366,
+      "innerWidth": 1366,
+      "overflow": false
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scrollWidth": 1920,
+      "innerWidth": 1920,
+      "overflow": false
+    }
+  ]
+}

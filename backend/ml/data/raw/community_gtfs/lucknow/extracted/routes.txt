@@ -1,0 +1,33 @@
+route_id,agency_id,route_short_name,route_long_name,route_desc,route_type
+lucknow-CwpOedaA,LCTSL,5,Sandila to Ghantaghar,Chalo Lucknow; direction DOWN,3
+lucknow-EgHXwtOA,LCTSL,106,Kashiram Yojana to Parag Terminal,Chalo Lucknow; direction DOWN,3
+lucknow-GfpMWRYV,DIGITAL_BUS,Kaiserbagh-Hardoi,Kaiserbagh Bus Stand to Hardoi,Chalo Lucknow; direction UP,3
+lucknow-JqniiwhT,LCTSL,801,Balaganj Chauraha to Viraj Khand Bus Terminus,Chalo Lucknow; direction UP,3
+lucknow-KJtFpwGl,LCTSL,1201 E,Mohanlalganj Bus Stand to Dubagga Bus Depot,Chalo Lucknow; direction DOWN,3
+lucknow-NXmbxcSn,LCTSL,2,Ganga Ganj to Dubagga Bus Station,Chalo Lucknow; direction DOWN,3
+lucknow-NkBAynzw,LCTSL,3,S G P G I to A K T University,Chalo Lucknow; direction UP,3
+lucknow-OomlmwRY,LCTSL,801,Viraj Khand Bus Terminus to Balaganj Chauraha,Chalo Lucknow; direction DOWN,3
+lucknow-QJngzuPD,LCTSL,105,B B D to Rajajipuram Bus Terminal,Chalo Lucknow; direction UP,3
+lucknow-QbGVIDcg,LCTSL,7,Bhayara Turn to Rajajipuram Bus Terminal,Chalo Lucknow; direction DOWN,3
+lucknow-RJBtcgZf,LCTSL,6,Gondwa Chauraha to Ghantaghar,Chalo Lucknow; direction DOWN,3
+lucknow-RLWnDVJH,LCTSL,105,Rajajipuram Bus Terminal to B B D,Chalo Lucknow; direction UP,3
+lucknow-SPPQymoX,LCTSL,7 B,Deva Sharif Mazar to Rajajipuram Bus Terminal,Chalo Lucknow; direction DOWN,3
+lucknow-XdDTCAHP,LCTSL,101,Charbagh to B B D,Chalo Lucknow; direction UP,3
+lucknow-ZAswHhae,LCTSL,101,B B D to Charbagh,Chalo Lucknow; direction DOWN,3
+lucknow-ayEltyVK,LCTSL,6,Ghantaghar to Gondwa Chauraha,Chalo Lucknow; direction UP,3
+lucknow-fjYUyfxD,DIGITAL_BUS,Hardoi-Kaiserbagh,Hardoi to Kaiserbagh Bus Stand,Chalo Lucknow; direction DOWN,3
+lucknow-gtkdEjjx,LCTSL,402,Behta to Rajni Khand,Chalo Lucknow; direction DOWN,3
+lucknow-hRaiKqcG,LCTSL,8,Bani to Engineering College,Chalo Lucknow; direction UP,3
+lucknow-jPopaTgA,LCTSL,301,Industrial Area to Engineering College,Chalo Lucknow; direction UP,3
+lucknow-joLhdJFW,LCTSL,3,A K T University to S G P G I,Chalo Lucknow; direction DOWN,3
+lucknow-nvhKxciC,LCTSL,1201 E,Dubagga Bus Depot to Mohanlalganj Bus Stand,Chalo Lucknow; direction UP,3
+lucknow-plSywpxY,LCTSL,2,Dubagga Bus Station to Ganga Ganj,Chalo Lucknow; direction UP,3
+lucknow-qctAIDla,LCTSL,402,Rajni Khand to Behta,Chalo Lucknow; direction UP,3
+lucknow-uFlOxGCN,LCTSL,7,Rajajipuram Bus Terminal to Bhayara Turn,Chalo Lucknow; direction UP,3
+lucknow-uhajzgWh,LCTSL,8,Engineering College to Bani,Chalo Lucknow; direction DOWN,3
+lucknow-utpYCJJW,LCTSL,106,Parag Terminal to Kashiram Yojana,Chalo Lucknow; direction UP,3
+lucknow-vBkiiaGU,LCTSL,202,High Court Or Kamta Tiraha to Industrial Area,Chalo Lucknow; direction UP,3
+lucknow-vPJswBSr,LCTSL,5,Ghantaghar to Sandila,Chalo Lucknow; direction UP,3
+lucknow-vbJSewnm,LCTSL,202,Industrial Area to High Court Or Kamta Tiraha,Chalo Lucknow; direction UP,3
+lucknow-xLSoSSTS,LCTSL,7 B,Rajajipuram Bus Terminal to Deva Sharif Mazar,Chalo Lucknow; direction UP,3
+lucknow-yuNpnzBa,LCTSL,301,Engineering College to Industrial Area,Chalo Lucknow; direction UP,3
